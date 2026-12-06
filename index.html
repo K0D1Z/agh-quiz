@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metody Numeryczne — Quiz</title>
+<style>
+  :root {
+    --accent: #141414;
+    --accent-hover: #2e2e2e;
+    --accent-fg: #ffffff;
+    --accent-soft: #efefef;
+    --accent-border: #a3a3a3;
+
+    --correct: #15803d;
+    --correct-bg: #f3fbf6;
+    --correct-border: #86efac;
+    --partial: #a16207;
+    --partial-bg: #fefce8;
+    --partial-border: #eab308;
+    --wrong: #b91c1c;
+    --wrong-bg: #fef2f2;
+    --wrong-border: #fca5a5;
+    --missed: #b45309;
+    --missed-bg: #fffbeb;
+
+    --text: #111111;
+    --text-secondary: #404040;
+    --muted: #737373;
+    --border: #e5e5e5;
+    --border-strong: #d4d4d4;
+    --bg: #f5f5f5;
+    --surface: #ffffff;
+    --surface-alt: #fafafa;
+    --exp-bg: #f7f7f7;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.04);
+  }
+
+  [data-theme="dark"] {
+    --accent: #f5f5f5;
+    --accent-hover: #d4d4d4;
+    --accent-fg: #0a0a0a;
+    --accent-soft: #222222;
+    --accent-border: #525252;
+
+    --correct: #4ade80;
+    --correct-bg: #071d10;
+    --correct-border: #166534;
+    --partial: #facc15;
+    --partial-bg: #201a05;
+    --partial-border: #854d0e;
+    --wrong: #f87171;
+    --wrong-bg: #260b0b;
+    --wrong-border: #991b1b;
+    --missed: #fbbf24;
+    --missed-bg: #231706;
+
+    --text: #f5f5f5;
+    --text-secondary: #d4d4d4;
+    --muted: #8a8a8a;
+    --border: #2a2a2a;
+    --border-strong: #404040;
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --surface-alt: #1b1b1b;
+    --exp-bg: #111111;
+    --shadow: 0 4px 28px rgba(0, 0, 0, 0.55);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px 14px 44px;
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .container {
+    max-width: 940px;
+    margin: 0 auto;
+    background: var(--surface);
+    padding: 28px 32px 34px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+
+  .header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+
+  .header-titles { flex: 1; text-align: center; }
+
+  h1 {
+    margin: 0;
+    color: var(--text);
+    font-size: 1.65em;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin: 6px 0 22px;
+    font-size: 0.92em;
+  }
+
+  .theme-toggle {
+    background: var(--surface-alt);
+    border: 1px solid var(--border-strong);
+    color: var(--text-secondary);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 0.84em;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    font-family: inherit;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .theme-toggle:hover {
+    border-color: var(--accent);
+    color: var(--text);
+    background: var(--accent-soft);
+  }
+
+  .hidden { display: none !important; }
+
+  /* ---------- Zasady punktacji (Kangur) ---------- */
+  .scoring-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 18px;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    font-size: 0.84em;
+    color: var(--text-secondary);
+  }
+  .scoring-strip strong { color: var(--text); }
+  .scoring-dot { color: var(--muted); }
+
+  /* ---------- Menu ---------- */
+  .mode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 680px) { .mode-grid { grid-template-columns: 1fr; } }
+
+  .mode-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    background: var(--surface-alt);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color 0.15s;
+  }
+  .mode-card:hover { border-color: var(--accent-border); }
+  .mode-card h2 { margin: 0; font-size: 1.12em; color: var(--text); letter-spacing: -0.01em; }
+  .mode-card p { margin: 0; color: var(--muted); font-size: 0.9em; flex-grow: 1; }
+  .mode-card .info-line { font-size: 0.84em; color: var(--text-secondary); min-height: 1.2em; font-weight: 500; }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .field-group label {
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .field-group select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.9em;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .field-group select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+
+  .inline-row {
+    display: flex;
+    gap: 10px;
+  }
+  .inline-row > .field-group { flex: 1; }
+
+  button.primary-btn {
+    padding: 11px 16px;
+    background: var(--accent);
+    color: var(--accent-fg);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    font-size: 0.95em;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: inherit;
+    transition: background 0.15s, border-color 0.15s, transform 0.05s;
+  }
+  button.primary-btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  button.primary-btn:active { transform: translateY(1px); }
+  button.primary-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  button.secondary-btn {
+    padding: 9px 14px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 600;
+    font-family: inherit;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  button.secondary-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+
+  button.link-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.88em;
+    font-weight: 600;
+    padding: 4px 0;
+    text-decoration: none;
+    font-family: inherit;
+  }
+  button.link-btn:hover { color: var(--text); text-decoration: underline; }
+
+  .btn-block { width: 100%; margin-top: 12px; }
+
+  .resume-banner {
+    border: 1px solid var(--accent-border);
+    background: var(--accent-soft);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .resume-banner span { font-weight: 500; color: var(--text); }
+  .resume-banner .resume-actions { display: flex; gap: 8px; }
+
+  .menu-footer {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.84em;
+    color: var(--muted);
+  }
+  .archive-links { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .archive-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px dotted var(--border-strong);
+  }
+  .archive-links a:hover { color: var(--text); border-bottom-color: var(--accent); }
+
+  /* ---------- Progress / timer ---------- */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .progress-text { font-size: 0.88em; color: var(--muted); font-weight: 500; }
+  .progress-bar-track {
+    width: 100%;
+    height: 6px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.3s ease;
+    border-radius: 999px;
+  }
+
+  .timer-bar {
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    z-index: 20;
+    padding: 12px 0 14px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 2px solid var(--accent);
+  }
+  .timer-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .answered-counter {
+    font-size: 0.9em;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .timer-display {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border-strong);
+  }
+  .timer-display.timer-warning {
+    color: var(--wrong);
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+  /* ---------- Pytania & Krzyżyk (Kangur) ---------- */
+  .question-block {
+    margin-bottom: 18px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: var(--surface-alt);
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .question-block.block-correct {
+    border-color: var(--correct-border);
+    background: var(--correct-bg);
+  }
+  .question-block.block-partial {
+    border-color: var(--partial-border);
+    background: var(--partial-bg);
+  }
+  .question-block.block-wrong {
+    border-color: var(--wrong-border);
+    background: var(--wrong-bg);
+  }
+
+  .question-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .question-category {
+    font-size: 0.74em;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+
+  .question-score-badge {
+    font-size: 0.78em;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+  }
+  .question-score-badge.score-full { color: var(--correct); border-color: var(--correct-border); }
+  .question-score-badge.score-partial { color: var(--partial); border-color: var(--partial-border); }
+  .question-score-badge.score-zero { color: var(--wrong); border-color: var(--wrong-border); }
+
+  .question-text {
+    font-weight: 600;
+    font-size: 1.01em;
+    margin-bottom: 13px;
+    color: var(--text);
+    overflow-wrap: break-word;
+  }
+
+  .options-list { list-style: none; padding: 0; margin: 0; }
+  .options-list li { margin-bottom: 6px; }
+  .options-list label {
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    transition: background 0.12s, border-color 0.12s;
+  }
+  .options-list label:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+  }
+
+  /* Custom monochromatic checkbox z krzyżykiem ✕ (styl Kangura) */
+  .options-list input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    margin: 3px 0 0 0;
+    flex-shrink: 0;
+    width: 19px;
+    height: 19px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 4px;
+    background: var(--surface);
+    cursor: pointer;
+    position: relative;
+    display: inline-grid;
+    place-content: center;
+    transition: border-color 0.12s, background-color 0.12s;
+  }
+  .options-list input[type="checkbox"]:hover:not(:disabled) {
+    border-color: var(--accent);
+  }
+  .options-list input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .options-list input[type="checkbox"]:checked {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .options-list input[type="checkbox"]:checked::after {
+    content: '✕';
+    color: var(--accent-fg);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .options-list input:disabled { cursor: default; opacity: 0.9; }
+
+  .option-text { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; color: var(--text); }
+
+  mjx-container { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+  mjx-container[display="true"] { margin: 0.3em 0 !important; }
+
+  code.pseudo {
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 0.9em;
+  }
+
+  .options-list label.correct-answer {
+    color: var(--correct);
+    font-weight: 600;
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+  }
+  .options-list label.correct-answer .option-text { color: var(--correct); }
+  .options-list label.correct-answer input[type="checkbox"]:checked {
+    background: var(--correct);
+    border-color: var(--correct);
+  }
+  .options-list label.correct-answer input[type="checkbox"]:checked::after { color: #ffffff; }
+
+  .options-list label.wrong-answer {
+    color: var(--wrong);
+    font-weight: 600;
+    text-decoration: line-through;
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+  }
+  .options-list label.wrong-answer .option-text { color: var(--wrong); }
+  .options-list label.wrong-answer input[type="checkbox"]:checked {
+    background: var(--wrong);
+    border-color: var(--wrong);
+  }
+  .options-list label.wrong-answer input[type="checkbox"]:checked::after { color: #ffffff; }
+
+  .options-list label.missed-correct {
+    color: var(--missed);
+    font-weight: 600;
+    background: var(--missed-bg);
+    border: 1px dashed var(--missed);
+  }
+  .options-list label.missed-correct .option-text { color: var(--missed); }
+
+  .question-actions {
+    margin-top: 10px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .inline-check-btn {
+    padding: 5px 12px;
+    font-size: 0.82em;
+    font-weight: 600;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .inline-check-btn:hover { border-color: var(--accent); color: var(--text); background: var(--accent-soft); }
+
+  .explanation-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: var(--exp-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    font-size: 0.9em;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+  .explanation-box .exp-title {
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+    font-size: 0.82em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .batch-result {
+    margin: 16px 0;
+    padding: 14px 16px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    font-size: 1.02em;
+    color: var(--text);
+  }
+
+  /* ---------- Podsumowanie ---------- */
+  .summary-box { text-align: center; padding: 10px 0 6px; }
+  .summary-score { font-size: 2.15em; font-weight: 800; margin: 10px 0 6px; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; }
+  .summary-verdict { font-size: 0.95em; color: var(--muted); margin-bottom: 18px; }
+  .summary-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+
+  .category-breakdown {
+    margin: 20px auto 6px;
+    max-width: 680px;
+    text-align: left;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--surface-alt);
+  }
+  .category-breakdown h3 {
+    margin: 0;
+    padding: 10px 14px;
+    font-size: 0.84em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .cat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 14px;
+    font-size: 0.9em;
+    border-bottom: 1px solid var(--border);
+  }
+  .cat-row:last-child { border-bottom: none; }
+  .cat-row-name { color: var(--text); font-weight: 500; }
+  .cat-row-stat { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .exam-review-wrapper {
+    margin-top: 26px;
+    text-align: left;
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+  }
+  .exam-review-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .exam-review-header h3 { margin: 0; font-size: 1.05em; }
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .filter-pill {
+    padding: 5px 12px;
+    font-size: 0.82em;
+    font-weight: 600;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+  .filter-pill:hover { color: var(--text); border-color: var(--accent); }
+  .filter-pill.active {
+    background: var(--accent);
+    color: var(--accent-fg);
+    border-color: var(--accent);
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 10px 8px 30px; }
+    .container { padding: 18px 14px 24px; border-radius: 10px; }
+    h1 { font-size: 1.32em; }
+    .question-block { padding: 14px; }
+    .header-row { flex-direction: column; align-items: stretch; }
+    .theme-toggle { align-self: flex-end; }
+    .hidden-mobile { display: none; }
+  }
+</style>
+
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+
+<div class="container">
+  <div class="header-row">
+    <div style="width:76px;" class="hidden-mobile"></div>
+    <div class="header-titles">
+      <h1>Metody Numeryczne — Quiz</h1>
+    </div>
+    <button type="button" class="theme-toggle" id="theme-toggle-btn" title="Przełącz motyw jasny/ciemny">Ciemny</button>
+  </div>
+  <p class="subtitle"><span id="db-count-badge"></span></p>
+
+  <!-- ===================== MENU ===================== -->
+  <div id="menu-screen" class="screen">
+    <div id="resume-banner" class="resume-banner hidden">
+      <span id="resume-text"></span>
+      <div class="resume-actions">
+        <button type="button" class="primary-btn" id="resume-continue-btn">Kontynuuj</button>
+        <button type="button" class="secondary-btn" id="resume-discard-btn">Zacznij od nowa</button>
+      </div>
+    </div>
+
+    <div class="mode-grid">
+      <div class="mode-card">
+        <h2>Tryb Nauki</h2>
+        <p>Przechodzisz przez bazę pytań w turach po 20 z możliwością wyboru kategorii. Po sprawdzeniu widzisz punkty częściowe, poprawne odpowiedzi i intuicyjne wyjaśnienie.</p>
+
+        <div class="field-group">
+          <label for="study-category-select">Kategoria pytań:</label>
+          <select id="study-category-select"></select>
+        </div>
+
+        <div class="info-line" id="study-resume-info"></div>
+        <button type="button" class="primary-btn" id="start-study-btn">Rozpocznij naukę</button>
+      </div>
+
+      <div class="mode-card">
+        <h2>Tryb Kolokwium</h2>
+        <p>Symulacja kolokwium w formie Kangura na czas (domyślnie 45 pytań, 60 minut) z punktacją ułamkową. Wynik, rozkład i wyjaśnienia zobaczysz po zakończeniu.</p>
+
+        <div class="inline-row">
+          <div class="field-group">
+            <label for="exam-count-select">Liczba pytań:</label>
+            <select id="exam-count-select">
+              <option value="20">20 pytań</option>
+              <option value="30">30 pytań</option>
+              <option value="45" selected>45 pytań</option>
+              <option value="50">50 pytań</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="exam-time-select">Limit czasu:</label>
+            <select id="exam-time-select">
+              <option value="30">30 minut</option>
+              <option value="45">45 minut</option>
+              <option value="60" selected>60 minut</option>
+              <option value="75">75 minut</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="info-line" id="exam-resume-info"></div>
+        <button type="button" class="primary-btn" id="start-exam-btn">Rozpocznij kolokwium</button>
+      </div>
+    </div>
+
+    <div class="menu-footer">
+      <button type="button" class="link-btn" id="reset-progress-btn">Wyczyść cały zapisany postęp</button>
+      <div class="archive-links">
+        <span>Archiwum:</span>
+        <a href="archive/aisd/index.html">AiSD</a>
+        <a href="archive/efw/index.html">EFW</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== NAUKA ===================== -->
+  <div id="study-screen" class="screen hidden">
+    <div class="top-bar">
+      <button type="button" class="link-btn" id="study-menu-btn">← Powrót do menu</button>
+      <span class="progress-text" id="study-progress-text"></span>
+    </div>
+    <div class="progress-bar-track"><div class="progress-bar-fill" id="study-progress-fill" style="width:0%"></div></div>
+
+    <div id="study-quiz-container"></div>
+    <div id="study-batch-result" class="batch-result hidden"></div>
+    <button type="button" class="primary-btn btn-block" id="study-submit-btn">Sprawdź wszystkie pytania na stronie</button>
+    <button type="button" class="primary-btn btn-block hidden" id="study-next-btn"></button>
+  </div>
+
+  <!-- ===================== KOLOKWIUM ===================== -->
+  <div id="exam-screen" class="screen hidden">
+    <div class="timer-bar">
+      <button type="button" class="link-btn" id="exam-menu-btn">← Powrót do menu</button>
+      <div class="timer-meta">
+        <span class="answered-counter" id="exam-answered-counter">Zaznaczono: 0 / 45</span>
+        <div>Czas: <span class="timer-display" id="exam-timer">60:00</span></div>
+      </div>
+    </div>
+    <div id="exam-quiz-container"></div>
+    <button type="button" class="primary-btn btn-block" id="exam-submit-btn">Zakończ kolokwium i zobacz wynik z wyjaśnieniami</button>
+  </div>
+
+  <!-- ===================== POWTÓRKA BŁĘDÓW ===================== -->
+  <div id="review-screen" class="screen hidden">
+    <div class="top-bar">
+      <button type="button" class="link-btn" id="review-menu-btn">← Powrót do menu</button>
+      <span class="progress-text" id="review-progress-text"></span>
+    </div>
+    <div id="review-quiz-container"></div>
+    <div id="review-batch-result" class="batch-result hidden"></div>
+    <button type="button" class="primary-btn btn-block" id="review-submit-btn">Sprawdź</button>
+    <button type="button" class="primary-btn btn-block hidden" id="review-next-btn"></button>
+  </div>
+
+  <!-- ===================== PODSUMOWANIE ===================== -->
+  <div id="summary-screen" class="screen hidden">
+    <div class="summary-box">
+      <h2 id="summary-title">Podsumowanie</h2>
+      <div class="summary-score" id="summary-score">0.00 / 0</div>
+      <div class="summary-verdict" id="summary-verdict"></div>
+
+      <div id="summary-breakdown" class="category-breakdown hidden"></div>
+
+      <div class="summary-actions">
+        <button type="button" class="primary-btn hidden" id="summary-review-btn"></button>
+        <button type="button" class="secondary-btn hidden" id="summary-restart-btn"></button>
+        <button type="button" class="secondary-btn" id="summary-menu-btn">Powrót do menu</button>
+      </div>
+
+      <div id="exam-review-wrapper" class="exam-review-wrapper hidden">
+        <div class="exam-review-header">
+          <h3>Przegląd odpowiedzi i wyjaśnień</h3>
+          <div class="filter-pills">
+            <button type="button" class="filter-pill active" id="filter-all-btn">Wszystkie</button>
+            <button type="button" class="filter-pill" id="filter-imperfect-btn">Niepełny wynik (&lt; 1 pkt)</button>
+            <button type="button" class="filter-pill" id="filter-zero-btn">0 pkt</button>
+          </div>
+        </div>
+        <div id="exam-review-container"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===================== BAZA PYTAŃ ===================== -->
+<script src="questions.js"></script>
+
+<script>
+/* =========================================================
+   MOTYW JASNY / CIEMNY (MONOCHROMATYCZNY)
+   ========================================================= */
+const THEME_KEY = 'mn_quiz_theme_v1';
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const btn = document.getElementById('theme-toggle-btn');
+  if (btn) btn.textContent = theme === 'dark' ? 'Jasny' : 'Ciemny';
+}
+(function initTheme() {
+  const saved = localStorage.getItem(THEME_KEY);
+  if (saved === 'dark' || saved === 'light') applyTheme(saved);
+  else applyTheme('light');
+})();
+
+/* =========================================================
+   MATHJAX — bezpieczne typesetowanie
+   ========================================================= */
+const mathJaxReady = new Promise(resolve => {
+  (function check() {
+    if (window.MathJax && window.MathJax.typesetPromise) resolve();
+    else setTimeout(check, 50);
+  })();
+});
+
+function clearMathIfPossible(container) {
+  if (window.MathJax && MathJax.typesetClear) {
+    try { MathJax.typesetClear([container]); } catch (e) { /* ignoruj */ }
+  }
+}
+
+function typesetMath(container) {
+  return mathJaxReady
+    .then(() => MathJax.typesetPromise([container]))
+    .catch(err => console.error('Błąd renderowania MathJax:', err));
+}
+
+/* =========================================================
+   NARZĘDZIA I PUNKTACJA KANGURA
+   ========================================================= */
+function shuffleArray(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function formatTime(ms) {
+  const totalSec = Math.max(0, Math.ceil(ms / 1000));
+  const m = Math.floor(totalSec / 60);
+  const s = totalSec % 60;
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function formatPoints(pts) {
+  const rounded = Math.round(pts * 100) / 100;
+  return rounded.toFixed(2);
+}
+
+function colorForPercent(pct) {
+  if (pct >= 80) return 'var(--correct)';
+  if (pct >= 50) return 'var(--partial)';
+  return 'var(--wrong)';
+}
+
+function formatTextHtml(str) {
+  return String(str || '')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code class="pseudo">$1</code>');
+}
+
+// Punktacja "Kangur":
+// Jeśli pytanie ma k poprawnych odpowiedzi, każda poprawna daje +1/k pkt,
+// a każda błędna odejmuje -1/k pkt, przy czym minimalny wynik za pytanie to 0.
+function evaluateQuestionScore(q, checkedOptIndices) {
+  const checkedSet = new Set(checkedOptIndices);
+  const correctTotal = q.options.filter(o => o.isCorrect).length;
+  if (correctTotal === 0) {
+    const perfect = checkedSet.size === 0;
+    return { points: perfect ? 1 : 0, correctChecked: 0, wrongChecked: checkedSet.size, correctTotal: 0, isPerfect: perfect };
+  }
+  let correctChecked = 0;
+  let wrongChecked = 0;
+  q.options.forEach((opt, idx) => {
+    if (!checkedSet.has(idx)) return;
+    if (opt.isCorrect) correctChecked++;
+    else wrongChecked++;
+  });
+  const raw = (correctChecked - wrongChecked) / correctTotal;
+  const points = Math.max(0, Math.min(1, raw));
+  const isPerfect = (correctChecked === correctTotal && wrongChecked === 0);
+  return { points, correctChecked, wrongChecked, correctTotal, isPerfect };
+}
+
+function getDefinedCategories() {
+  const list = (typeof QUIZ_CATEGORIES !== 'undefined' && Array.isArray(QUIZ_CATEGORIES))
+    ? QUIZ_CATEGORIES.slice()
+    : [];
+  questionDatabase.forEach(q => {
+    if (!list.includes(q.category)) list.push(q.category);
+  });
+  return list;
+}
+
+function getFilteredIndices(filterValue) {
+  if (!filterValue || filterValue === '__ALL__') {
+    return questionDatabase.map((_, i) => i);
+  }
+  return questionDatabase
+    .map((q, i) => ({ q, i }))
+    .filter(x => x.q.category === filterValue)
+    .map(x => x.i);
+}
+
+function drawBalancedExamIndices(targetCount) {
+  const byCat = {};
+  const seen = new Set();
+  questionDatabase.forEach((q, idx) => {
+    if (seen.has(q.text)) return;
+    seen.add(q.text);
+    if (!byCat[q.category]) byCat[q.category] = [];
+    byCat[q.category].push(idx);
+  });
+
+  const cats = Object.keys(byCat);
+  const totalUnique = cats.reduce((s, c) => s + byCat[c].length, 0);
+  const count = Math.min(targetCount, totalUnique);
+
+  const selected = [];
+  const leftovers = [];
+
+  cats.forEach(c => {
+    const shuffled = shuffleArray(byCat[c]);
+    const quota = Math.max(1, Math.floor((shuffled.length / totalUnique) * count));
+    const take = Math.min(quota, shuffled.length);
+    selected.push(...shuffled.slice(0, take));
+    leftovers.push(...shuffled.slice(take));
+  });
+
+  if (selected.length > count) {
+    return shuffleArray(selected).slice(0, count);
+  }
+  if (selected.length < count) {
+    selected.push(...shuffleArray(leftovers).slice(0, count - selected.length));
+  }
+  return shuffleArray(selected);
+}
+
+/* =========================================================
+   ZAPIS POSTĘPU (localStorage)
+   ========================================================= */
+const STORAGE_KEY = 'mn_quiz_progress_v1';
+
+function defaultState() {
+  return {
+    study: {
+      pageIndex: 0,
+      totalScore: 0,
+      wrongIndices: [],
+      finished: false,
+      shuffledIndices: null,
+      filter: '__ALL__',
+      catStats: {}
+    },
+    exam: {
+      active: false,
+      finished: false,
+      questionIndices: [],
+      answers: {},
+      startTs: null,
+      endTs: null,
+      wrongIndices: [],
+      zeroIndices: [],
+      lastScore: null,
+      questionCount: 45,
+      durationMin: 60
+    }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    const base = defaultState();
+    return {
+      study: Object.assign(base.study, parsed.study),
+      exam: Object.assign(base.exam, parsed.exam)
+    };
+  } catch (e) {
+    console.warn('Nie udało się odczytać zapisanego postępu:', e);
+    return defaultState();
+  }
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); }
+  catch (e) { console.warn('Nie udało się zapisać postępu:', e); }
+}
+
+let appState = loadState();
+
+/* =========================================================
+   EKRANY
+   ========================================================= */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  window.scrollTo(0, 0);
+}
+
+function goToMenu() {
+  if (examTimerHandle) clearInterval(examTimerHandle);
+  renderMenu();
+  showScreen('menu-screen');
+}
+
+/* =========================================================
+   BUDOWANIE I OCENIANIE PYTAŃ
+   ========================================================= */
+function buildQuestionElement(qIndex, displayNumber, optionsConfig = {}) {
+  const { allowInlineCheck = false, fixedOptionOrder = null } = optionsConfig;
+  const q = questionDatabase[qIndex];
+
+  const block = document.createElement('div');
+  block.className = 'question-block';
+  block.dataset.qindex = qIndex;
+  block.dataset.graded = 'false';
+
+  const metaRow = document.createElement('div');
+  metaRow.className = 'question-meta-row';
+
+  const category = document.createElement('div');
+  category.className = 'question-category';
+  category.textContent = q.source ? (q.category + ' · ' + q.source) : q.category;
+  metaRow.appendChild(category);
+
+  const scoreBadge = document.createElement('span');
+  scoreBadge.className = 'question-score-badge hidden';
+  metaRow.appendChild(scoreBadge);
+
+  const questionText = document.createElement('div');
+  questionText.className = 'question-text';
+  questionText.innerHTML = displayNumber + '. ' + formatTextHtml(q.text);
+
+  const optionsList = document.createElement('ul');
+  optionsList.className = 'options-list';
+
+  const optionsWithIndices = q.options.map((opt, index) => ({ option: opt, originalIndex: index }));
+  const orderedOptions = fixedOptionOrder
+    ? fixedOptionOrder.map(idx => optionsWithIndices[idx])
+    : shuffleArray(optionsWithIndices);
+
+  orderedOptions.forEach(item => {
+    const opt = item.option;
+    const optIndex = item.originalIndex;
+
+    const li = document.createElement('li');
+    const label = document.createElement('label');
+
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.dataset.qindex = qIndex;
+    input.dataset.optindex = optIndex;
+
+    const span = document.createElement('span');
+    span.className = 'option-text';
+    span.innerHTML = formatTextHtml(opt.text);
+
+    label.appendChild(input);
+    label.appendChild(span);
+    li.appendChild(label);
+    optionsList.appendChild(li);
+  });
+
+  block.appendChild(metaRow);
+  block.appendChild(questionText);
+  block.appendChild(optionsList);
+
+  if (allowInlineCheck) {
+    const actions = document.createElement('div');
+    actions.className = 'question-actions';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'inline-check-btn';
+    btn.textContent = 'Sprawdź to pytanie';
+    btn.addEventListener('click', () => {
+      gradeSingleBlock(block, qIndex);
+      btn.remove();
+      typesetMath(block);
+    });
+    actions.appendChild(btn);
+    block.appendChild(actions);
+  }
+
+  return block;
+}
+
+function appendExplanation(block, q) {
+  if (!q.explanation || block.querySelector('.explanation-box')) return;
+  const exp = document.createElement('div');
+  exp.className = 'explanation-box';
+  exp.innerHTML = '<div class="exp-title">Wyjaśnienie</div><div>' + formatTextHtml(q.explanation) + '</div>';
+  block.appendChild(exp);
+}
+
+function gradeSingleBlock(block, qIndex) {
+  if (block.dataset.graded === 'true') {
+    const pts = parseFloat(block.dataset.points || '0');
+    return {
+      points: pts,
+      isPerfect: block.dataset.perfect === 'true'
+    };
+  }
+  const q = questionDatabase[qIndex];
+  const inputs = block.querySelectorAll('input[type="checkbox"]');
+  const checkedIndices = [];
+
+  inputs.forEach(inp => {
+    const optIndex = +inp.dataset.optindex;
+    const isChecked = inp.checked;
+    const isActuallyCorrect = q.options[optIndex].isCorrect;
+    const label = inp.parentElement;
+
+    if (isChecked) checkedIndices.push(optIndex);
+
+    if (isActuallyCorrect && isChecked) label.classList.add('correct-answer');
+    else if (isActuallyCorrect && !isChecked) label.classList.add('missed-correct');
+    else if (!isActuallyCorrect && isChecked) label.classList.add('wrong-answer');
+
+    inp.disabled = true;
+  });
+
+  const evalRes = evaluateQuestionScore(q, checkedIndices);
+
+  const inlineBtn = block.querySelector('.question-actions');
+  if (inlineBtn) inlineBtn.remove();
+
+  block.dataset.graded = 'true';
+  block.dataset.points = String(evalRes.points);
+  block.dataset.perfect = String(evalRes.isPerfect);
+
+  const badge = block.querySelector('.question-score-badge');
+  if (badge) {
+    badge.classList.remove('hidden');
+    if (evalRes.isPerfect) {
+      block.classList.add('block-correct');
+      badge.classList.add('score-full');
+      badge.textContent = '+1.00 / 1 pkt';
+    } else if (evalRes.points > 0) {
+      block.classList.add('block-partial');
+      badge.classList.add('score-partial');
+      badge.textContent = '+' + formatPoints(evalRes.points) + ' / 1 pkt (częściowo)';
+    } else {
+      block.classList.add('block-wrong');
+      badge.classList.add('score-zero');
+      badge.textContent = '0.00 / 1 pkt';
+    }
+  }
+
+  appendExplanation(block, q);
+  return evalRes;
+}
+
+function renderQuestionsInto(container, qIndices, startNumber, optionsConfig = {}) {
+  clearMathIfPossible(container);
+  container.innerHTML = '';
+  qIndices.forEach((qIndex, i) => {
+    container.appendChild(buildQuestionElement(qIndex, startNumber + i, optionsConfig));
+  });
+  return typesetMath(container);
+}
+
+function gradeQuestionsInContainer(container, qIndices) {
+  let score = 0;
+  const wrong = [];
+  const zero = [];
+  const catStats = {};
+
+  qIndices.forEach(qIndex => {
+    const q = questionDatabase[qIndex];
+    const block = container.querySelector('.question-block[data-qindex="' + qIndex + '"]');
+    if (!block) return;
+    const res = gradeSingleBlock(block, qIndex);
+    const statKey = q.source || q.category;
+    if (!catStats[statKey]) catStats[statKey] = { points: 0, total: 0 };
+    catStats[statKey].total++;
+    catStats[statKey].points += res.points;
+    score += res.points;
+
+    if (!res.isPerfect) wrong.push(qIndex);
+    if (res.points === 0) zero.push(qIndex);
+  });
+
+  typesetMath(container);
+  return { score, total: qIndices.length, wrong, zero, catStats };
+}
+
+function applyStoredAnswers(container, answersMap) {
+  Object.keys(answersMap || {}).forEach(key => {
+    const block = container.querySelector('.question-block[data-qindex="' + (+key) + '"]');
+    if (!block) return;
+    (answersMap[key] || []).forEach(optIndex => {
+      const inp = block.querySelector('input[data-optindex="' + optIndex + '"]');
+      if (inp) inp.checked = true;
+    });
+  });
+}
+
+function renderCategoryBreakdown(container, catStats) {
+  const keys = Object.keys(catStats || {}).sort();
+  if (keys.length <= 1) {
+    container.classList.add('hidden');
+    container.innerHTML = '';
+    return;
+  }
+  let html = '<h3>Wyniki według źródeł / kategorii</h3>';
+  keys.forEach(cat => {
+    const st = catStats[cat];
+    const pct = st.total ? Math.round(st.points / st.total * 100) : 0;
+    const col = colorForPercent(pct);
+    html +=
+      '<div class="cat-row">' +
+      '<span class="cat-row-name">' + cat + '</span>' +
+      '<span class="cat-row-stat" style="color:' + col + '">' +
+        formatPoints(st.points) + ' / ' + st.total + ' pkt (' + pct + '%)' +
+      '</span>' +
+      '</div>';
+  });
+  container.innerHTML = html;
+  container.classList.remove('hidden');
+}
+
+/* =========================================================
+   MENU
+   ========================================================= */
+function populateCategorySelect() {
+  const select = document.getElementById('study-category-select');
+  const prev = select.value || appState.study.filter || '__ALL__';
+  select.innerHTML = '';
+
+  const allOpt = document.createElement('option');
+  allOpt.value = '__ALL__';
+  allOpt.textContent = 'Wszystkie dostępne pytania (' + questionDatabase.length + ')';
+  select.appendChild(allOpt);
+
+  getDefinedCategories().forEach(cat => {
+    const cnt = questionDatabase.filter(q => q.category === cat).length;
+    const opt = document.createElement('option');
+    opt.value = cat;
+    if (cnt === 0) {
+      opt.textContent = cat + ' (0 — do uzupełnienia)';
+      opt.disabled = true;
+    } else {
+      opt.textContent = cat + ' (' + cnt + ')';
+    }
+    select.appendChild(opt);
+  });
+
+  if (Array.from(select.options).some(o => o.value === prev && !o.disabled)) {
+    select.value = prev;
+  }
+}
+
+function renderMenu() {
+  const dbBadge = document.getElementById('db-count-badge');
+  if (!Array.isArray(questionDatabase) || questionDatabase.length === 0) {
+    dbBadge.textContent = 'Uwaga: baza pytań jest pusta.';
+    dbBadge.style.color = 'var(--wrong)';
+    return;
+  }
+
+  dbBadge.textContent = 'Baza zawiera ' + questionDatabase.length + ' pytań wielokrotnego wyboru.';
+  dbBadge.style.color = '';
+
+  populateCategorySelect();
+  typesetMath(document.getElementById('menu-screen'));
+
+  const activeStudyLen = (appState.study.shuffledIndices && appState.study.shuffledIndices.length)
+    ? appState.study.shuffledIndices.length
+    : questionDatabase.length;
+
+  document.getElementById('study-resume-info').textContent =
+    (appState.study.pageIndex > 0 && !appState.study.finished)
+      ? 'Zapisany postęp: pytanie ' + (appState.study.pageIndex * STUDY_PAGE_SIZE + 1) + ' z ' + activeStudyLen + '.'
+      : '';
+
+  document.getElementById('exam-resume-info').textContent =
+    (appState.exam.active && !appState.exam.finished)
+      ? 'Masz kolokwium w trakcie rozwiązywania.'
+      : (appState.exam.lastScore
+        ? 'Ostatni wynik: ' + formatPoints(appState.exam.lastScore.score) + ' / ' + appState.exam.lastScore.total +
+          ' pkt (' + Math.round(appState.exam.lastScore.score / appState.exam.lastScore.total * 100) + '%).'
+        : '');
+
+  const resumeBanner = document.getElementById('resume-banner');
+  resumeBanner.classList.add('hidden');
+
+  if (appState.exam.active && !appState.exam.finished) {
+    resumeBanner.classList.remove('hidden');
+    document.getElementById('resume-text').textContent = 'Masz nieukończoną symulację kolokwium w toku.';
+    document.getElementById('resume-continue-btn').onclick = () => startExamMode(false);
+    document.getElementById('resume-discard-btn').onclick = () => {
+      appState.exam = defaultState().exam;
+      saveState();
+      renderMenu();
+    };
+  } else if (appState.study.pageIndex > 0 && !appState.study.finished) {
+    resumeBanner.classList.remove('hidden');
+    document.getElementById('resume-text').textContent =
+      'Masz zapisany postęp w nauce (pytanie ' + (appState.study.pageIndex * STUDY_PAGE_SIZE + 1) + ' z ' + activeStudyLen + ').';
+    document.getElementById('resume-continue-btn').onclick = () => startStudyMode(false);
+    document.getElementById('resume-discard-btn').onclick = () => {
+      appState.study = defaultState().study;
+      saveState();
+      renderMenu();
+    };
+  }
+}
+
+function ensureDatabase() {
+  if (!Array.isArray(questionDatabase) || questionDatabase.length === 0) {
+    alert('Baza pytań jest pusta.');
+    return false;
+  }
+  return true;
+}
+
+/* =========================================================
+   TRYB NAUKI
+   ========================================================= */
+const STUDY_PAGE_SIZE = 20;
+
+function studyOrder() {
+  return (appState.study.shuffledIndices && appState.study.shuffledIndices.length)
+    ? appState.study.shuffledIndices
+    : questionDatabase.map((_, i) => i);
+}
+
+function studyTotalPages() { return Math.ceil(studyOrder().length / STUDY_PAGE_SIZE); }
+
+function currentStudyIndices() {
+  const order = studyOrder();
+  const start = appState.study.pageIndex * STUDY_PAGE_SIZE;
+  const end = Math.min(start + STUDY_PAGE_SIZE, order.length);
+  return order.slice(start, end);
+}
+
+function startStudyMode(fresh) {
+  if (!ensureDatabase()) return;
+  if (fresh) {
+    const filterVal = document.getElementById('study-category-select').value || '__ALL__';
+    const pool = getFilteredIndices(filterVal);
+    if (pool.length === 0) {
+      alert('Wybrana kategoria nie zawiera jeszcze żadnych pytań.');
+      return;
+    }
+    appState.study = defaultState().study;
+    appState.study.filter = filterVal;
+    appState.study.shuffledIndices = shuffleArray(pool);
+  }
+  saveState();
+  showScreen('study-screen');
+  renderStudyPage();
+}
+
+function renderStudyPage() {
+  window.scrollTo(0, 0);
+  const indices = currentStudyIndices();
+  const total = studyOrder().length;
+  document.getElementById('study-batch-result').classList.add('hidden');
+  document.getElementById('study-next-btn').classList.add('hidden');
+  document.getElementById('study-submit-btn').classList.remove('hidden');
+
+  const firstDisplay = appState.study.pageIndex * STUDY_PAGE_SIZE + 1;
+  const lastDisplay = Math.min((appState.study.pageIndex + 1) * STUDY_PAGE_SIZE, total);
+  document.getElementById('study-progress-text').textContent =
+    'Strona ' + (appState.study.pageIndex + 1) + ' z ' + studyTotalPages() +
+    ' — pytania ' + firstDisplay + '–' + lastDisplay + ' z ' + total;
+  const pct = Math.round((appState.study.pageIndex * STUDY_PAGE_SIZE) / total * 100);
+  document.getElementById('study-progress-fill').style.width = pct + '%';
+
+  renderQuestionsInto(
+    document.getElementById('study-quiz-container'),
+    indices,
+    firstDisplay,
+    { allowInlineCheck: true }
+  );
+}
+
+function submitStudyPage() {
+  const indices = currentStudyIndices();
+  const container = document.getElementById('study-quiz-container');
+  const result = gradeQuestionsInContainer(container, indices);
+
+  appState.study.totalScore += result.score;
+  result.wrong.forEach(i => {
+    if (!appState.study.wrongIndices.includes(i)) appState.study.wrongIndices.push(i);
+  });
+  Object.keys(result.catStats).forEach(cat => {
+    if (!appState.study.catStats[cat]) appState.study.catStats[cat] = { points: 0, total: 0 };
+    appState.study.catStats[cat].points += result.catStats[cat].points;
+    appState.study.catStats[cat].total += result.catStats[cat].total;
+  });
+
+  const total = studyOrder().length;
+  const isLastPage = (appState.study.pageIndex + 1) >= studyTotalPages();
+
+  document.getElementById('study-submit-btn').classList.add('hidden');
+  const resultBox = document.getElementById('study-batch-result');
+  resultBox.classList.remove('hidden');
+  const pct = result.total ? Math.round(result.score / result.total * 100) : 0;
+  resultBox.style.borderLeftColor = colorForPercent(pct);
+  resultBox.innerHTML =
+    'Wynik na tej stronie: <strong>' + formatPoints(result.score) + ' / ' + result.total + ' pkt</strong> (' + pct + '%)';
+
+  const nextBtn = document.getElementById('study-next-btn');
+  const remainingInNext = Math.min(STUDY_PAGE_SIZE, total - (appState.study.pageIndex + 1) * STUDY_PAGE_SIZE);
+  nextBtn.textContent = isLastPage ? 'Zobacz podsumowanie' : 'Następne ' + remainingInNext + ' pytań →';
+  nextBtn.classList.remove('hidden');
+  nextBtn.onclick = () => {
+    if (isLastPage) { appState.study.finished = true; saveState(); showStudySummary(); }
+    else { appState.study.pageIndex++; saveState(); renderStudyPage(); }
+  };
+
+  saveState();
+  resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function showStudySummary() {
+  showScreen('summary-screen');
+  resetSummaryUI();
+  const total = studyOrder().length;
+  const score = appState.study.totalScore;
+  const pct = total ? Math.round(score / total * 100) : 0;
+
+  document.getElementById('summary-title').textContent = 'Podsumowanie nauki';
+  const scoreEl = document.getElementById('summary-score');
+  scoreEl.textContent = formatPoints(score) + ' / ' + total + ' pkt (' + pct + '%)';
+  scoreEl.style.color = colorForPercent(pct);
+  document.getElementById('summary-verdict').textContent =
+    pct >= 80 ? 'Świetne wyczucie tematu — bardzo solidny wynik!'
+    : (pct >= 50 ? 'Dobry poziom — powtórz pytania, w których straciłeś/aś punkty.' : 'Przejrzyj wyjaśnienia i powtórz pytania z niepełnym wynikiem.');
+
+  renderCategoryBreakdown(document.getElementById('summary-breakdown'), appState.study.catStats);
+
+  const wrongCount = appState.study.wrongIndices.length;
+  const reviewBtn = document.getElementById('summary-review-btn');
+  if (wrongCount > 0) {
+    reviewBtn.classList.remove('hidden');
+    reviewBtn.textContent = 'Powtórz pytania z niepełnym wynikiem (' + wrongCount + ')';
+    reviewBtn.onclick = () => startReviewMode('study');
+  }
+  const restartBtn = document.getElementById('summary-restart-btn');
+  restartBtn.classList.remove('hidden');
+  restartBtn.textContent = 'Zacznij naukę od nowa';
+  restartBtn.onclick = () => startStudyMode(true);
+}
+
+/* =========================================================
+   SYMULACJA KOLOKWIUM (KANGUR, DOMYŚLNIE 45 PYTAŃ / 60 MIN)
+   ========================================================= */
+let examTimerHandle = null;
+let lastExamReviewData = null;
+
+function updateExamAnsweredCounter() {
+  const total = appState.exam.questionIndices.length;
+  const answered = Object.keys(appState.exam.answers || {}).filter(
+    k => (appState.exam.answers[k] || []).length > 0
+  ).length;
+  document.getElementById('exam-answered-counter').textContent =
+    'Zaznaczono: ' + answered + ' / ' + total;
+}
+
+function startExamMode(fresh) {
+  if (!ensureDatabase()) return;
+  if (fresh || !appState.exam.active) {
+    const qCount = parseInt(document.getElementById('exam-count-select').value, 10) || 45;
+    const durMin = parseInt(document.getElementById('exam-time-select').value, 10) || 60;
+    const now = Date.now();
+    appState.exam = {
+      active: true,
+      finished: false,
+      questionIndices: drawBalancedExamIndices(qCount),
+      answers: {},
+      startTs: now,
+      endTs: now + durMin * 60 * 1000,
+      wrongIndices: [],
+      zeroIndices: [],
+      lastScore: null,
+      questionCount: qCount,
+      durationMin: durMin
+    };
+    saveState();
+  }
+  showScreen('exam-screen');
+  updateExamAnsweredCounter();
+
+  if (appState.exam.endTs - Date.now() <= 0) {
+    renderExamQuestions().then(() => finishExam(true));
+    return;
+  }
+  renderExamQuestions();
+  startExamTimer();
+}
+
+function renderExamQuestions() {
+  const container = document.getElementById('exam-quiz-container');
+  document.getElementById('exam-submit-btn').classList.remove('hidden');
+  return renderQuestionsInto(
+    container,
+    appState.exam.questionIndices,
+    1,
+    { allowInlineCheck: false }
+  ).then(() => {
+    applyStoredAnswers(container, appState.exam.answers);
+    updateExamAnsweredCounter();
+  });
+}
+
+function startExamTimer() {
+  if (examTimerHandle) clearInterval(examTimerHandle);
+  tickExamTimer();
+  examTimerHandle = setInterval(tickExamTimer, 1000);
+}
+
+function tickExamTimer() {
+  const remaining = appState.exam.endTs - Date.now();
+  const timerEl = document.getElementById('exam-timer');
+  if (remaining <= 0) {
+    timerEl.textContent = '00:00';
+    clearInterval(examTimerHandle);
+    finishExam(true);
+    return;
+  }
+  timerEl.textContent = formatTime(remaining);
+  timerEl.classList.toggle('timer-warning', remaining < 5 * 60 * 1000);
+}
+
+function finishExam(timeUp) {
+  if (examTimerHandle) clearInterval(examTimerHandle);
+  const container = document.getElementById('exam-quiz-container');
+  const result = gradeQuestionsInContainer(container, appState.exam.questionIndices);
+
+  lastExamReviewData = {
+    indices: appState.exam.questionIndices.slice(),
+    answers: JSON.parse(JSON.stringify(appState.exam.answers || {})),
+    catStats: result.catStats
+  };
+
+  appState.exam.finished = true;
+  appState.exam.active = false;
+  appState.exam.wrongIndices = result.wrong;
+  appState.exam.zeroIndices = result.zero;
+  appState.exam.lastScore = { score: result.score, total: result.total };
+  document.getElementById('exam-submit-btn').classList.add('hidden');
+  saveState();
+  showExamSummary(timeUp);
+}
+
+function renderExamReviewList(filterMode) {
+  const reviewContainer = document.getElementById('exam-review-container');
+  if (!lastExamReviewData) return;
+  const entries = lastExamReviewData.indices
+    .map((qIndex, pos) => ({ qIndex, num: pos + 1 }))
+    .filter(item => {
+      if (filterMode === 'imperfect') return appState.exam.wrongIndices.includes(item.qIndex);
+      if (filterMode === 'zero') return appState.exam.zeroIndices.includes(item.qIndex);
+      return true;
+    });
+
+  if (entries.length === 0) {
+    reviewContainer.innerHTML =
+      '<p style="text-align:center;color:var(--correct);font-weight:600;">Brak pytań spełniających ten filtr.</p>';
+    return;
+  }
+
+  clearMathIfPossible(reviewContainer);
+  reviewContainer.innerHTML = '';
+  entries.forEach(item => {
+    reviewContainer.appendChild(
+      buildQuestionElement(item.qIndex, item.num, { allowInlineCheck: false })
+    );
+  });
+  applyStoredAnswers(reviewContainer, lastExamReviewData.answers);
+  gradeQuestionsInContainer(reviewContainer, entries.map(e => e.qIndex));
+}
+
+function setActiveReviewFilter(activeId) {
+  ['filter-all-btn', 'filter-imperfect-btn', 'filter-zero-btn'].forEach(id => {
+    document.getElementById(id).classList.toggle('active', id === activeId);
+  });
+}
+
+function showExamSummary(timeUp) {
+  showScreen('summary-screen');
+  resetSummaryUI();
+  const score = appState.exam.lastScore.score;
+  const total = appState.exam.lastScore.total;
+  const pct = total ? Math.round(score / total * 100) : 0;
+
+  document.getElementById('summary-title').textContent =
+    timeUp ? 'Czas się skończył — wynik kolokwium' : 'Wynik symulacji kolokwium';
+  const scoreEl = document.getElementById('summary-score');
+  scoreEl.textContent = formatPoints(score) + ' / ' + total + ' pkt (' + pct + '%)';
+  scoreEl.style.color = colorForPercent(pct);
+
+  document.getElementById('summary-verdict').textContent =
+    pct >= 80 ? 'Zaliczone na bardzo dobrą ocenę!'
+    : (pct >= 50 ? 'Zaliczone! Przejrzyj poniżej pytania, na których straciłeś/aś punkty.' : 'Poniżej 50% — przeanalizuj wyjaśnienia i powtórz błędne pytania.');
+
+  if (lastExamReviewData && lastExamReviewData.catStats) {
+    renderCategoryBreakdown(document.getElementById('summary-breakdown'), lastExamReviewData.catStats);
+  }
+
+  const wrongCount = appState.exam.wrongIndices.length;
+  const reviewBtn = document.getElementById('summary-review-btn');
+  if (wrongCount > 0) {
+    reviewBtn.classList.remove('hidden');
+    reviewBtn.textContent = 'Powtórz pytania < 1 pkt (' + wrongCount + ')';
+    reviewBtn.onclick = () => startReviewMode('exam');
+  }
+
+  const restartBtn = document.getElementById('summary-restart-btn');
+  restartBtn.classList.remove('hidden');
+  restartBtn.textContent = 'Nowa symulacja kolokwium';
+  restartBtn.onclick = () => startExamMode(true);
+
+  if (lastExamReviewData) {
+    const wrapper = document.getElementById('exam-review-wrapper');
+    wrapper.classList.remove('hidden');
+    setActiveReviewFilter('filter-all-btn');
+    renderExamReviewList('all');
+  }
+}
+
+/* =========================================================
+   POWTÓRKA BŁĘDÓW (wspólna dla nauki i kolokwium)
+   ========================================================= */
+let reviewState = { source: null, indices: [], pageIndex: 0, score: 0 };
+
+function startReviewMode(source) {
+  const indices = (source === 'study' ? appState.study.wrongIndices : appState.exam.wrongIndices).slice();
+  if (indices.length === 0) return;
+  reviewState = { source, indices, pageIndex: 0, score: 0 };
+  showScreen('review-screen');
+  renderReviewPage();
+}
+
+function reviewTotalPages() { return Math.ceil(reviewState.indices.length / STUDY_PAGE_SIZE); }
+
+function currentReviewIndices() {
+  const start = reviewState.pageIndex * STUDY_PAGE_SIZE;
+  return reviewState.indices.slice(start, start + STUDY_PAGE_SIZE);
+}
+
+function renderReviewPage() {
+  const indices = currentReviewIndices();
+  document.getElementById('review-batch-result').classList.add('hidden');
+  document.getElementById('review-next-btn').classList.add('hidden');
+  document.getElementById('review-submit-btn').classList.remove('hidden');
+
+  document.getElementById('review-progress-text').textContent =
+    'Powtórka błędów — strona ' + (reviewState.pageIndex + 1) + ' z ' + reviewTotalPages() +
+    ' (łącznie ' + reviewState.indices.length + ' pytań)';
+
+  renderQuestionsInto(
+    document.getElementById('review-quiz-container'),
+    indices,
+    reviewState.pageIndex * STUDY_PAGE_SIZE + 1,
+    { allowInlineCheck: true }
+  );
+}
+
+function submitReviewPage() {
+  const indices = currentReviewIndices();
+  const container = document.getElementById('review-quiz-container');
+  const result = gradeQuestionsInContainer(container, indices);
+  reviewState.score += result.score;
+
+  const targetList = reviewState.source === 'study' ? appState.study.wrongIndices : appState.exam.wrongIndices;
+  indices.forEach(qIndex => {
+    if (!result.wrong.includes(qIndex)) {
+      const pos = targetList.indexOf(qIndex);
+      if (pos !== -1) targetList.splice(pos, 1);
+    }
+  });
+  saveState();
+
+  const isLastPage = (reviewState.pageIndex + 1) >= reviewTotalPages();
+  document.getElementById('review-submit-btn').classList.add('hidden');
+  const resultBox = document.getElementById('review-batch-result');
+  resultBox.classList.remove('hidden');
+  const pct = result.total ? Math.round(result.score / result.total * 100) : 0;
+  resultBox.style.borderLeftColor = colorForPercent(pct);
+  resultBox.innerHTML = 'Wynik: <strong>' + formatPoints(result.score) + ' / ' + result.total + ' pkt</strong> (' + pct + '%)';
+
+  const nextBtn = document.getElementById('review-next-btn');
+  nextBtn.textContent = isLastPage ? 'Zakończ powtórkę' : 'Następne pytania →';
+  nextBtn.classList.remove('hidden');
+  nextBtn.onclick = () => {
+    if (isLastPage) showReviewSummary();
+    else { reviewState.pageIndex++; renderReviewPage(); }
+  };
+
+  resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function showReviewSummary() {
+  showScreen('summary-screen');
+  resetSummaryUI();
+  const total = reviewState.indices.length;
+  const score = reviewState.score;
+  const pct = total ? Math.round(score / total * 100) : 0;
+  document.getElementById('summary-title').textContent = 'Podsumowanie powtórki błędów';
+  const scoreEl = document.getElementById('summary-score');
+  scoreEl.textContent = formatPoints(score) + ' / ' + total + ' pkt (' + pct + '%)';
+  scoreEl.style.color = colorForPercent(pct);
+  document.getElementById('summary-verdict').textContent =
+    pct === 100 ? 'Wszystkie powtarzane pytania opanowane na 100%!' : 'Dobra robota — pozostałe pytania z niepełnym wynikiem możesz powtórzyć ponownie.';
+
+  const remaining = reviewState.source === 'study' ? appState.study.wrongIndices.length : appState.exam.wrongIndices.length;
+  const reviewBtn = document.getElementById('summary-review-btn');
+  if (remaining > 0) {
+    reviewBtn.classList.remove('hidden');
+    reviewBtn.textContent = 'Powtórz pozostałe pytania (' + remaining + ')';
+    reviewBtn.onclick = () => startReviewMode(reviewState.source);
+  }
+}
+
+function resetSummaryUI() {
+  document.getElementById('summary-review-btn').classList.add('hidden');
+  document.getElementById('summary-restart-btn').classList.add('hidden');
+  document.getElementById('summary-breakdown').classList.add('hidden');
+  document.getElementById('exam-review-wrapper').classList.add('hidden');
+  document.getElementById('summary-verdict').textContent = '';
+}
+
+/* =========================================================
+   INICJALIZACJA
+   ========================================================= */
+function attachEventListeners() {
+  document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+    const curr = document.documentElement.getAttribute('data-theme') || 'light';
+    const next = curr === 'dark' ? 'light' : 'dark';
+    localStorage.setItem(THEME_KEY, next);
+    applyTheme(next);
+  });
+
+  document.getElementById('start-study-btn').addEventListener('click', () => {
+    if (!ensureDatabase()) return;
+    const selectedFilter = document.getElementById('study-category-select').value;
+    if (appState.study.pageIndex > 0 && !appState.study.finished && appState.study.filter === selectedFilter) {
+      startStudyMode(!confirm('Masz zapisany postęp w tym zakresie. Kontynuować od miejsca, w którym skończyłeś/aś?'));
+    } else startStudyMode(true);
+  });
+
+  document.getElementById('start-exam-btn').addEventListener('click', () => {
+    if (!ensureDatabase()) return;
+    if (appState.exam.active && !appState.exam.finished) {
+      startExamMode(!confirm('Masz symulację kolokwium w trakcie. Kontynuować?'));
+    } else startExamMode(true);
+  });
+
+  document.getElementById('reset-progress-btn').addEventListener('click', () => {
+    if (confirm('Czy na pewno chcesz usunąć cały zapisany postęp (naukę i symulacje)?')) {
+      appState = defaultState();
+      saveState();
+      renderMenu();
+    }
+  });
+
+  document.getElementById('study-submit-btn').addEventListener('click', submitStudyPage);
+  document.getElementById('review-submit-btn').addEventListener('click', submitReviewPage);
+
+  document.getElementById('exam-submit-btn').addEventListener('click', () => {
+    if (confirm('Czy na pewno chcesz zakończyć kolokwium i zobaczyć wynik wraz z wyjaśnieniami?')) finishExam(false);
+  });
+
+  document.getElementById('exam-quiz-container').addEventListener('change', e => {
+    if (!e.target.matches('input[type="checkbox"]')) return;
+    const block = e.target.closest('.question-block');
+    const qIndex = block.dataset.qindex;
+    appState.exam.answers[qIndex] = Array.from(block.querySelectorAll('input:checked')).map(inp => +inp.dataset.optindex);
+    saveState();
+    updateExamAnsweredCounter();
+  });
+
+  document.getElementById('filter-all-btn').addEventListener('click', () => {
+    setActiveReviewFilter('filter-all-btn');
+    renderExamReviewList('all');
+  });
+
+  document.getElementById('filter-imperfect-btn').addEventListener('click', () => {
+    setActiveReviewFilter('filter-imperfect-btn');
+    renderExamReviewList('imperfect');
+  });
+
+  document.getElementById('filter-zero-btn').addEventListener('click', () => {
+    setActiveReviewFilter('filter-zero-btn');
+    renderExamReviewList('zero');
+  });
+
+  document.getElementById('study-menu-btn').addEventListener('click', () => {
+    if (confirm('Niezapisane odpowiedzi na tej stronie zostaną utracone (wcześniejszy postęp jest zapisany). Wrócić do menu?')) goToMenu();
+  });
+  document.getElementById('review-menu-btn').addEventListener('click', () => {
+    if (confirm('Niezapisane odpowiedzi na tej stronie zostaną utracone. Wrócić do menu?')) goToMenu();
+  });
+  document.getElementById('exam-menu-btn').addEventListener('click', () => {
+    if (confirm('Wrócisz do menu, ale czas kolokwium nadal będzie upływał w tle. Kontynuować?')) goToMenu();
+  });
+
+  document.getElementById('summary-menu-btn').addEventListener('click', goToMenu);
+}
+
+function init() {
+  attachEventListeners();
+  renderMenu();
+  showScreen('menu-screen');
+}
+
+init();
+</script>
+</body>
+</html>

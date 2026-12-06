@@ -1,10 +1,21 @@
-# AGH Quiz
+# Quiz — Metody Numeryczne (AGH)
 
-Repozytorium z interaktywnymi quizami przygotowującymi do kolokwiów i egzaminów na AGH (sam kod źródłowy oraz bazy pytań, bez materiałów dydaktycznych/PDF).
+Interaktywny quiz przygotowujący do kolokwium z Metod Numerycznych (styl „Kangur matematyczny” — wielokrotny wybór z zaznaczaniem krzyżykiem `✕` i punktacją ułamkową).
 
-## Archiwum quizów
+## Zasady punktacji (Kangur)
+- Każde pytanie jest warte maksymalnie **1.00 pkt**.
+- Jeżeli pytanie ma $k$ poprawnych odpowiedzi, każda poprawnie zaznaczona odpowiedź daje $+1/k$ pkt, a każda błędnie zaznaczona odejmuje $-1/k$ pkt (do minimum $0$ pkt za pytanie).
 
-Poprzednie quizy zostały zarchiwizowane w katalogu [`archive/`](archive/):
+## Kategorie pytań (łącznie 258 pytań)
+1. **Pytania z kolokwiów** — baza 158 pytań ze wszystkich archiwalnych kolokwiów i kartkówek (wraz z intuicyjnymi wyjaśnieniami).
+2. **Pytania od studentów** — kategoria przygotowana do uzupełnienia.
+3. **Pytania autorskie** — 100 podchwytliwych pytań przekrojowych (wszystkie wykłady, laby, algebra liniowa oraz iteracyjne wyznaczanie wartości własnych i algorytm QR).
 
-- **Algorytmy i Struktury Danych (AiSD)** — [`archive/aisd/`](archive/aisd/) ([otwórz `index.html`](archive/aisd/index.html))
-- **Elementy Fizyki Współczesnej (EFW)** — [`archive/efw/`](archive/efw/) ([otwórz `index.html`](archive/efw/index.html))
+## Tryby pracy
+- **Tryb Nauki**: rozwiązywanie bazy w turach po 20 pytań z wyborem kategorii oraz natychmiastowym sprawdzaniem i wyjaśnieniami.
+- **Tryb Kolokwium**: symulacja testu na czas (domyślnie 45 pytań, 60 minut) z punktacją ułamkową, rozkładem wyników i przeglądem odpowiedzi.
+- **Powtórka błędów**: ponowne rozwiązywanie wszystkich pytań z wynikiem poniżej 1.00 pkt.
+
+## Archiwum poprzednich quizów
+- **Algorytmy i Struktury Danych (AiSD)** — [`archive/aisd/`](archive/aisd/)
+- **Elementy Fizyki Współczesnej (EFW)** — [`archive/efw/`](archive/efw/)
