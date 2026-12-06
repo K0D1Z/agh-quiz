@@ -2,7 +2,7 @@
 // Struktura kategorii:
 // 1. "Pytania z kolokwiów" — dosłowne pytania ze wszystkich archiwalnych kolokwiów i kartkówek
 // 2. "Pytania od studentów" — kategoria na pytania zaproponowane przez studentów (do uzupełnienia)
-// 3. "Pytania autorskie" — 220 pytań (100 podchwytliwych + 120 przekrojowych z wykładów, labów, algebry i QR)
+// 3. "Pytania autorskie" — 224 pytania (100 podchwytliwych + 124 przekrojowe z wykładów, labów, algebry i QR)
 
 const QUIZ_CATEGORIES = [
   "Pytania z kolokwiów",
@@ -2005,7 +2005,7 @@ const questionDatabase = [
   },
 
   // =========================================================================
-  // KATEGORIA 3: PYTANIA AUTORSKIE (220 pytań — przekrojowo z całego kursu)
+  // KATEGORIA 3: PYTANIA AUTORSKIE (224 pytania — przekrojowo z całego kursu)
   // =========================================================================
 
   // --- A. Iteracyjne wyznaczanie wartości i wektorów własnych + algorytm QR (12 pytań) ---
@@ -4924,6 +4924,60 @@ const questionDatabase = [
       { text: "Macierz symetryczna mająca wartości własne $\\{2, -3, 5\\}$ jest dodatnio określona, ponieważ większość jej wartości własnych jest dodatnia.", isCorrect: false }
     ],
     explanation: "Ta klasyfikacja łączy bezpośrednio Algebrę 1 z optymalizacją (klasyfikacja hesjanu: minimum / maksimum / punkt siodłowy!) oraz rozkładem Cholesky'ego (wymaga ścisłej dodatniej określoności, czyli wszystkich $\\lambda_i > 0$ — przy $\\lambda = 0$ macierz jest osobliwa!)."
+  },
+
+  // --- AB. Uzupełnienie detali z SVD Overview.pdf i IEEE754v.2.0.pdf (4 pytania) ---
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 6: SVD (Golub-Kahan)",
+    text: "W materiałach `SVD Overview.pdf` wyjaśniono, jak biblioteki numeryczne (np. LAPACK / NumPy) faktycznie wyznaczają rozkład SVD macierzy $A$. Które stwierdzenia są prawdziwe?",
+    options: [
+      { text: "Komputer nie liczy SVD przez jawne utworzenie $A^T A$, bo podnosi to $\\kappa(A)$ do kwadratu i niszczy małe wartości szczególne.", isCorrect: true },
+      { text: "Algorytm Goluba-Kahana sprowadza najpierw macierz odbiciami Householdera do postaci dwudiagonalnej, a potem stosuje wariant algorytmu QR.", isCorrect: true },
+      { text: "Wszystkie kroki algorytmu Goluba-Kahana opierają się na przekształceniach ortogonalnych, dzięki czemu błędy zaokrągleń się nie wzmacniają.", isCorrect: true },
+      { text: "Biblioteka NumPy liczy SVD zawsze poprzez wyznaczenie wielomianu charakterystycznego macierzy $A^T A$ i znalezienie jego pierwiastków metodą Newtona.", isCorrect: false },
+      { text: "Sprowadzenie macierzy do postaci dwudiagonalnej wymaga odwrócenia macierzy $A$, więc działa wyłącznie dla macierzy kwadratowych nieosobliwych.", isCorrect: false }
+    ],
+    explanation: "Przepis przez wartości własne $A^T A$ jest świetny do ręcznego liczenia na kartce (np. dla $2\\times 2$), ale zły dla komputera: jeśli $\\kappa(A) = 10^8$, to $\\kappa(A^T A) = 10^{16}$ i małe $\\sigma_i$ giną w `double`! Dlatego LAPACK używa dwuetapowego algorytmu Goluba-Kahana: redukcja Householdera do postaci dwudiagonalnej + iteracje QR."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 6: SVD vs JPEG",
+    text: "W materiałach `SVD Overview.pdf` porównano kompresję obrazów za pomocą SVD z formatem JPEG (dyskretna transformata kosinusowa DCT na kafelkach $8 \\times 8$). Dlaczego w praktyce JPEG kompresuje zdjęcia lepiej niż SVD?",
+    options: [
+      { text: "W kompresji SVD wektory bazowe $u_i$ i $v_i$ zależą od konkretnego zdjęcia, więc muszą zostać zapisane razem z obrazem, podczas gdy baza DCT w JPEG jest stała i znana z góry.", isCorrect: true },
+      { text: "Mimo twierdzenia Eckarta-Younga (najlepsza macierz rzędu $k$) JPEG nie musi przechowywać macierzy bazy $U$ i $V^T$ w pliku, lecz jedynie skwantowane współczynniki.", isCorrect: true },
+      { text: "JPEG kompresuje lepiej wyłącznie dlatego, że dla każdej macierzy daje mniejszy błąd rzędu $k$ w normie Frobeniusa niż rozkład SVD.", isCorrect: false },
+      { text: "Rozkład SVD nie działa na obrazach w skali szarości ani na kanałach RGB, ponieważ wymaga macierzy kwadratowych o rozmiarze będącym potęgą dwójki.", isCorrect: false },
+      { text: "Format JPEG oblicza pełny globalny rozkład SVD całego zdjęcia i zapisuje w pliku wszystkie kolumny macierzy $U$ oraz wiersze macierzy $V^T$.", isCorrect: false }
+    ],
+    explanation: "Twierdzenie Eckarta-Younga mówi, że $A_k$ z SVD jest optymalną macierzą rzędu $k$, ALE w SVD za każdy „klocek” płacimy zapisaniem $m + n + 1$ liczb (własne $u_i, v_i$ dla każdego zdjęcia!). W JPEG baza kosinusowa (DCT na blokach $8\\times 8$) jest z góry ustalona przez standard, więc dekoder już ją zna i nie trzeba jej przesyłać w pliku."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 6: Diagonalizacja a SVD",
+    text: "Porównaj diagonalizację $A = P D P^{-1}$ z rozkładem SVD $A = U \\Sigma V^T$ (na podstawie `SVD Overview.pdf`, w tym przykładu macierzy $A = \\begin{bmatrix} 1 & 1000 \\\\ 0 & 1 \\end{bmatrix}$). Zaznacz prawdziwe zdania:",
+    options: [
+      { text: "Diagonalizacja używa jednej bazy $P$ (która bywa nieortogonalna lub nie istnieje), a SVD dwóch zawsze ortogonalnych baz ($V$ na wejściu, $U$ na wyjściu) i istnieje dla każdej macierzy.", isCorrect: true },
+      { text: "Dla $A = \\begin{bmatrix} 1 & 1000 \\\\ 0 & 1 \\end{bmatrix}$ obie wartości własne wynoszą $1$, lecz wartości szczególne to ok. $1000$ i $0.001$ ($\\kappa_2 \\approx 10^6$) — o wzmacnianiu błędów mówią $\\sigma_i$, nie $\\lambda_i$.", isCorrect: true },
+      { text: "Diagonalizacja odpowiada na pytanie o wielokrotne działanie $A^k$ (np. układy dynamiczne, PageRank), a SVD o jednorazowe wzmacnianie, kompresję i uwarunkowanie.", isCorrect: true },
+      { text: "Skoro macierz $A = \\begin{bmatrix} 1 & 1000 \\\\ 0 & 1 \\end{bmatrix}$ ma obie wartości własne równe $1$, to jej wskaźnik uwarunkowania $\\kappa_2(A)$ wynosi dokładnie $1$.", isCorrect: false },
+      { text: "Macierz obrotu o $90^\\circ$ ma zerowe wartości szczególne, ponieważ jej wartości własne $\\pm i$ nie są liczbami rzeczywistymi.", isCorrect: false }
+    ],
+    explanation: "Znakomite porównanie ze str. 6 `SVD Overview.pdf`: macierz $\\begin{bmatrix} 1 & 1000 \\\\ 0 & 1 \\end{bmatrix}$ wygląda niewinnie przez $\\lambda = 1, 1$, ale jest skrajnie źle uwarunkowana ($\\kappa_2 \\approx 10^6$)! Z kolei obrót o $90^\\circ$ ma zespolone wartości własne $\\pm i$, ale obie wartości szczególne równe $1$ (bo niczego nie rozciąga)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 1: IEEE 754 (detale)",
+    text: "Jakie kompromisy projektowe i wartości specjalne opisano w materiałach `IEEE754v.2.0.pdf`?",
+    options: [
+      { text: "Przy ustalonej liczbie bitów (np. 64 bity) zachodzi kompromis między zakresem/skalą (bity cechy) a dokładnością względną (bity mantysy).", isCorrect: true },
+      { text: "Pominięcie wiodącej jedynki w znormalizowanej mantysie $M \\in [1, 2)$ daje dodatkowy bit precyzji bez zwiększania rozmiaru liczby.", isCorrect: true },
+      { text: "W ramach `NaN` standard wyróżnia m.in. `qNaN` (quiet NaN — pierwszy bit mantysy `1`) oraz `sNaN` (signaling NaN — pierwszy bit mantysy `0`, reszta niezerowa).", isCorrect: true },
+      { text: "Przeznaczenie większej liczby bitów na cechę przy stałym rozmiarze słowa 64-bitowego zwiększa jednocześnie zakres liczb oraz liczbę cyfr znaczących mantysy.", isCorrect: false },
+      { text: "W standardzie IEEE 754 liczba zero może być zapisana bezpośrednio przy użyciu znormalizowanej mantysy z przedziału $[1, 2)$ bez specjalnego kodu cechy.", isCorrect: false }
+    ],
+    explanation: "W formacie o stałej liczbie bitów (np. `float16` vs `bfloat16`, `float32`, `float64`) więcej bitów cechy = większy zakres kosztem mniejszej precyzji mantysy! Ponieważ $1.m \\cdot 2^c$ nigdy nie daje zera, zero (oraz liczby subnormal) wymaga specjalnego kodu cechy `000...0`."
   }
 ];
 
