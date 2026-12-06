@@ -6,10 +6,10 @@ Interaktywny quiz przygotowujący do kolokwium z Metod Numerycznych (styl „Kan
 - Każde pytanie jest warte maksymalnie **1.00 pkt**.
 - Jeżeli pytanie ma $k$ poprawnych odpowiedzi, każda poprawnie zaznaczona odpowiedź daje $+1/k$ pkt, a każda błędnie zaznaczona odejmuje $-1/k$ pkt (do minimum $0$ pkt za pytanie).
 
-## Kategorie pytań (łącznie 258 pytań)
+## Kategorie pytań (łącznie 378 pytań)
 1. **Pytania z kolokwiów** — baza 158 pytań ze wszystkich archiwalnych kolokwiów i kartkówek (wraz z intuicyjnymi wyjaśnieniami).
 2. **Pytania od studentów** — kategoria przygotowana do uzupełnienia.
-3. **Pytania autorskie** — 100 podchwytliwych pytań przekrojowych (wszystkie wykłady, laby, algebra liniowa oraz iteracyjne wyznaczanie wartości własnych i algorytm QR).
+3. **Pytania autorskie** — 220 pytań (100 podchwytliwych + 120 kompleksowych pytań w stylu prowadzącego z wszystkich wykładów, labów, algebry liniowej oraz wartości własnych i algorytmu QR).
 
 ## Tryby pracy
 - **Tryb Nauki**: rozwiązywanie bazy w turach po 20 pytań z wyborem kategorii oraz natychmiastowym sprawdzaniem i wyjaśnieniami.

@@ -2,7 +2,7 @@
 // Struktura kategorii:
 // 1. "Pytania z kolokwiów" — dosłowne pytania ze wszystkich archiwalnych kolokwiów i kartkówek
 // 2. "Pytania od studentów" — kategoria na pytania zaproponowane przez studentów (do uzupełnienia)
-// 3. "Pytania autorskie" — 100 pytań opartych na wykładach, labach, algebrze i algorytmie QR
+// 3. "Pytania autorskie" — 220 pytań (100 podchwytliwych + 120 przekrojowych z wykładów, labów, algebry i QR)
 
 const QUIZ_CATEGORIES = [
   "Pytania z kolokwiów",
@@ -2005,7 +2005,7 @@ const questionDatabase = [
   },
 
   // =========================================================================
-  // KATEGORIA 3: PYTANIA AUTORSKIE (100 pytań — intuicja, łączenie faktów, Kangur)
+  // KATEGORIA 3: PYTANIA AUTORSKIE (220 pytań — przekrojowo z całego kursu)
   // =========================================================================
 
   // --- A. Iteracyjne wyznaczanie wartości i wektorów własnych + algorytm QR (12 pytań) ---
@@ -3340,6 +3340,1590 @@ const questionDatabase = [
       { text: "Działa wyłącznie w całkowaniu numerycznym i nie można jej zastosować do formuł różniczkowania numerycznego.", isCorrect: false }
     ],
     explanation: "Jeżeli $A(h) = A + C h^p + O(h^q)$, to $A(h/2) = A + C (h/2)^p + O(h^q)$ — odpowiednia kombinacja $\\frac{2^p A(h/2) - A(h)}{2^p - 1}$ całkowicie kasuje nieznany składnik $C h^p$! Działa tak samo w całkowaniu (złożone trapezy $\\to$ Simpson $\\to$ metoda Romberga!) jak w różniczkowaniu, ale dla bardzo małych $h$ nie usuwa błędów zaokrągleń."
+  },
+
+  // =========================================================================
+  // CZĘŚĆ II: KOMPLEKSOWE PYTANIA W STYLU PROWADZĄCEGO — WYKŁADY I LABY (120 pytań)
+  // =========================================================================
+
+  // --- R. Wykład 1 & Lab 1–2: Wstęp, błędy numeryczne, IEEE 754, Python/NumPy (18 pytań) ---
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 1: Wstęp i błędy",
+    text: "Czym różnią się metody numeryczne od obliczeń symbolicznych (Wykład 1)? Zaznacz wszystkie prawdziwe stwierdzenia:",
+    options: [
+      { text: "Metody numeryczne operują na konkretnych liczbach, a obliczenia symboliczne na wyrażeniach algebraicznych.", isCorrect: true },
+      { text: "Metody numeryczne pozwalają rozwiązywać zadania bez wzorów ogólnych (np. równania stopnia $> 4$).", isCorrect: true },
+      { text: "Podstawowymi kryteriami oceny algorytmu numerycznego są koszt (czas) obliczeń oraz dokładność wyniku.", isCorrect: true },
+      { text: "Obliczenia symboliczne potrafią zawsze wyznaczyć zwarty wzór algebraiczny dla każdej całki oznaczonej.", isCorrect: false },
+      { text: "Metody numeryczne nie są używane w uczeniu maszynowym.", isCorrect: false }
+    ],
+    explanation: "Z Wykładu 1: metody numeryczne rozwiązują zadania za pomocą operacji na liczbach (oceniane przez koszt i dokładność) i stanowią fundament współczesnych algorytmów analizy danych oraz uczenia maszynowego. Pozwalają rozwiązywać zadania, dla których nie istnieje ogólny wzór symboliczny (np. równania stopnia $\\ge 5$ z tw. Abela-Ruffiniego)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 1: Wstęp i błędy",
+    text: "Jak na Wykładzie 1 zdefiniowano zadanie numeryczne oraz algorytm numeryczny?",
+    options: [
+      { text: "Zadanie numeryczne opisuje jednoznacznie związek między danymi wejściowymi a wynikami.", isCorrect: true },
+      { text: "Algorytm to jednoznaczny opis skończonej sekwencji operacji przekształcających wejście w wyjście.", isCorrect: true },
+      { text: "Algorytm numeryczny może z definicji składać się z nieskończonej liczby kroków bez żadnego kryterium zakończenia obliczeń i warunku stopu.", isCorrect: false },
+      { text: "Zadanie numeryczne oraz algorytm numeryczny to pojęcia tożsame — każdy problem matematyczny ma wyłącznie jeden algorytm rozwiązania.", isCorrect: false },
+      { text: "W analizie błędów dodawanie i mnożenie liczb całkowitych (bez przepełnienia) zawsze generuje błąd zaokrąglenia mantysy.", isCorrect: false }
+    ],
+    explanation: "Zadanie (problem) opisuje relację wejście $\\to$ wyjście, natomiast algorytm to konkretna, skończona procedura obliczeniowa (dla jednego zadania istnieje wiele algorytmów o różnej stabilności i koszcie!). Dodawanie i mnożenie liczb całkowitych nie wprowadza błędów zaokrągleń, o ile wynik mieści się w zakresie typu."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 1: Wstęp i błędy",
+    text: "Jakie są trzy główne źródła błędów w obliczeniach numerycznych omówione na Wykładzie 1?",
+    options: [
+      { text: "Dane wejściowe: błędy pomiarowe oraz błędy reprezentacji przy zapisie w pamięci.", isCorrect: true },
+      { text: "Operacje arytmetyczne: przenoszenie wcześniejszych błędów oraz nowe błędy zaokrągleń.", isCorrect: true },
+      { text: "Algorytm: błąd obcięcia wynikający z przerwania nieskończonego procesu po skończonej liczbie kroków.", isCorrect: true },
+      { text: "Wyłącznie błędy składniowe kodu oraz taktowanie procesora.", isCorrect: false },
+      { text: "Błąd zaokrąglenia występuje wyłącznie przy wczytywaniu danych z pliku, a operacje arytmetyczne są zawsze bezbłędne.", isCorrect: false }
+    ],
+    explanation: "Wykład 1 wyróżnia 3 źródła: (1) dane wejściowe (błąd pomiaru + reprezentacji), (2) operacje arytmetyczne (propagacja + zaokrąglenia — nawet działanie na dokładnie zapisanych liczbach może wymagać zaokrąglenia wyniku!), (3) algorytm (błąd obcięcia / truncation error)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 1: Wstęp i błędy",
+    text: "Porównaj błąd bezwzględny $\\Delta = |x_0 - x|$ oraz błąd względny $\\delta = \\frac{|x_0 - x|}{|x_0|}$ (Wykład 1). Które stwierdzenia są prawdziwe?",
+    options: [
+      { text: "Błąd bezwzględny $1\\text{ mm}$ ma inne znaczenie dla odległości między miastami niż dla grubości włosa.", isCorrect: true },
+      { text: "Błędu względnego nie należy stosować, gdy dokładna wartość $x_0$ jest równa lub bliska zeru.", isCorrect: true },
+      { text: "Błąd względny jest zawsze dobrze określony dla $x_0 = 0$.", isCorrect: false },
+      { text: "Błąd bezwzględny i względny przyjmują zawsze tę samą wartość dla $x_0 > 0$.", isCorrect: false },
+      { text: "Błąd względny ma tę samą jednostkę co mierzone dane (np. metry).", isCorrect: false }
+    ],
+    explanation: "Błąd bezwzględny zależy od skali zjawiska ($1\\text{ mm}$ to ogromny błąd dla mikroskopu i znikomy dla dystansu 100 km). Błąd względny uniezależnia ocenę od skali, ale traci sens (lub wybucha) dla $x_0 \\approx 0$."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 1: IEEE 754",
+    text: "Jak na Wykładzie 1 określono dokładność maszynową $\\varepsilon$ oraz maksymalny względny błąd zaokrąglenia w IEEE 754?",
+    options: [
+      { text: "Dokładność maszynowa $\\varepsilon$ to odległość między $1$ a najmniejszą reprezentowalną liczbą większą od $1$.", isCorrect: true },
+      { text: "Dla liczb znormalizowanych maksymalny względny błąd zaokrąglenia wynosi $\\varepsilon / 2$.", isCorrect: true },
+      { text: "Dla liczb nieznormalizowanych (subnormal) maksymalny względny błąd zaokrąglenia przekracza $\\varepsilon / 2$.", isCorrect: true },
+      { text: "Dokładność maszynowa $\\varepsilon$ jest równa maksymalnemu błędowi bezwzględnemu dla dowolnie dużej liczby zmiennoprzecinkowej w formacie `double`.", isCorrect: false },
+      { text: "Dla liczb nieznormalizowanych błąd względny zaokrąglenia wynosi zawsze zero.", isCorrect: false }
+    ],
+    explanation: "Slajdy 21 i 23 Wykładu 1: dla liczb znormalizowanych ($1.m_1 m_2 \\dots \\cdot 2^c$) maksymalny względny błąd zaokrąglenia to dokładnie $\\varepsilon/2$ (w `double`: $2^{-53} \\approx 1.11 \\cdot 10^{-16}$). Dla liczb nieznormalizowanych ($0.m_1 m_2 \\dots \\cdot 2^{-1022}$) tracimy wiodące cyfry znaczące, więc błąd względny rośnie powyżej $\\varepsilon/2$."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 1: IEEE 754",
+    text: "W jaki sposób kodowana jest cecha (wykładnik) oraz wartości specjalne w formacie IEEE 754 `double` (1 bit znaku, 11 bitów cechy, 52 bity mantysy)?",
+    options: [
+      { text: "Cecha jest kodowana z przesunięciem (bias) równym $1023$, a nie w kodzie uzupełnieniowym U2.", isCorrect: true },
+      { text: "Zakres wykładników znormalizowanych to $[-1022, 1023]$, bo kody `000` i `7ff` (hex) są specjalne.", isCorrect: true },
+      { text: "Cecha `000` z niezerową mantysą oznacza liczby subnormal z niejawnym bitem `0` zamiast `1`.", isCorrect: true },
+      { text: "Cecha `7ff` z zerową mantysą koduje `Inf`, a z niezerową mantysą koduje wartość `NaN`.", isCorrect: true },
+      { text: "Wszystkie $2^{11} = 2048$ kombinacji bitów cechy służą wyłącznie do zapisu liczb znormalizowanych o niejawnym bicie równym `1`.", isCorrect: false }
+    ],
+    explanation: "Kodowanie z przesunięciem $+1023$ ułatwia sprzętowe porównywanie liczb jak zwykłych intów! Skrajne wartości cechy (`000` i `7ff`) obsługują zero (`+0`, `-0`), liczby subnormal (do $\\approx 4.94 \\cdot 10^{-324}$), `±Inf` oraz `NaN`."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 2: IEEE 754",
+    text: "Na Laboratorium 2 badano w zapisie szesnastkowym, które liczby `float64` mają tę samą mantysę, a które tę samą cechę $c$. Zaznacz wszystkie poprawne wnioski:",
+    options: [
+      { text: "Tę samą mantysę mają liczby różniące się mnożeniem lub dzieleniem przez całkowitą potęgę dwójki ($x_1 \\cdot 2^k$).", isCorrect: true },
+      { text: "W każdym przedziale $[2^c, 2^{c+1})$ dla ustalonej cechy $c$ znajduje się dokładnie $2^{52}$ liczb dokładnie reprezentowanych.", isCorrect: true },
+      { text: "Odległość między sąsiednimi liczbami (krok ULP) w przedziale $[2^c, 2^{c+1})$ maleje dwukrotnie wraz z każdym wzrostem cechy $c$ o $1$.", isCorrect: false },
+      { text: "W przedziale $[1024, 2048)$ znajduje się dokładnie tysiąc razy więcej liczb reprezentowanych w `double` niż w przedziale $[1, 2)$.", isCorrect: false },
+      { text: "Liczby znormalizowane o ustalonej cesze $c$ zajmują zawsze przedział o stałej długości $1$, niezależnie od wartości wykładnika $c$.", isCorrect: false }
+    ],
+    explanation: "Każdy przedział $[2^c, 2^{c+1})$ ma dokładnie $2^{52}$ liczb (tyle, ile kombinacji bitów mantysy!). Ponieważ długość przedziału $2^c$ podwaja się co każdą cechę, krok ULP rośnie dwukrotnie ($2^{c-52}$), dzięki czemu maksymalny błąd względny pozostaje stały ($\\varepsilon/2$)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 1: Analiza błędów",
+    text: "Co wynika z różniczkowej analizy błędu pojedynczych operacji arytmetycznych omówionej na Wykładzie 1 (gdzie dodawanie i odejmowanie rozważamy dla argumentów tego samego znaku)?",
+    options: [
+      { text: "Mnożenie liczby zaburzonej przez dokładną stałą $y = a \\cdot x$ nie zmienia jej błędu względnego ($\\Delta y / y \\approx \\Delta x / x$).", isCorrect: true },
+      { text: "Przy mnożeniu dwóch zaburzonych liczb $y = x_1 \\cdot x_2$ błąd względny wyniku jest w przybliżeniu sumą błędów względnych czynników.", isCorrect: true },
+      { text: "Przy dodawaniu dwóch liczb tego samego znaku błąd względny wyniku nie przekracza sumy błędów względnych składników.", isCorrect: true },
+      { text: "Jedynie operacja odejmowania dwóch bliskich sobie liczb tego samego znaku może drastycznie wzmocnić błąd względny danych wejściowych.", isCorrect: true },
+      { text: "Mnożenie dwóch liczb tego samego znaku wzmacnia błąd względny znacznie silniej niż odejmowanie dwóch niemal równych liczb.", isCorrect: false }
+    ],
+    explanation: "Z Wykładu 1 (slajdy 29–33): dla $ax$ błąd względny się zachowuje, dla $x_1 x_2$ błędy względne się sumują, dla $x_1 + x_2$ (ten sam znak) błąd względny nie rośnie ponad $\\delta_1 + \\delta_2$. Natomiast w $x_1 - x_2$ mianownik $x_1 - x_2 \\approx 0$ powoduje eksplozję błędu względnego (utratę cyfr znaczących)!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 1: IEEE 754",
+    text: "Jakie alternatywne podejścia do klasycznej arytmetyki zmiennoprzecinkowej IEEE 754 wymieniono na zakończenie Wykładu 1?",
+    options: [
+      { text: "Arytmetyka mieszanej precyzji (mixed-precision arithmetic), łącząca różne formaty (np. `float16`, `float32`, `float64`) dla przyspieszenia obliczeń.", isCorrect: true },
+      { text: "Arytmetyka przedziałowa (interval arithmetic), w której każdą liczbę zastępuje się przedziałem gwarantującym zawieranie dokładnej wartości.", isCorrect: true },
+      { text: "Format Universal numbers (Posits / Unum) o zmiennej liczbie bitów przeznaczanych na cechę i mantysę.", isCorrect: true },
+      { text: "Zapis wszystkich liczb rzeczywistych wyłącznie w kodzie rzymskim, który eliminuje błąd reprezentacji ułamków okresowych.", isCorrect: false },
+      { text: "Zastąpienie wszystkich obliczeń zmiennoprzecinkowych typem `bool`, co redukuje błąd zaokrągleń do zera.", isCorrect: false }
+    ],
+    explanation: "Na slajdzie 35 Wykładu 1 prowadzący wskazuje trzy główne kierunki alternatywne/uzupełniające dla klasycznego IEEE 754: mixed-precision (szeroko używane m.in. na GPU w AI!), arytmetykę przedziałową (gwarantowane oszacowania błędów) oraz Posits (Unum)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 1: Python i NumPy",
+    text: "Jakie dobre praktyki pracy z biblioteką NumPy omówiono na Laboratorium 1?",
+    options: [
+      { text: "Tablica `numpy.ndarray` jest homogeniczna (wszystkie elementy mają jeden typ danych), co zapewnia wydajność.", isCorrect: true },
+      { text: "Typ `numpy.matrix` jest przestarzały (deprecated) — zamiast niego należy używać 2D `ndarray` i operatora `@`.", isCorrect: true },
+      { text: "Do przechowywania danych heterogenicznych (różnych typów w kolumnach) służy w NumPy wyłącznie przestarzały typ `np.matrix`.", isCorrect: false },
+      { text: "Funkcja `reshape()` pozwala zmienić kształt tablicy na dowolne wymiary, nawet gdy łączna liczba elementów nie zgadza się ze starą tablicą.", isCorrect: false },
+      { text: "Funkcja `math.sqrt` jest w obliczeniach wektorowych lepsza od `np.sqrt`, ponieważ działa bezpośrednio na wielowymiarowych tablicach `ndarray`.", isCorrect: false }
+    ],
+    explanation: "Z Lab 1: `ndarray` jest homogeniczna (do danych heterogenicznych używa się np. `pandas.DataFrame`), `np.matrix` jest deprecated, funkcje `numpy` działają na całych tablicach, a `reshape()` wymaga zachowania łącznej liczby elementów."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 1: Python i NumPy",
+    text: "W jaki sposób w obliczeniach numerycznych (Lab 1) sensownie porównuje się dwie macierze $A$ i $B$ pod kątem równości lub podobieństwa?",
+    options: [
+      { text: "Poprzez obliczenie normy ich różnicy $\\|A - B\\|$ (np. Frobeniusa lub maksimum) i porównanie jej z zadaną tolerancją.", isCorrect: true },
+      { text: "Za pomocą funkcji `np.allclose(A, B)`, która porównuje elementy z uwzględnieniem tolerancji względnej i bezwzględnej.", isCorrect: true },
+      { text: "Wizualnie, wyświetlając macierz różnicy $|A - B|$ w postaci mapy kolorów (heatmapy) z odpowiednią skalą barw (`cmap`).", isCorrect: true },
+      { text: "Wyłącznie za pomocą operatora dokładnej równości `==` dla wszystkich par liczb zmiennoprzecinkowych, bez żadnej tolerancji.", isCorrect: false },
+      { text: "Poprzez porównanie samych wyznaczników $\\det(A) == \\det(B)$, co jednoznacznie dowodzi identyczności wszystkich elementów obu macierzy.", isCorrect: false }
+    ],
+    explanation: "W arytmetyce zmiennoprzecinkowej bezpośrednie `==` niemal zawsze zawodzi przez błędy rzędu $10^{-16}$. Zamiast tego używamy `np.allclose`, normy macierzy różnicy $\\|A - B\\|$ lub wizualizacji graficznej (heatmapy)!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 2: Błędy numeryczne",
+    text: "Na Laboratorium 2 przybliżano liczbę $e = \\sum_{n=0}^\\infty \\frac{1}{n!}$ sumami skończonymi dla $k = 5$ oraz $k = 10$. Które stwierdzenia poprawnie opisują występujące tam błędy?",
+    options: [
+      { text: "Zastąpienie nieskończonego szeregu skończoną sumą do $k$ wprowadza błąd obcięcia (truncation error), równy odrzuconemu ogonowi szeregu.", isCorrect: true },
+      { text: "Wraz ze wzrostem $k$ (np. z $5$ do $10$) błąd obcięcia bardzo szybko maleje dzięki silni $n!$ w mianowniku.", isCorrect: true },
+      { text: "Obok błędu obcięcia w obliczeniach komputerowych występuje równolegle błąd zaokrąglenia dzielenia i dodawania w `float64`.", isCorrect: true },
+      { text: "Dla $k = 5$ głównym źródłem błędu przybliżenia liczby $e$ jest błąd reprezentacji cyfry $1$, a błąd obcięcia wynosi dokładnie zero.", isCorrect: false },
+      { text: "Zwiększenie $k$ z $10$ do $1000$ w arytmetyce `double` pozwala wyznaczyć liczbę $e$ dokładnie na 500 miejscach po przecinku.", isCorrect: false }
+    ],
+    explanation: "Dla małych $k$ (jak $k=5$) dominuje błąd obcięcia szeregu ($\\approx 1.6\\cdot 10^{-3}$). Dla $k \\approx 17$–$18$ wyrazy $1/k!$ spadają poniżej dokładności maszynowej `double` ($\\approx 10^{-16}$), więc dalsze zwiększanie $k$ nie poprawi już wyniku ponad ~16 cyfr znaczących!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 2: IEEE 754",
+    text: "Na Laboratorium 2 porównywano zapis szesnastkowy `0.1`, `0.2`, `0.3` oraz `0.1 + 0.2`. Jakie są praktyczne wnioski z tego eksperymentu?",
+    options: [
+      { text: "Liczby `0.1`, `0.2` i `0.3` mają nieskończone rozwinięcia dwójkowe, więc ich zapis w `float64` jest przybliżony.", isCorrect: true },
+      { text: "Suma `0.1 + 0.2` różni się od `0.3` o $1$ ULP, dlatego porównanie `0.1 + 0.2 == 0.3` zwraca `False`.", isCorrect: true },
+      { text: "W pętlach na floatach bezpieczniej używać nierówności lub tolerancji niż ścisłego `==`.", isCorrect: true },
+      { text: "Zjawisko `0.1 + 0.2 != 0.3` jest specyficznym błędem interpretera Pythona i nie występuje w językach kompilowanych takich jak C czy C++.", isCorrect: false },
+      { text: "Liczby `0.1` i `0.2` mają w IEEE 754 zupełnie inne mantysy.", isCorrect: false }
+    ],
+    explanation: "Uwaga na fajny szczegół z Lab 2: `0.1` (`0x1.999...ap-4`) i `0.2` (`0x1.999...ap-3`) mają DOKŁADNIE TĘ SAMĄ mantysę (różnią się wykładnikiem o 1)! Natomiast `0.1 + 0.2` różni się od `0.3` o 1 ULP w każdym języku zgodnym z IEEE 754, dlatego w pętlach nie używamy ścisłego `==` na floatach."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 2: Błędy numeryczne",
+    text: "W Zadaniu 3 z Laboratorium 2 rozważano dodanie `a = 1.0` oraz `b = 1e-25` w `float64`, które zwraca dokładnie `1.0`. Jak należy zaklasyfikować ten błąd?",
+    options: [
+      { text: "To błąd zaokrąglenia operacji dodawania: wyrównanie wykładników spycha bity `1e-25` poza mantysę.", isCorrect: true },
+      { text: "Obie liczby osobno mieszczą się w `float64` — problem pojawia się dopiero przy dodawaniu różnych skal.", isCorrect: true },
+      { text: "Jest to klasyczny błąd obcięcia (truncation error), ponieważ liczba `1e-25` leży poniżej `realmin` i w ogóle nie daje się zapisać w `float64`.", isCorrect: false },
+      { text: "Wynik `1.0 + 1e-25 == 1.0` oznacza, że `1e-25` nie mieści się osobno w `float64`.", isCorrect: false },
+      { text: "Zamiana kolejności na `1e-25 + 1.0` usuwa problem skali.", isCorrect: false }
+    ],
+    explanation: "Dodawanie w IEEE 754 JEST przemienne (`a + b == b + a`), choć nie jest łączne! Liczba $10^{-25}$ mieści się doskonale w `float64` (`realmin` $\\approx 2.23 \\cdot 10^{-308}$), więc utrata $10^{-25}$ przy dodaniu do $1.0$ to czysty błąd zaokrąglenia operacji dodawania (wyrównanie wykładników o $25$ rzędów dziesiętnych, podczas gdy mantysa mieści ok. 16 cyfr)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 2: Błędy numeryczne",
+    text: "Na Laboratorium 2 obliczano wyznacznik macierzy $A = \\begin{bmatrix} \\sqrt{2} & 1/113 \\\\ e\\sqrt{2} & e/113 \\end{bmatrix}$ analitycznie oraz funkcją `np.linalg.det(A)`. Co pokazał ten eksperyment?",
+    options: [
+      { text: "Analitycznie drugi wiersz jest $e$-krotnością pierwszego, więc macierz $A$ jest osobliwa i jej dokładny wyznacznik wynosi $0$.", isCorrect: true },
+      { text: "Numerycznie `np.linalg.det(A)` zwraca małą wartość niezerową (rzędu $10^{-18}$), ponieważ $\\sqrt{2}$, $e$ i $1/113$ uległy zaokrągleniu przy zapisie.", isCorrect: true },
+      { text: "Bezpośrednie sprawdzanie osobliwości macierzy warunkiem `np.linalg.det(A) == 0` prowadzi w praktyce do fałszywego wniosku, że macierz jest nieosobliwa.", isCorrect: true },
+      { text: "Funkcja `np.linalg.det(A)` zwraca zawsze dokładne `0.0` dla każdej macierzy, której wiersze są analitycznie proporcjonalne.", isCorrect: false },
+      { text: "Niezerowy wyznacznik numeryczny dowodzi, że w arytmetyce `double` macierz $A$ jest świetnie uwarunkowana i bezpieczna do odwracania.", isCorrect: false }
+    ],
+    explanation: "Przez zaokrąglenie liczb niewymiernych i ułamka $1/113$ w pamięci komputera zapisana macierz jest minimalnie zaburzoną wersją macierzy osobliwej — ma więc minimalnie niezerowy wyznacznik i astronomiczny wskaźnik uwarunkowania!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 2: Błędy numeryczne",
+    text: "W Zadaniu 6 z Laboratorium 2 analizowano metodę Newtona dla $\\cos(x) - x = 0$ z naiwnym warunkiem stopu `abs(x_n - x_prev) == 0`. Dlaczego pętla zatrzymała się dla tego przykładu, lecz ogólnie taki warunek jest ryzykowny?",
+    options: [
+      { text: "Pętla zatrzymała się, bo w pobliżu rozwiązania poprawka $\\Delta x$ spadła poniżej połowy ULP, więc $x - \\Delta x$ zwróciło identyczną liczbę maszynową.", isCorrect: true },
+      { text: "W ogólnym przypadku warunek `== 0` grozi nieskończoną pętlą, gdy iteracje zaczną oscylować między dwoma sąsiednimi liczbami maszynowymi.", isCorrect: true },
+      { text: "Poprawna implementacja metody iteracyjnej powinna używać dodatniej tolerancji `eps` oraz zabezpieczenia maksymalną liczbą iteracji `max_iter`.", isCorrect: true },
+      { text: "Zatrzymanie przy `x_n == x_prev` oznacza, że komputer znalazł dokładne rozwiązanie analityczne bez żadnego błędu reprezentacji.", isCorrect: false },
+      { text: "Warunek `abs(x_n - x_prev) == 0` gwarantuje zatrzymanie w skończonej liczbie kroków dla dowolnej funkcji i dowolnego punktu startowego.", isCorrect: false }
+    ],
+    explanation: "Kiedy $\\Delta x$ jest mniejsze niż połowa kroku ULP w punkcie $x_n$, wynik $x_n - \\Delta x$ zaokrągla się z powrotem do $x_n$ — stąd zatrzymanie. W wielu funkcjach jednak zaokrąglenie przeskakuje w kółko między dwiema sąsiednimi liczbami (cykl 2-elementowy) i pętla bez `eps` i `max_iter` wisi w nieskończoność!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 2: Błędy numeryczne",
+    text: "W zadaniu domowym z Laboratorium 2 obliczano ciąg $G(p) = \\frac{1}{p}\\left[10^p(1 + p\\pi^* \\cdot 10^{-p}) - 10^p\\right]$ dla $p = 1, 2, \\dots, 20$. Co zaobserwowano?",
+    options: [
+      { text: "Analitycznie wyrażenie $G(p)$ nie zależy od $p$ i dla każdego $p$ wynosi dokładnie stałą $\\pi^*$.", isCorrect: true },
+      { text: "Numerycznie wraz ze wzrostem $p$ liczba cyfr znaczących gwałtownie maleje (przez dodawanie małego składnika do $1$ i odejmowanie wielkich $10^p$).", isCorrect: true },
+      { text: "Dla $p \\ge 16$ składnik $p\\pi^* \\cdot 10^{-p}$ ginie całkowicie w zaokrągleniu przy dodawaniu do $1$, przez co wynik spada do zera (100% błędu).", isCorrect: true },
+      { text: "Błąd maleje wraz ze wzrostem $p$, ponieważ mnożenie przez coraz większe $10^p$ zwiększa rozdzielczość mantysy.", isCorrect: false },
+      { text: "Błąd w tym przykładzie jest wyłącznie błędem obcięcia, ponieważ nie da się obliczyć $10^p$ dokładnie dla $p \\le 20$.", isCorrect: false }
+    ],
+    explanation: "To świetna ilustracja kombinacji „problemu skali” (dodawanie $p\\pi^* 10^{-p}$ do $1$ ucina kolejne cyfry $\\pi^*$) i katastrofalnego odejmowania ($10^p(\\dots) - 10^p$). Z każdym wzrostem $p$ o $1$ tracimy jedną cyfrę dziesiętną $\\pi^*$, aż ok. $p=16$ wynik staje się dokładnym zerem!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 2: Błędy numeryczne",
+    text: "W Zadaniu 4 z Laboratorium 2 obliczano kolejno `a = 0.3`, `b = 1e-13`, `c = a - b`, `d = a - c`. Dlaczego zmienna `d` nie jest numerycznie równa `b`?",
+    options: [
+      { text: "Analitycznie $d = b$, ale w $c = 0.3 - 10^{-13}$ większość bitów mantysy zajmuje $0.3$, obcinając dolne bity $b$.", isCorrect: true },
+      { text: "W kroku $a - c$ odejmujemy dwie niemal równe liczby, więc w `d` zostaje wiarygodnych tylko kilka cyfr.", isCorrect: true },
+      { text: "Zmienna `d` jest zawsze numerycznie równa `b`, ponieważ dwie kolejne operacje odejmowania dokładnie znoszą wzajemnie swoje błędy zaokrągleń.", isCorrect: false },
+      { text: "Rozbieżność wynika z tego, że liczba `1e-13` leży poniżej `realmin` i przekracza zakres liczb znormalizowanych w `float64`.", isCorrect: false },
+      { text: "W arytmetyce `double` wszystkie 16 cyfr dziesiętnych zmiennej `d` pozostają wiarygodne, a różnica pojawia się dopiero na 30. miejscu.", isCorrect: false }
+    ],
+    explanation: "Różnica rzędów między $0.3$ ($10^{-1}$) a $10^{-13}$ wynosi $12$ rzędów dziesiętnych. Po odjęciu $0.3 - 10^{-13}$ w 16-cyfrowym `double` mieści się tylko ok. $16 - 12 = 4$ cyfr informacji o $b$ — pozostałe zostały bezpowrotnie ucięte!"
+  },
+
+  // --- S. Wykład 2 & Lab 3: Równania nieliniowe i zbieżność (10 pytań) ---
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 2: Równania nieliniowe",
+    text: "Co oznacza rząd zbieżności $p$ metody iteracyjnej ($|e_{k+1}| \\le C |e_k|^p$) w praktyce obliczeniowej?",
+    options: [
+      { text: "Przy zbieżności liniowej ($p = 1$) błąd maleje co krok o stały czynnik (np. o połowę w bisekcji).", isCorrect: true },
+      { text: "Przy zbieżności kwadratowej ($p = 2$) blisko rozwiązania liczba poprawnych cyfr z grubsza podwaja się co krok.", isCorrect: true },
+      { text: "Wyższy rząd zbieżności $p$ gwarantuje automatycznie, że metoda zbiega globalnie z dowolnego punktu startowego bez dodatkowych założeń.", isCorrect: false },
+      { text: "Zbieżność kwadratowa ($p = 2$) oznacza, że metoda wymaga zawsze $n^2$ razy więcej iteracji niż metoda liniowa dla tej samej tolerancji.", isCorrect: false },
+      { text: "Metoda siecznych ma zbieżność liniową ($p = 1$), wolniejszą od bisekcji, ponieważ używa aż dwóch punktów startowych.", isCorrect: false }
+    ],
+    explanation: "Rząd zbieżności opisuje tempo malenia błędu LOKALNIE w pobliżu rozwiązania: $p=1$ (stały przyrost cyfr na krok), $p=2$ (podwajanie liczby cyfr co krok — np. $10^{-2} \\to 10^{-4} \\to 10^{-8} \\to 10^{-16}$!), $p=3$ (potrajanie). Wyższy rząd NIE daje jednak gwarancji globalnej zbieżności!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 2: Równania nieliniowe",
+    text: "Jak klasyfikuje się metody rozwiązywania równań nieliniowych $f(x) = 0$ na przedziałowe (zamknięte), otwarte i hybrydowe?",
+    options: [
+      { text: "Metody przedziałowe (bisekcja, regula falsi) utrzymują rozwiązanie wewnątrz przedziału ze zmianą znaku $f(a)f(b) < 0$.", isCorrect: true },
+      { text: "Metody otwarte (Newtona-Raphsona, siecznych, punktu stałego) startują z jednego lub dwóch punktów i mogą zbiegać bardzo szybko, ale mogą też być rozbieżne.", isCorrect: true },
+      { text: "Metody hybrydowe (np. Brenta-Dekkera) łączą szybkość metod otwartych z gwarancją zbieżności metod przedziałowych.", isCorrect: true },
+      { text: "Metoda Newtona-Raphsona jest klasycznym przykładem metody przedziałowej, bo zawsze utrzymuje pierwiastek między $a$ i $b$.", isCorrect: false },
+      { text: "Metody otwarte nigdy nie wymagają punktu startowego, ponieważ same przeszukują całą oś rzeczywistą $(-\\infty, +\\infty)$.", isCorrect: false }
+    ],
+    explanation: "Podział ten porządkuje cały wykład o równaniach nieliniowych: przedziałowe (bezpieczne, wolniejsze) vs otwarte (szybkie lokalnie, bez gwarancji globalnej) vs hybrydowe jak Brent-Dekker (standard biblioteczny)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 2: Równania nieliniowe",
+    text: "Które stwierdzenia poprawnie opisują metodę bisekcji dla równania $f(x) = 0$ na przedziale $[a, b]$?",
+    options: [
+      { text: "Wymaga jedynie ciągłości funkcji $f$ oraz przeciwnych znaków na końcach przedziału ($f(a) \\cdot f(b) < 0$).", isCorrect: true },
+      { text: "Liczbę iteracji potrzebnych do osiągnięcia zadanej szerokości przedziału $\\varepsilon$ można dokładnie wyznaczyć z góry przed uruchomieniem pętli.", isCorrect: true },
+      { text: "Nie wymaga obliczania pochodnych funkcji i jest odporna na jej lokalne nieregularności (byle była ciągła).", isCorrect: true },
+      { text: "Potrafi bez problemu wykryć podwójne miejsce zerowe funkcji $(x - 2)^2 = 0$, ponieważ funkcja przyjmuje tam wartość zero.", isCorrect: false },
+      { text: "Zbiega kwadratowo ($p = 2$), ponieważ w każdym kroku mnoży przedział przez połowę jego poprzedniej długości.", isCorrect: false }
+    ],
+    explanation: "Po $k$ krokach bisekcji szerokość przedziału wynosi $(b-a)/2^k$ — stąd liniowa zbieżność ($p=1$, nie kwadratowa!) i możliwość wyznaczenia dokładnej liczby kroków $k \\ge \\log_2((b-a)/\\varepsilon)$ jeszcze przed startem. Bisekcja nie widzi zer parzystej krotności, bo funkcja nie zmienia tam znaku."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 2: Równania nieliniowe",
+    text: "Jaka jest geometryczna interpretacja kroku w metodzie Newtona-Raphsona oraz w metodzie siecznych?",
+    options: [
+      { text: "W metodzie Newtona prowadzimy styczną w $x_k$ i jako $x_{k+1}$ bierzemy jej przecięcie z osią $OX$.", isCorrect: true },
+      { text: "W metodzie siecznych prowadzimy prostą przez dwa ostatnie punkty $(x_{k-1}, f(x_{k-1}))$ i $(x_k, f(x_k))$.", isCorrect: true },
+      { text: "Metodę siecznych można rozumieć jako Newtona z pochodną zastąpioną ilorazem różnicowym.", isCorrect: true },
+      { text: "W metodzie Newtona zawsze wyznaczamy środek odcinka łączącego dwa ostatnie przybliżenia, całkowicie ignorując nachylenie wykresu funkcji.", isCorrect: false },
+      { text: "W metodzie siecznych prowadzimy zawsze poziomą prostą równoległą do osi $OX$ przez punkt $(x_k, f(x_k))$, co eliminuje dzielenie.", isCorrect: false }
+    ],
+    explanation: "Newton aproksymuje funkcję lokalnie liniowo za pomocą stycznej ($x_{k+1} = x_k - f(x_k)/f'(x_k)$). Metoda siecznych zastępuje $f'(x_k)$ ilorazem $\\frac{f(x_k) - f(x_{k-1})}{x_k - x_{k-1}}$, czyli prowadzi sieczną przez dwa ostatnie punkty."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 3: Wielomian Wilkinsona",
+    text: "Na Laboratorium 3 badano wielomian Wilkinsona $W(x) = \\prod_{k=1}^{20} (x - k)$ po minimalnym zaburzeniu jednego ze współczynników. Co wykazał ten eksperyment?",
+    options: [
+      { text: "Bardzo małe zaburzenie współczynnika (rzędu $10^{-7}$ lub mniejsze) powoduje dramatyczne przesunięcie pierwiastków, a część z nich staje się zespolona.", isCorrect: true },
+      { text: "Przykład ten ilustruje skrajnie złe uwarunkowanie problemu wyznaczania pierwiastków wielomianu z jego współczynników w bazie potęgowej.", isCorrect: true },
+      { text: "Zjawisko to wynika z samego problemu matematycznego, więc nie znika nawet przy użyciu dokładniejszego algorytmu szukania pierwiastków.", isCorrect: true },
+      { text: "Pierwiastki wielomianu Wilkinsona zmieniły się wyłącznie dlatego, że zaburzony wielomian miał niższy stopień niż wyjściowy.", isCorrect: false },
+      { text: "Eksperyment pokazał, że dla wielomianu o dobrze rozdzielonych pierwiastkach $1, 2, \\dots, 20$ zadanie jest zawsze świetnie uwarunkowane.", isCorrect: false }
+    ],
+    explanation: "To najsłynniejszy przykład złego uwarunkowania w historii analizy numerycznej! Mimo że pierwiastki $1, 2, \\dots, 20$ są ładnie rozdzielone, zmiana współczynnika przy $x^{19}$ o $-2^{-23}$ całkowicie demoluje większe pierwiastki (przesuwając je w głąb płaszczyzny zespolonej!)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 3: Równania nieliniowe",
+    text: "W Zadaniu 3–4 z Laboratorium 3 porównywano bisekcję, Newtona-Raphsona i sieczne na funkcji $f(x) = e^{-2x} + x^2 - 1$. Jakie obserwacje uzyskano na wykresach trajektorii iteracji?",
+    options: [
+      { text: "Metoda Newtona-Raphsona najszybciej (zwykle w kilku iteracjach) zbiegała do pierwiastków, tworząc płaską linię asymptotyczną.", isCorrect: true },
+      { text: "W metodzie siecznych zdarzały się gwałtowne wyskoki wartości daleko poza obszar pierwiastków, gdy sieczna przez dwa punkty miała bardzo małe nachylenie.", isCorrect: true },
+      { text: "Metoda bisekcji wymagała najwięcej iteracji, ale poruszała się bezpiecznie wewnątrz przedziału bez niekontrolowanych wyskoków.", isCorrect: true },
+      { text: "Metoda bisekcji wymagała najmniej iteracji ze wszystkich trzech metod, bo nie potrzebowała obliczania pochodnej.", isCorrect: false },
+      { text: "Dobór przedziału lub punktów startowych nie miał żadnego wpływu na to, do którego z pierwiastków zbiegła metoda Newtona.", isCorrect: false }
+    ],
+    explanation: "Na Lab 3 świetnie widać klasyczny kompromis: Newton wygrywa liczbą kroków (3–8 iteracji), bisekcja jest najwolniejsza ale niezawodna, a sieczne potrafią mocno „wystrzelić”, gdy dwa kolejne punkty leżą po przeciwnych stronach minimum (niemal pozioma sieczna!). Punkt startowy decyduje, do którego z dwóch pierwiastków ($x=0$ czy $x \\approx 0.916$) zbiegnie metoda."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 2: Równania nieliniowe",
+    text: "Dlaczego w praktycznych implementacjach solverów równań nieliniowych (Lab 3) łączy się tolerancję (np. $|x_n - x_{n-1}| < \\text{tol}$ lub $|f(x_n)| < \\text{tol}$) z parametrem `max_iter`?",
+    options: [
+      { text: "Parametr `max_iter` chroni przed nieskończoną pętlą przy rozbieżności, cyklu lub zbyt małej tolerancji.", isCorrect: true },
+      { text: "Po zakończeniu pętli trzeba sprawdzić, czy warunek zbieżności został spełniony, a nie tylko limit kroków.", isCorrect: true },
+      { text: "Parametr `max_iter` przyspiesza zbieżność kwadratową metody Newtona do sześciennej, redukując liczbę operacji w każdej iteracji.", isCorrect: false },
+      { text: "Dla metody bisekcji nie wolno ustawiać limitu `max_iter`, ponieważ metoda zawsze musi dotrzeć do dokładnego zera maszynowego $f(x) = 0$.", isCorrect: false },
+      { text: "W arytmetyce `double` każda dodatnia tolerancja (nawet $10^{-50}$) jest zawsze osiągalna dla dowolnego $x \\approx 1$.", isCorrect: false }
+    ],
+    explanation: "Zabezpieczenie `max_iter` to absolutna podstawa każdej metody iteracyjnej (również w `scipy.optimize` — stąd pole `res.success` informujące, czy algorytm naprawdę zbiegł, czy tylko wyczerpał limit kroków!)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 2: Równania nieliniowe",
+    text: "Jak uogólnia się metodę Newtona na układ $n$ równań nieliniowych $F(x) = 0$, gdzie $F: \\mathbb{R}^n \\to \\mathbb{R}^n$?",
+    options: [
+      { text: "Pochodną $f'(x_k)$ zastępuje macierz pierwszych pochodnych cząstkowych — macierz Jacobiego $J(x_k)$.", isCorrect: true },
+      { text: "W każdej iteracji wyznaczamy wektor poprawki $\\Delta x_k$ z układu równań liniowych $J(x_k) \\Delta x_k = -F(x_k)$ i aktualizujemy $x_{k+1} = x_k + \\Delta x_k$.", isCorrect: true },
+      { text: "W pobliżu prostego rozwiązania (gdy $J(x^*)$ jest nieosobliwa) wielowymiarowa metoda Newtona zachowuje zbieżność kwadratową.", isCorrect: true },
+      { text: "W wielowymiarowej metodzie Newtona każdą zmienną $x_i$ aktualizuje się niezależnie, dzieląc $F_i(x)$ przez $x_i$ bez użycia macierzy Jacobiego.", isCorrect: false },
+      { text: "Układ nieliniowy $F(x) = 0$ można zawsze rozwiązać w dokładnie jednej iteracji wielowymiarowej metody Newtona, nawet dla funkcji wykładniczych.", isCorrect: false }
+    ],
+    explanation: "Wielowymiarowy Newton linearyzuje $F(x_k + \\Delta x) \\approx F(x_k) + J(x_k)\\Delta x = 0$, skąd w każdym kroku rozwiązujemy układ liniowy $J(x_k)\\Delta x_k = -F(x_k)$ (przez LU/QR, nie przez odwracanie $J^{-1}$!)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 5: Łączenie metod",
+    text: "W Zadaniu 4 z Laboratorium 5 znano położenie hamującego samochodu z nawigacji $s(t)$ w czterech chwilach czasu i szukano chwili $t^*$, gdy kierowca minął fotoradar na $79.6\\text{ m}$. Jak rozwiązano to zadanie?",
+    options: [
+      { text: "Najpierw wyznaczono wielomian interpolacyjny $s(t)$ przechodzący przez znane punkty pomiarowe czasu i drogi.", isCorrect: true },
+      { text: "Następnie zdefiniowano funkcję $g(t) = s(t) - 79.6$ i znaleziono jej miejsce zerowe metodą bisekcji (lub inną metodą szukania pierwiastków).", isCorrect: true },
+      { text: "Zadanie to pokazuje typowy w metodach numerycznych schemat składania kilku algorytmów (interpolacja + równanie nieliniowe).", isCorrect: true },
+      { text: "Zamiast równania $s(t) - 79.6 = 0$ wystarczyło obliczyć wyznacznik macierzy pomiarów, który równa się bezpośrednio czasowi $t^*$.", isCorrect: false },
+      { text: "Do rozwiązania tego zadania niezbędne było użycie rozkładu SVD macierzy $4 \\times 4$ oraz całkowania Monte Carlo.", isCorrect: false }
+    ],
+    explanation: "Prowadzący bardzo lubi zadania łączące narzędzia: mając dyskretną tabelę $(t_i, s_i)$, najpierw budujemy ciągły model $s(t)$ (interpolacja), a potem rozwiązujemy równanie $s(t) - 79.6 = 0$ metodą szukania miejsc zerowych!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 10: Łączenie metod",
+    text: "W Zadaniu 2 z Laboratorium 10 rozwiązywano metodą Newtona równanie $\\int_0^x \\frac{1}{\\sqrt{2\\pi}} e^{-t^2/2} dt = 0.45$. Jak wyznaczono funkcję $F(x)$ i jej pochodną $F'(x)$ w każdym kroku Newtona?",
+    options: [
+      { text: "Wartość $F(x)$ wyznaczono numerycznie kwadraturą (złożonymi trapezami lub Simpsonem).", isCorrect: true },
+      { text: "Pochodna $F'(x)$ wynika z tw. Newtona-Leibniza: to dokładnie sama funkcja podcałkowa $\\frac{1}{\\sqrt{2\\pi}} e^{-x^2/2}$.", isCorrect: true },
+      { text: "Złożony Simpson dał dokładniejszy wynik niż złożone trapezy przy tej samej liczbie podprzedziałów.", isCorrect: true },
+      { text: "Aby zastosować metodę Newtona, konieczne było najpierw wyznaczenie elementarnej funkcji pierwotnej dla funkcji podcałkowej $e^{-t^2/2}$.", isCorrect: false },
+      { text: "Pochodna całki względem górnej granicy całkowania $x$ jest zawsze równa zero, więc nie można tu zastosować metody Newtona.", isCorrect: false }
+    ],
+    explanation: "Funkcja $e^{-t^2/2}$ nie ma elementarnej funkcji pierwotnej, ale z twierdzenia Newtona-Leibniza $\\frac{d}{dx} \\int_0^x \\varphi(t) dt = \\varphi(x)$! Dzięki temu Newton ma dokładną pochodną $F'(x) = \\varphi(x)$, a wartość całki liczy kwadratura (gdzie Simpson z błędem $O(h^4)$ miażdży trapezy $O(h^2)$)."
+  },
+
+  // --- T. Wykład 3 & Lab 4: Układy liniowe, uwarunkowanie, skalowanie, iteracje (15 pytań) ---
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 3: Układy liniowe",
+    text: "Jak zdefiniowany jest wskaźnik uwarunkowania macierzy $\\operatorname{cond}(A)$ (Wykład 3) i jaka jest jego najmniejsza możliwa wartość?",
+    options: [
+      { text: "Dla wybranej normy indukowanej $\\operatorname{cond}(A) = \\|A\\| \\cdot \\|A^{-1}\\|$.", isCorrect: true },
+      { text: "Najmniejsza możliwa wartość wskaźnika uwarunkowania to $1$ (ponieważ $1 = \\|I\\| = \\|A A^{-1}\\| \\le \\|A\\|\\|A^{-1}\\|$).", isCorrect: true },
+      { text: "Idealny wskaźnik uwarunkowania $\\operatorname{cond}_2(A) = 1$ mają m.in. macierz jednostkowa oraz każda macierz ortogonalna.", isCorrect: true },
+      { text: "Wskaźnik uwarunkowania może przyjmować wartości z przedziału $(0, 1)$, co oznacza układ jeszcze lepiej uwarunkowany niż macierz jednostkowa.", isCorrect: false },
+      { text: "Wskaźnik uwarunkowania macierzy nie zależy od wyboru normy — dla każdego $A$ zachodzi zawsze $\\operatorname{cond}_1(A) = \\operatorname{cond}_2(A) = \\operatorname{cond}_\\infty(A)$.", isCorrect: false }
+    ],
+    explanation: "Wykład 3 (slajd 11): $\\operatorname{cond}(A) = \\|A\\|_n \\cdot \\|A^{-1}\\|_n \\ge 1$ zawsze! Wartość może zależeć od wybranej normy ($1, 2, \\infty$), choć rzędy wielkości są zwykle zbliżone. Najlepsza wartość to $1$ (np. macierze ortogonalne i $cI$)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 3: Układy liniowe",
+    text: "Jaką rolę pełni wskaźnik uwarunkowania $\\operatorname{cond}(A)$ w oszacowaniu błędu rozwiązania układu $Ax = b$ przy zaburzeniu wektora prawej strony $b^* = b + \\delta b$?",
+    options: [
+      { text: "Określa maksymalne możliwe wzmocnienie błędu względnego: $\\frac{\\|\\delta x\\|}{\\|x\\|} \\le \\operatorname{cond}(A) \\cdot \\frac{\\|\\delta b\\|}{\\|b\\|}$.", isCorrect: true },
+      { text: "Jeśli $\\operatorname{cond}(A) \\approx 10^8$, to przy zaburzeniu danych rzędu $10^{-16}$ można stracić nawet do $8$ cyfr znaczących w rozwiązaniu.", isCorrect: true },
+      { text: "Oszacowanie to jest ograniczeniem górnym — dla konkretnego wektora $b$ rzeczywisty błąd bywa mniejszy niż ten limit.", isCorrect: true },
+      { text: "Wskaźnik $\\operatorname{cond}(A)$ mierzy błąd bezwzględny $\\|\\delta x\\|$ niezależnie od wielkości zaburzenia $\\delta b$.", isCorrect: false },
+      { text: "Duży wskaźnik $\\operatorname{cond}(A)$ oznacza, że rozwiązanie jest wyjątkowo odporne na błędy pomiarowe w wektorze $b$.", isCorrect: false }
+    ],
+    explanation: "Slajd 12 Wykładu 3: $\\operatorname{cond}(A)$ to mnożnik maksymalnego powiększenia błędu względnego. Intuicyjna zasada kciuka: gdy $\\operatorname{cond}(A) \\approx 10^k$, tracimy do $k$ cyfr dziesiętnych dokładności względem precyzji danych!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 3: Układy liniowe",
+    text: "Jak wyraża się wskaźnik uwarunkowania $\\operatorname{cond}_2(A)$ w normie euklidesowej (spektralnej) dla nieosobliwej macierzy $A$ (Wykład 3)?",
+    options: [
+      { text: "Dla nieosobliwej macierzy $A$: $\\operatorname{cond}_2(A) = \\frac{\\sigma_{\\max}(A)}{\\sigma_{\\min}(A)}$.", isCorrect: true },
+      { text: "Dla symetrycznej nieosobliwej $A$: $\\operatorname{cond}_2(A) = \\frac{|\\lambda_{\\max}(A)|}{|\\lambda_{\\min}(A)|}$.", isCorrect: true },
+      { text: "Dla dowolnej niesymetrycznej macierzy wzór $\\frac{|\\lambda_{\\max}(A)|}{|\\lambda_{\\min}(A)|}$ jest zawsze dokładnym wzorem na wskaźnik uwarunkowania $\\operatorname{cond}_2(A)$.", isCorrect: false },
+      { text: "Wskaźnik $\\operatorname{cond}_2(A)$ jest równy różnicy największej i najmniejszej wartości szczególnej $\\sigma_{\\max}(A) - \\sigma_{\\min}(A)$.", isCorrect: false },
+      { text: "Dla macierzy osobliwej ($\\sigma_{\\min} = 0$) wskaźnik uwarunkowania wynosi $0$.", isCorrect: false }
+    ],
+    explanation: "Slajd 11 Wykładu 3: ogólnie $\\operatorname{cond}_2(A) = \\sqrt{\\lambda_{\\max}(A^T A) / \\lambda_{\\min}(A^T A)} = \\sigma_{\\max}/\\sigma_{\\min}$. Dopiero dla macierzy symetrycznej (i normalnej) sprowadza się to do $|\\lambda_{\\max}|/|\\lambda_{\\min}|$!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 4: Normy i uwarunkowanie",
+    text: "Na Laboratorium 4 porównywano normy $1, 2, \\infty$ oraz wskaźniki uwarunkowania dla macierzy Hilberta, Vandermonde'a i losowej ($5 \\times 5$ oraz $15 \\times 15$). Co pokazał ten eksperyment?",
+    options: [
+      { text: "Macierz Hilberta $15 \\times 15$ ma małą normę ($< 4$), lecz ogromny $\\operatorname{cond}$ (bo ogromna jest $\\|H^{-1}\\|$).", isCorrect: true },
+      { text: "Sama wielkość normy $\\|A\\|$ nie pozwala ocenić, czy macierz jest dobrze, czy źle uwarunkowana.", isCorrect: true },
+      { text: "Macierz losowa $15 \\times 15$ o elementach z $[0, 1)$ okazała się w eksperymencie gorzej uwarunkowana niż macierz Hilberta $15 \\times 15$.", isCorrect: false },
+      { text: "Wskaźnik uwarunkowania macierzy Hilberta maleje wykładniczo do $1$ wraz ze wzrostem jej rozmiaru $n$ z $5$ do $15$.", isCorrect: false },
+      { text: "Wskaźnik uwarunkowania macierzy Vandermonde'a nie zależy od rozmiaru $n$ i pozostaje stały dla $5\\times 5$ oraz $15\\times 15$.", isCorrect: false }
+    ],
+    explanation: "Świetna obserwacja z Lab 4: `cond(A) = ||A|| * ||A^{-1}||`! Macierz Hilberta ma małe elementy ($1/(i+j-1)$), więc jej własna norma jest mała, ale jest prawie osobliwa (ogromna $\\|H^{-1}\\|$). Z kolei losowe macierze gęste są statystycznie świetnie uwarunkowane!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 3: Skalowanie macierzy",
+    text: "Na czym polega skalowanie macierzy układu $Ax = b$ oraz czym jest „macierz wyważona wierszami” (Wykład 3, Lab 4)?",
+    options: [
+      { text: "Macierz wyważona wierszami ma równe sumy modułów elementów w każdym wierszu i minimalizuje $\\operatorname{cond}_\\infty(A)$ wśród skalowań wierszami.", isCorrect: true },
+      { text: "Pomnożenie całej macierzy $A$ przez stałą $c \\ne 0$ zmienia $\\operatorname{cond}(A)$ dokładnie $c$-krotnie.", isCorrect: false },
+      { text: "Macierz wyważona wierszami musi być diagonalna.", isCorrect: false },
+      { text: "Skalowanie wierszy i kolumn zmienia zbiór rozwiązań pierwotnego układu i uniemożliwia odzyskanie $x$.", isCorrect: false },
+      { text: "Wyważenie wierszami minimalizuje normę Frobeniusa macierzy odwrotnej $A^{-1}$ do zera.", isCorrect: false }
+    ],
+    explanation: "Slajdy 13–14 Wykładu 3 (oraz zadanie domowe Lab 4!): równanie z wierszami różniącymi się skalą o $10^5$ sztucznie zawyża $\\operatorname{cond}(A)$. Wyrównanie sum modułów wierszy (wyważenie wierszami) minimalizuje $\\operatorname{cond}_\\infty$! Natomiast pomnożenie CAŁEJ macierzy przez jedną stałą $c$ w ogóle nie zmienia $\\operatorname{cond}(cA) = \\operatorname{cond}(A)$."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 3: Układy liniowe",
+    text: "Z jakich trzech głównych etapów składa się kompletny algorytm rozwiązywania nieosobliwego układu równań liniowych przedstawiony na Wykładzie 3?",
+    options: [
+      { text: "Krok 1: sprawdzenie wskaźnika uwarunkowania macierzy $A$ (i ostrzeżenie o możliwym dużym błędzie).", isCorrect: true },
+      { text: "Krok 2: wybór i uruchomienie algorytmu rozwiązania dopasowanego do typu (np. symetria, rzadkość, trójkątność) i rozmiaru macierzy $A$.", isCorrect: true },
+      { text: "Krok 3 (opcjonalnie): iteracyjne poprawianie wyznaczonego rozwiązania na podstawie wektora reszt $r = b - Ax$.", isCorrect: true },
+      { text: "Krok 1: zawsze jawne wyznaczenie $A^{-1}$ metodą dopełnień algebraicznych, a dopiero potem sprawdzenie wymiaru macierzy.", isCorrect: false },
+      { text: "Krok 2: obowiązkowe sprowadzenie każdej macierzy do macierzy Hilberta, aby przyspieszyć podstawianie wsteczne.", isCorrect: false }
+    ],
+    explanation: "Slajd 17 Wykładu 3: profesjonalne solvery (jak `mldivide` / `\\` w Matlabie czy LAPACK) sprawdzają strukturę i uwarunkowanie macierzy, dobierają najlepszy algorytm (np. Cholesky dla SPD, LU dla ogólnej, algorytm pasmowy dla trójdiagonalnej) i opcjonalnie stosują iteracyjne poprawianie."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 3: Układy liniowe",
+    text: "Na Wykładzie 3 omówiono ostrzeżenie środowiska obliczeniowego dotyczące wartości `RCOND` (odwrotność wskaźnika uwarunkowania). Kiedy pojawia się to ostrzeżenie i co oznacza?",
+    options: [
+      { text: "Pojawia się, gdy $\\text{RCOND} = 1 / \\operatorname{cond}(A) < \\varepsilon_{\\text{mach}}$ (w `double` ok. $2.22 \\cdot 10^{-16}$).", isCorrect: true },
+      { text: "Oznacza, że macierz jest bliska osobliwej lub źle wyskalowana, a wynik może być niedokładny.", isCorrect: true },
+      { text: "Ostrzeżenie `RCOND` pojawia się przede wszystkim wtedy, gdy macierz jest idealnie uwarunkowana i jej wskaźnik $\\operatorname{cond}(A)$ wynosi $1$.", isCorrect: false },
+      { text: "Wartość `RCOND` przekracza zawsze $10^{16}$ dla wszystkich macierzy symetrycznych i dodatnio określonych.", isCorrect: false },
+      { text: "Dla dobrze uwarunkowanej macierzy ortogonalnej `RCOND` wynosi $0$.", isCorrect: false }
+    ],
+    explanation: "Slajd 18 Wykładu 3: $\\text{RCOND} = 1/\\operatorname{cond}(A) \\in [0, 1]$. Gdy $\\text{RCOND} < \\varepsilon_{\\text{mach}}$, to $\\operatorname{cond}(A) > 1/\\varepsilon_{\\text{mach}} \\approx 4.5 \\cdot 10^{15}$, więc błędy zaokrągleń mogą zjeść wszystkie 16 cyfr znaczących rozwiązania!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 3: Eliminacja Gaussa",
+    text: "Jakie są etapy i koszty podstawowego algorytmu eliminacji Gaussa dla gęstej macierzy $n \\times n$ (Wykład 3)?",
+    options: [
+      { text: "Etap eliminacji sprowadza macierz do trójkątnej górnej kosztem ok. $n^3 / 3$ par operacji (opms).", isCorrect: true },
+      { text: "Podstawianie wsteczne wyznacza wektor $x$ kosztem ok. $n^2 / 2$ opms, a rozkład błędów w $x$ jest nierównomierny.", isCorrect: true },
+      { text: "Etap podstawiania wstecznego jest znacznie droższy niż etap eliminacji, ponieważ ma złożoność obliczeniową rzędu $O(n^4)$.", isCorrect: false },
+      { text: "Eliminacja Gaussa gwarantuje zawsze dokładnie identyczny błąd bezwzględny dla każdej ze składowych wektora wynikowego $x_1, \\dots, x_n$.", isCorrect: false },
+      { text: "W podstawowym algorytmie eliminacji Gaussa macierz $A$ jest najpierw sprowadzana do postaci diagonalnej w czasie $O(n)$.", isCorrect: false }
+    ],
+    explanation: "Slajd 21 Wykładu 3: eliminacja kosztuje $\\sim n^3/3$ par mnożeń i dodawań (czyli $\\sim \\frac{2}{3}n^3$ FLOPs), a podstawianie wsteczne tylko $\\sim n^2/2$ par — ponadto błędy kumulują się w trakcie podstawiania wstecznego, więc ich rozkład w wektorze $x$ nie jest równomierny."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 3: Eliminacja Gaussa",
+    text: "Jakie strategie wyboru elementu głównego (pivoting) w eliminacji Gaussa wyróżniono na Wykładzie 3?",
+    options: [
+      { text: "Maximal Column Pivoting (częściowy wybór w $k$-tej kolumnie przez zamianę wierszy) — najczęściej stosowana w praktyce.", isCorrect: true },
+      { text: "Maximal Row Pivoting (wybór w $k$-tym wierszu przez zamianę kolumn) oraz Scaled Column Pivoting (z uwzględnieniem skali wierszy).", isCorrect: true },
+      { text: "Maximal / Total Pivoting (pełny wybór w całej pozostałej podmacierzy przez zamianę wierszy i kolumn).", isCorrect: true },
+      { text: "Random Pivoting — losowe przestawianie wierszy w celu celowego umieszczenia najmniejszego elementu na przekątnej.", isCorrect: false },
+      { text: "Diagonal Zeroing Pivoting — strategia polegająca na przestawieniu wierszy tak, by na przekątnej zawsze stały zera.", isCorrect: false }
+    ],
+    explanation: "Slajd 22 Wykładu 3 wymienia dokładnie cztery strategie: Maximal Column Pivoting (standard — tani i bardzo skuteczny), Maximal Row Pivoting, Scaled Column Pivoting oraz Maximal (Total) Pivoting."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 3: Układy liniowe",
+    text: "Dlaczego wzory Cramera nie są stosowane w metodach numerycznych do rozwiązywania większych układów równań liniowych (Wykład 3)?",
+    options: [
+      { text: "Wymagają obliczenia $n + 1$ wyznaczników macierzy $n \\times n$, co przy definicji z rozwinięcia Laplace'a ma złożoność silniową $O((n+1)!)$.", isCorrect: true },
+      { text: "Już dla niewielkiego układu $n = 14$ wzory Cramera (liczone z definicji) wymagają rzędu $10^{13}$ mnożeń i dodawań.", isCorrect: true },
+      { text: "Wzory Cramera są poprawne matematycznie wyłącznie dla macierzy o wymiarze $n \\le 3$, a dla $n = 4$ dają zły wynik.", isCorrect: false },
+      { text: "Metody takie jak eliminacja Gaussa lub rozkład LU rozwiązują układ w czasie $O(n^3)$, co dla $n = 14$ oznacza zaledwie kilka tysięcy operacji.", isCorrect: true },
+      { text: "Wzory Cramera wymagają, aby macierz współczynników $A$ była symetryczna i dodatnio określona.", isCorrect: false }
+    ],
+    explanation: "Slajd 9 Wykładu 3: wzory Cramera są matematycznie poprawne dla każdego nieosobliwego układu dowolnego wymiaru $n$, ale są kompletnie bezużyteczne obliczeniowo ($n=14 \\implies \\approx 1.7 \\cdot 10^{13}$ operacji, a dla $n=25$ dłużej niż wiek Wszechświata!)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 3: Metody iteracyjne",
+    text: "Jakie czynniki decydują o wyborze między metodą bezpośrednią a iteracyjną przy rozwiązywaniu układu $Ax = b$ (Wykład 3)?",
+    options: [
+      { text: "Rozmiar problemu $n$ oraz rodzaj macierzy (gęsta vs rzadka) — dla wielkich macierzy rzadkich wygrywają metody iteracyjne.", isCorrect: true },
+      { text: "Metody bezpośrednie pozwalają łatwo oszacować czas obliczeń, ale nie dają żadnego przybliżenia rozwiązania przed całkowitym zakończeniem algorytmu.", isCorrect: true },
+      { text: "Metody iteracyjne wymagają spełnienia warunków zbieżności, ale pozwalają przerwać obliczenia w dowolnej chwili z gotowym przybliżeniem.", isCorrect: true },
+      { text: "Metody bezpośrednie zawsze zużywają mniej pamięci niż metody iteracyjne dla macierzy rzadkich rozmiaru $10^6 \\times 10^6$.", isCorrect: false },
+      { text: "Metody iteracyjne gwarantują zbieżność dla absolutnie każdej nieosobliwej macierzy bez żadnych dodatkowych warunków.", isCorrect: false }
+    ],
+    explanation: "Slajd 23 Wykładu 3: bezpośrednie (przewidywalny czas, brak wyników pośrednich, duże zużycie pamięci na rzadkich macierzach przez fill-in) vs iteracyjne (idealne dla ogromnych macierzy rzadkich, dają kolejne przybliżenia, ale wymagają spełnienia warunków zbieżności)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 3: Metody iteracyjne",
+    text: "Na Wykładzie 3 podkreślono różnicę między zapisem $A = L + D + U$ (w metodach Jacobiego, Gaussa-Seidela, SOR) a rozkładami $A = LU$ czy $A = QR$. Na czym ona polega?",
+    options: [
+      { text: "Podział addytywny $A = L + D + U$ polega wyłącznie na rozdzieleniu elementów pod przekątną, na przekątnej i nad przekątną — nie wymaga żadnych obliczeń.", isCorrect: true },
+      { text: "Rozkłady iloczynowe (jak $A = LU$ czy $A = QR$) wymagają kosztownych przekształceń macierzy o złożoności $O(n^3)$ dla macierzy gęstej.", isCorrect: true },
+      { text: "W metodach iteracyjnych zakłada się, że elementy przekątne macierzy $D$ są niezerowe ($a_{ii} \\ne 0$).", isCorrect: true },
+      { text: "Podział $A = L + D + U$ jest dwukrotnie droższy obliczeniowo niż rozkład LU, bo tworzy aż trzy macierze zamiast dwóch.", isCorrect: false },
+      { text: "Macierze $L$ i $U$ w podziale $A = L + D + U$ są zawsze identyczne z czynnikami $L$ i $U$ z rozkładu iloczynowego $A = LU$.", isCorrect: false }
+    ],
+    explanation: "Slajd 26 Wykładu 3: podział $A = L + D + U$ to po prostu wycięcie odpowiednich trójkątów z gotowej macierzy $A$ (koszt $0$ operacji arytmetycznych!), w przeciwieństwie do iloczynowych faktoryzacji $LU$ i $QR$!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 3: Metody iteracyjne",
+    text: "Rozważmy ogólną postać stacjonarnej metody iteracyjnej $x^{(k+1)} = T x^{(k)} + c$ dla układu $Ax = b$ (Wykład 3). Jakie wnioski wynikają z zależności błędu $e^{(k+1)} = T^k e^{(0)}$?",
+    options: [
+      { text: "Do zbieżności metody wystarcza, aby dowolna norma indukowana macierzy iteracji spełniała $\\|T\\|_p < 1$.", isCorrect: true },
+      { text: "Jeśli metoda jest zbieżna ($\\rho(T) < 1$), to zbiega do rozwiązania niezależnie od wyboru wektora startowego $x^{(0)}$.", isCorrect: true },
+      { text: "Zbieżność stacjonarnej metody liniowej (Jacobiego / Gaussa-Seidela) zależy krytycznie od tego, czy $x^{(0)}$ wybrano bardzo blisko dokładnego rozwiązania.", isCorrect: false },
+      { text: "Błąd maleje tym szybciej, im mniejszy jest promień spektralny (lub norma) macierzy iteracji $T$.", isCorrect: true },
+      { text: "Jeśli dla jakiejkolwiek jednej normy zachodzi $\\|T\\|_1 > 1$, to metoda musi być rozbieżna dla każdego wektora startowego.", isCorrect: false }
+    ],
+    explanation: "Slajd 25 Wykładu 3: warunek $\\|T\\|_p < 1$ jest WYSTARCZAJĄCY (nie konieczny — decydujące jest $\\rho(T) < 1$), a gdy metoda jest zbieżna, zbiega dla KAŻDEGO wektora startowego $x^{(0)}$ (w przeciwieństwie do równań nieliniowych jak Newton!)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 3: Metody iteracyjne",
+    text: "Jakie właściwości techniczne i teoretyczne ma metoda Gaussa-Seidela $x^{(k+1)} = -(L+D)^{-1} U x^{(k)} + (L+D)^{-1} b$ (Wykład 3)?",
+    options: [
+      { text: "Macierz odwrotna $(L + D)^{-1}$ do macierzy trójkątnej dolnej jest również macierzą trójkątną dolną.", isCorrect: true },
+      { text: "Z twierdzenia Steina-Rosenberga: gdy $a_{ii} > 0$ i $a_{ij} < 0$ ($i \\ne j$), zbieżność metody Jacobiego pociąga zbieżność Gaussa-Seidela — i to szybszą.", isCorrect: true },
+      { text: "W praktycznej implementacji nie trzeba jawnie odwracać $(L+D)$, bo kolejne składowe $x_i^{(k+1)}$ wyznacza się sekwencyjnie w pętli (podstawianie w przód).", isCorrect: true },
+      { text: "Macierz iteracji $T_G = -(L+D)^{-1} U$ zmienia się w każdej iteracji i trzeba ją przeliczać od zera w każdym kroku.", isCorrect: false },
+      { text: "Dla macierzy dodatnio określonej i trójdiagonalnej metoda Gaussa-Seidela zbiega dwukrotnie wolniej niż metoda Jacobiego.", isCorrect: false }
+    ],
+    explanation: "Slajdy 28–33 Wykładu 3: $(L+D)^{-1}$ jest trójkątna, macierz $T_G$ jest stała między iteracjami, z tw. Steina-Rosenberga Gauss-Seidel bije Jacobiego, a dla macierzy SPD trójdiagonalnej zachodzi wręcz $\\rho(T_G) = [\\rho(T_J)]^2$ (dwukrotnie mniej iteracji niż Jacobi!)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 3: Metoda SOR",
+    text: "Jak działa metoda relaksacyjna SOR (Successive Over-Relaxation / Younga) z parametrem $\\omega$ (Wykład 3, Lab 4)?",
+    options: [
+      { text: "Nowe przybliżenie jest średnią ważoną (z wagą $\\omega$) kroku Gaussa-Seidela oraz poprzedniego przybliżenia $x^{(k)}$.", isCorrect: true },
+      { text: "Dla $0 < \\omega < 1$ mamy metody podrelaksacyjne, dla $\\omega = 1$ metodę Gaussa-Seidela, a dla $\\omega > 1$ metody nadrelaksacyjne.", isCorrect: true },
+      { text: "Z twierdzenia Kahana koniecznym warunkiem zbieżności metody SOR ($\\rho(T_\\omega) < 1$) jest spełnienie nierówności $0 < \\omega < 2$.", isCorrect: true },
+      { text: "Dla $\\omega = 3$ metoda SOR przyspiesza trzykrotnie względem Gaussa-Seidela dla każdej macierzy z niezerową przekątną.", isCorrect: false },
+      { text: "Optymalny parametr $\\omega$ w metodzie SOR wynosi zawsze dokładnie $1.5$ dla dowolnego układu równań.", isCorrect: false }
+    ],
+    explanation: "Slajdy 31–33 Wykładu 3: dla $\\omega \\notin (0, 2)$ metoda SOR nie może być zbieżna (tw. Kahana!). Dobry wybór $\\omega \\in (1, 2)$ potrafi drastycznie obniżyć promień spektralny $\\rho(T_\\omega)$ względem Gaussa-Seidela, lecz optymalna wartość zależy od konkretnej macierzy."
+  },
+
+  // --- U. Wykład 4 (LU i QR) & Lab 5: Faktoryzacje macierzy (11 pytań) ---
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 4: Rozkład LU",
+    text: "W jaki sposób rozwiązuje się układ równań $Ax = b$ po wyznaczeniu rozkładu $PA = LU$ (gdzie $P$ to macierz permutacji, $L$ trójkątna dolna, $U$ trójkątna górna)?",
+    options: [
+      { text: "Najpierw rozwiązuje się układ trójkątny dolny $Ly = Pb$ za pomocą podstawiania w przód ($O(n^2)$).", isCorrect: true },
+      { text: "Następnie rozwiązuje się układ trójkątny górny $Ux = y$ za pomocą podstawiania wstecz ($O(n^2)$).", isCorrect: true },
+      { text: "Wyznaczenie macierzy $L$ i $U$ w rozkładzie LU zapisuje w uporządkowanej formie mnożniki i wynik eliminacji Gaussa.", isCorrect: true },
+      { text: "Rozwiązanie wymaga najpierw jawnego wyznaczenia macierzy odwrotnych $L^{-1}$ oraz $U^{-1}$ w koszcie $O(n^3)$ dla każdego nowego wektora $b$.", isCorrect: false },
+      { text: "Macierz permutacji $P$ może zostać pominięta przy prawej stronie $b$, ponieważ zamiana wierszy w $A$ nie wymaga zamiany wierszy w $b$.", isCorrect: false }
+    ],
+    explanation: "Z $PA = LU$ mnożymy $Ax = b$ lewostronnie przez $P$: $LUx = Pb$. Podstawiamy $y = Ux$, rozwiązujemy $Ly = Pb$ w przód, potem $Ux = y$ wstecz — bez żadnego odwracania macierzy!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 4: Rozkład LU",
+    text: "Porównaj trzy klasyczne warianty faktoryzacji trójkątnej macierzy kwadratowej: Doolittle'a, Crouta oraz Cholesky'ego. Zaznacz prawdziwe zdania:",
+    options: [
+      { text: "W rozkładzie Doolittle'a macierz $L$ ma jedynki na głównej przekątnej ($l_{ii} = 1$).", isCorrect: true },
+      { text: "W rozkładzie Crouta macierz $U$ ma jedynki na głównej przekątnej ($u_{ii} = 1$).", isCorrect: true },
+      { text: "W rozkładzie Cholesky'ego ($A = LL^T$) oba czynniki są nawzajem swoimi transpozycjami, co wymaga macierzy symetrycznej i dodatnio określonej.", isCorrect: true },
+      { text: "Rozkład Cholesky'ego działa dla każdej macierzy niesymetrycznej, o ile ma ona same dodatnie elementy na przekątnej.", isCorrect: false },
+      { text: "W rozkładach Doolittle'a i Crouta obie macierze $L$ oraz $U$ muszą mieć jedynki na głównej przekątnej jednocześnie.", isCorrect: false }
+    ],
+    explanation: "Wymuszenie jedynek na przekątnej jednej z macierzy ($L$ w Doolittle'u lub $U$ w Croucie) usuwa nadmiarowość $n$ stopni swobody i zapewnia jednoznaczność rozkładu LU (o ile wiodące minory są niezerowe). Cholesky wymaga symetrii i dodatniej określoności ($A = LL^T$)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 4: Rozkład LU",
+    text: "Jak wykorzystuje się rozkład $PA = LU$ do efektywnego obliczenia wyznacznika macierzy kwadratowej $A_{n \\times n}$?",
+    options: [
+      { text: "Rozkład LU liczy wyznacznik w czasie $O(n^3)$ z przekątnej $U$ i parzystości permutacji $P$.", isCorrect: true },
+      { text: "Wyznacznik macierzy $A$ równa się sumie elementów na przekątnej $U$ niezależnie od $P$.", isCorrect: false },
+      { text: "Zamiana dwóch wierszy w $P$ nie zmienia znaku wyznacznika.", isCorrect: false },
+      { text: "Rozkład LU pozwala obliczyć wyznacznik wyłącznie dla macierzy o wymiarze $n \\le 5$.", isCorrect: false },
+      { text: "Obliczenie wyznacznika przez rozkład LU wymaga więcej operacji niż rozwinięcie Laplace'a.", isCorrect: false }
+    ],
+    explanation: "Każda zamiana dwóch wierszy zmienia znak wyznacznika, więc $\\det(P) = (-1)^s$. Ponieważ $L$ i $U$ są trójkątne, ich wyznaczniki to iloczyny przekątnych ($\\det L = 1$ dla Doolittle'a), stąd $\\det(A) = (-1)^s \\prod u_{ii}$ w czasie $O(n^3)$!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 4: Rozkład Cholesky'ego",
+    text: "Jakie korzyści daje zastosowanie rozkładu Cholesky'ego $A = LL^T$ zamiast ogólnego rozkładu LU, gdy macierz $A$ jest symetryczna i dodatnio określona (SPD)?",
+    options: [
+      { text: "Koszt obliczeniowy jest ok. dwukrotnie niższy niż w LU ($\\sim \\frac{1}{3}n^3$ zamiast $\\sim \\frac{2}{3}n^3$ FLOPs).", isCorrect: true },
+      { text: "Wymaga o połowę mniej pamięci (wystarczy przechowywać jedną macierz trójkątną $L$).", isCorrect: true },
+      { text: "Jest stabilny numerycznie bez pivotingu, a napotkanie liczby $\\le 0$ pod pierwiastkiem wykrywa brak SPD.", isCorrect: true },
+      { text: "Rozkład Cholesky'ego obniża wskaźnik uwarunkowania macierzy $A$ o połowę względem macierzy wyjściowej, poprawiając dokładność danych wejściowych.", isCorrect: false },
+      { text: "Rozkład Cholesky'ego jest zawsze wolniejszy od eliminacji Gaussa, bo wymaga wielokrotnego wyznaczania wyznaczników pomocniczych.", isCorrect: false }
+    ],
+    explanation: "Cholesky jest najlepszym testem numerycznym dodatniej określoności (próba pierwiastkowania liczby $\\le 0$ natychmiast wykrywa brak SPD!) oraz najszybszą metodą bezpośrednią dla układów SPD: $2\\times$ mniej czasu, $2\\times$ mniej pamięci i pełna stabilność bez pivotingu!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 4: Rozkład QR",
+    text: "Jak wykorzystuje się rozkład $A = QR$ (gdzie $Q$ jest ortogonalna, a $R$ trójkątna górna) do rozwiązania nieosobliwego układu równań liniowych $Ax = b$?",
+    options: [
+      { text: "Mnożąc $QRx = b$ lewostronnie przez $Q^T$ (ponieważ $Q^{-1} = Q^T$), otrzymujemy układ trójkątny $Rx = Q^T b$.", isCorrect: true },
+      { text: "Mnożenie $Q^T b$ nie psuje uwarunkowania zadania, bo macierz ortogonalna $Q^T$ zachowuje normę euklidesową.", isCorrect: true },
+      { text: "Ostatnim etapem jest podstawianie wstecz dla macierzy trójkątnej górnej $R$ o koszcie $O(n^2)$.", isCorrect: true },
+      { text: "Po wyznaczeniu rozkładu QR trzeba jeszcze odwrócić macierz $Q$ metodą eliminacji Gaussa o koszcie $O(n^3)$.", isCorrect: false },
+      { text: "Rozwiązanie układu za pomocą rozkładu QR wymaga zawsze wcześniejszej permutacji wierszy macierzy $A$.", isCorrect: false }
+    ],
+    explanation: "Cała magia $Q$ polega na tym, że $Q^{-1} = Q^T$ (bez żadnych obliczeń!) i mnożenie przez $Q^T$ jest izometrią (nie wzmacnia błędów!). Następnie rozwiązujemy tylko trójkątny układ $Rx = Q^T b$ podstawianiem wstecz."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 4: Rozkład QR",
+    text: "Porównaj klasyczny algorytm Grama-Schmidta (CGS) ze zmodyfikowanym algorytmem Grama-Schmidta (MGS) przy wyznaczaniu rozkładu QR:",
+    options: [
+      { text: "W arytmetyce dokładnej oba algorytmy są matematycznie równoważne i dają ten sam wynik.", isCorrect: true },
+      { text: "W arytmetyce zmiennoprzecinkowej CGS może silnie tracić ortogonalność kolumn $Q$, a MGS (odejmując rzuty na bieżąco od zaktualizowanego wektora) jest znacznie stabilniejszy.", isCorrect: true },
+      { text: "Oba algorytmy mają identyczną złożoność obliczeniową ($O(mn^2)$ dla macierzy $m \\times n$).", isCorrect: true },
+      { text: "MGS gwarantuje zawsze idealną ortogonalność rzędu $\\varepsilon_{\\text{mach}}$ nawet dla macierzy skrajnie źle uwarunkowanych, przewyższając odbicia Householdera.", isCorrect: false },
+      { text: "Klasyczny Gram-Schmidt nie wymaga wykonywania żadnych iloczynów skalarnych wektorów.", isCorrect: false }
+    ],
+    explanation: "MGS ma ten sam koszt co CGS i dużo lepszą stabilność (utrata ortogonalności $\\sim \\kappa(A)\\varepsilon$ zamiast $\\kappa(A)^2\\varepsilon$ w CGS), jednak nadal ustępuje pod względem ortogonalności odbiciom Householdera i obrotom Givensa (gdzie błąd ortogonalności wynosi $\\sim \\varepsilon$ niezależnie od $\\kappa(A)$!)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 4: Rozkład QR",
+    text: "Jak działa metoda odbić Householdera podczas wyznaczania rozkładu QR macierzy $A_{m \\times n}$?",
+    options: [
+      { text: "W kolejnych kolumnach konstruuje macierze odbić $H_k = I - 2u_k u_k^T$, zerujące wszystkie elementy pod główną przekątną w $k$-tej kolumnie naraz.", isCorrect: true },
+      { text: "Po serii odbić otrzymujemy macierz trójkątną górną $R = H_k \\cdots H_1 A$, a $Q = H_1 \\cdots H_k$ jest iloczynem macierzy ortogonalnych.", isCorrect: true },
+      { text: "Wybór znaku w wektorze odbicia $u_k$ (zgodny ze znakiem pierwszego elementu kolumny) zapobiega katastrofalnej utracie cyfr znaczących.", isCorrect: true },
+      { text: "Metoda Householdera wymaga około $n^2$ oddzielnych odbić, bo każde odbicie zeruje tylko jeden element macierzy.", isCorrect: false },
+      { text: "Iloczyn macierzy odbić Householdera $Q$ nie jest macierzą ortogonalną i wymaga dodatkowej ortogonalizacji Grama-Schmidta.", isCorrect: false }
+    ],
+    explanation: "Householder potrzebuje co najwyżej $n$ odbić (po jednym na kolumnę!). Znak przy $\\pm \\|x\\|_2 e_1$ wybiera się tak, by dodawać liczby tego samego znaku (unikanie cancellation!). Iloczyn macierzy ortogonalnych jest zawsze ortogonalny (z błędem rzędu $\\varepsilon_{\\text{mach}}$)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 4: Rozkład QR",
+    text: "Jakie cechy wyróżniają metodę obrotów Givensa w rozkładzie QR?",
+    options: [
+      { text: "Macierz $G(i, j, \\theta)$ modyfikuje tylko 4 elementy w wierszach i kolumnach $i, j$ ($\\cos\\theta, \\pm\\sin\\theta$).", isCorrect: true },
+      { text: "Mnożenie $G^T A$ zmienia tylko dwa wiersze macierzy $A$ i zeruje pojedynczy wybrany element.", isCorrect: true },
+      { text: "Świetnie nadaje się do macierzy rzadkich, trójdiagonalnych i obliczeń równoległych.", isCorrect: true },
+      { text: "Macierz obrotu Givensa ma zawsze wyznacznik równy $-1$, nie jest ortogonalna i modyfikuje jednocześnie wszystkie wiersze macierzy $A$.", isCorrect: false },
+      { text: "Obroty Givensa są dwukrotnie szybsze od odbić Householdera dla całkowicie gęstych macierzy pełnych bez zer.", isCorrect: false }
+    ],
+    explanation: "Obrót płaski Givensa ma $\\det(G) = \\cos^2\\theta + \\sin^2\\theta = +1$ (w przeciwieństwie do odbicia Householdera, które ma $\\det = -1$!) i jest oczywiście ortogonalny. Działa lokalnie na dwóch wierszach, stąd jego potęga na macierzach rzadkich i w przetwarzaniu równoległym."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 5: Benchmark LU/QR",
+    text: "W Zadaniu 1 z Laboratorium 5 porównywano czasy i dokładność rozwiązywania $Ax = b$ różnymi sposobami (`np.linalg.solve`, LU z podstawianiem, LU z `inv`, QR z podstawianiem, `inv(A) @ b`) dla rosnących rozmiarów macierzy. Jakie wnioski wypłynęły z eksperymentu?",
+    options: [
+      { text: "Najszybsze dla gęstych macierzy są `np.linalg.solve()` oraz rozkład LU z podstawianiem w przód i wstecz.", isCorrect: true },
+      { text: "Rozwiązywanie przez jawne odwracanie macierzy (`inv(A) @ b` lub `inv(U) @ inv(L) @ b`) jest wolniejsze i obarczone większym błędem.", isCorrect: true },
+      { text: "Próba utworzenia gęstej macierzy $10^6 \\times 10^6$ w `float64` kończy się błędem pamięci (wymagałaby ok. $8\\text{ TB}$ RAM).", isCorrect: true },
+      { text: "Rozkład QR z podstawianiem wstecznym jest zawsze dwukrotnie szybszy od rozkładu LU na gęstych macierzach kwadratowych.", isCorrect: false },
+      { text: "Dla macierzy $1000 \\times 1000$ wyznaczenie `np.linalg.inv(A) @ b` było najdokładniejszą ze wszystkich przetestowanych metod.", isCorrect: false }
+    ],
+    explanation: "Na Lab 5 widać wyraźnie hierarchię czasów dla gęstej macierzy $N\\times N$: LU / `solve` ($\\sim \\frac{2}{3}N^3$) wygrywa z QR ($\\sim \\frac{4}{3}N^3$) i jawnym `inv` ($\\sim 2N^3$). A gęsta tablica $10^6 \\times 10^6 \\times 8\\text{ B} = 8 \\cdot 10^{12}\\text{ B} \\approx 8\\text{ TB}$ nie zmieści się w żadnym zwykłym komputerze!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 4: Rozkład QR",
+    text: "Czym różni się pełny rozkład QR od zredukowanego (Thin / Economy) rozkładu QR dla prostokątnej macierzy $A_{m \\times n}$ o $m > n$?",
+    options: [
+      { text: "W pełnym QR macierz $Q$ jest $m \\times m$, a $R$ ma wymiar $m \\times n$ z zerami w dolnych $m - n$ wierszach.", isCorrect: true },
+      { text: "Thin QR obcina zerowe wiersze $R$ i zbędne kolumny $Q$ (dając $Q_1$ rozmiaru $m \\times n$ i $R_1$ rozmiaru $n \\times n$) bez straty dokładności.", isCorrect: true },
+      { text: "Zredukowany rozkład QR jest aproksymacją stratną i nie pozwala dokładnie odtworzyć wyjściowej macierzy $A$ przez iloczyn $Q_1 R_1$.", isCorrect: false },
+      { text: "Rozkład QR nie istnieje dla macierzy prostokątnych ($m > n$), a wyłącznie dla macierzy kwadratowych nieosobliwych ($m = n$).", isCorrect: false },
+      { text: "W Thin QR iloczyn $Q_1 Q_1^T$ jest zawsze równy macierzy jednostkowej $I_m$ dla dowolnego $m > n$.", isCorrect: false }
+    ],
+    explanation: "Ponieważ dolne $m-n$ wierszy macierzy $R$ w pełnym QR to same zera, mnożenie $QR$ daje dokładnie ten sam wynik co $Q_1 R_1$ (Thin QR jest w 100% BEZSTRATNY i znacznie oszczędza pamięć, gdy $m \\gg n$, np. w OLS!)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 4: LU i QR",
+    text: "Porównaj rozkład LU (z partial pivotingiem) z rozkładem QR (Householdera) przy rozwiązywaniu pojedynczego gęstego, nieosobliwego układu $Ax = b$:",
+    options: [
+      { text: "Rozkład LU jest około dwukrotnie szybszy od rozkładu QR Householdera, dlatego stanowi domyślny wybór w funkcjach typu `np.linalg.solve`.", isCorrect: true },
+      { text: "Rozkład QR jest bezwarunkowo stabilny wstecznie nawet bez wyboru elementu głównego (pivotingu).", isCorrect: true },
+      { text: "Rozkład QR łatwo uogólnia się bezpośrednio na prostokątne układy nadokreślone (najmniejsze kwadraty), inaczej niż standardowe LU.", isCorrect: true },
+      { text: "Rozkład LU wymaga zawsze macierzy symetrycznej, podczas gdy rozkład QR działa wyłącznie dla macierzy niesymetrycznych.", isCorrect: false },
+      { text: "Rozkład QR ma złożoność $O(n^2)$, a rozkład LU złożoność $O(n^3)$ dla macierzy gęstej $n \\times n$.", isCorrect: false }
+    ],
+    explanation: "Oba rozkłady mają złożoność $O(n^3)$, przy czym LU jest ok. $2\\times$ szybsze (dlatego `solve` używa LAPACK-owego LU `dgesv`!), a QR wygrywa bezwarunkową stabilnością i zastosowaniem w zadaniach najmniejszych kwadratów."
+  },
+
+  // --- V. Wykład 4 (Interpolacja) & Lab 5–6: Interpolacja i funkcje sklejane (10 pytań) ---
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 4: Interpolacja",
+    text: "Jaka jest podstawowa różnica między interpolacją a aproksymacją zbioru punktów $(x_i, y_i)$ (Wykład 4 i 5, Lab 6)?",
+    options: [
+      { text: "Funkcja interpolująca musi przejść dokładnie przez każdy zadany węzeł ($\\Phi(x_i) = y_i$), co sprawdza się dla danych dokładnych (bez szumu).", isCorrect: true },
+      { text: "Funkcja aproksymująca nie musi przechodzić przez punkty pomiarowe, lecz minimalizuje łączny błąd dopasowania (np. sumę kwadratów reszt), dzięki czemu wygładza szum.", isCorrect: true },
+      { text: "Przy zaszumionych danych pomiarowych interpolacja „goni” losowy szum, co prowadzi do nadmiernych oscylacji między węzłami.", isCorrect: true },
+      { text: "Interpolacja jest zawsze metodą przybliżoną o niezerowym błędzie w węzłach, natomiast aproksymacja wymusza dokładną zgodność w każdym punkcie.", isCorrect: false },
+      { text: "Aproksymacja może być stosowana wyłącznie wtedy, gdy liczba punktów pomiarowych wynosi dokładnie $2$.", isCorrect: false }
+    ],
+    explanation: "Złota zasada z wykładów i Lab 6: dane dokładne (np. tablice funkcji, trajektoria z modelu) $\\to$ interpolacja; dane zaszumione (pomiary fizyczne, statystyka, ML) $\\to$ aproksymacja!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 4: Interpolacja",
+    text: "Co mówi twierdzenie o istnieniu i jednoznaczności interpolacji wielomianowej dla $n + 1$ punktów $(x_0, y_0), \\dots, (x_n, y_n)$?",
+    options: [
+      { text: "Jeżeli wszystkie węzły $x_0, \\dots, x_n$ są parami różne, istnieje dokładnie jeden wielomian stopnia co najwyżej $n$ spełniający $P(x_i) = y_i$.", isCorrect: true },
+      { text: "Różne metody wyznaczania (Lagrange, Newton, układ Vandermonde'a) prowadzą matematycznie do tego samego wielomianu.", isCorrect: true },
+      { text: "Jeżeli dwa węzły mają identyczną współrzędną $x_i = x_j$, lecz różne wartości $y_i \\ne y_j$, to funkcja interpolująca nie istnieje.", isCorrect: true },
+      { text: "Dla $n + 1$ różnych punktów istnieje zawsze nieskończenie wiele różnych wielomianów stopnia $\\le n$ przechodzących przez te punkty.", isCorrect: false },
+      { text: "Stopień wielomianu interpolacyjnego przez $n + 1$ punktów musi być zawsze dokładnie równy $n$ (nigdy mniejszy).", isCorrect: false }
+    ],
+    explanation: "Twierdzenie gwarantuje stopień CO NAJWYŻEJ $n$ (np. dla 10 punktów leżących na prostej jedyny wielomian stopnia $\\le 9$ ma stopień $1$!). Jednoznaczność wynika z faktu, że macierz Vandermonde'a dla parami różnych $x_i$ jest nieosobliwa."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 4: Interpolacja",
+    text: "Jak skonstruowane są wielomiany bazowe Lagrange'a $L_i(x)$ w wielomianie interpolacyjnym $P(x) = \\sum_{i=0}^n y_i L_i(x)$?",
+    options: [
+      { text: "Każdy wielomian bazowy $L_i(x)$ ma wartość $1$ w węźle $x_i$ oraz wartość $0$ we wszystkich pozostałych węzłach $x_j$ ($j \\ne i$).", isCorrect: true },
+      { text: "Zaletą postaci Lagrange'a jest brak konieczności rozwiązywania układu równań liniowych w celu wyznaczenia współczynników.", isCorrect: true },
+      { text: "Dodanie nowego węzła $(x_{n+1}, y_{n+1})$ wymaga przeliczenia od nowa wszystkich wielomianów bazowych $L_i(x)$.", isCorrect: true },
+      { text: "Każdy wielomian bazowy $L_i(x)$ jest funkcją liniową stopnia $1$, niezależnie od liczby węzłów $n$.", isCorrect: false },
+      { text: "W wielomianie Lagrange'a suma wszystkich wielomianów bazowych $\\sum_{i=0}^n L_i(x)$ jest zawsze równa zeru.", isCorrect: false }
+    ],
+    explanation: "Każde $L_i(x) = \\prod_{j \\ne i} \\frac{x - x_j}{x_i - x_j}$ ma stopień $n$ i spełnia własność delty Kroneckera ($1$ w $x_i$, $0$ w pozostałych), a ich suma $\\sum L_i(x) \\equiv 1$ (bo interpoluje funkcję stałą $y \\equiv 1$!)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 4: Interpolacja",
+    text: "Na czym polega postać Newtona wielomianu interpolacyjnego z wykorzystaniem ilorazów różnicowych?",
+    options: [
+      { text: "Współczynniki przy iloczynach $(x - x_0)(x - x_1)\\cdots(x - x_{k-1})$ wyznacza się rekurencyjnie w trójkątnej tablicy ilorazów różnicowych.", isCorrect: true },
+      { text: "Dopisanie kolejnego węzła wymaga jedynie dopisania nowej przekątnej w tablicy ilorazów różnicowych, bez niszczenia wcześniejszych współczynników.", isCorrect: true },
+      { text: "Wartość wielomianu w postaci Newtona można szybko i stabilnie obliczać za pomocą uogólnionego schematu Hornera w czasie $O(n)$.", isCorrect: true },
+      { text: "Postać Newtona wymaga podania dokładnych wartości wszystkich pochodnych $f'(x_i), f''(x_i), \\dots, f^{(n)}(x_i)$ w każdym węźle.", isCorrect: false },
+      { text: "Postać Newtona jest zawsze lepiej uwarunkowana od postaci Lagrange'a w tym sensie, że usuwa efekt Rungego na równoodległych węzłach.", isCorrect: false }
+    ],
+    explanation: "Postać Newtona korzysta wyłącznie z wartości $y_i$ (nie wymaga pochodnych!), daje się łatwo rozszerzać o nowe węzły i efektywnie wyliczać Hornerem — ale tworzy dokładnie ten sam wielomian co Lagrange (więc na równoodległych węzłach ma ten sam efekt Rungego!)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 5: Efekt Rungego",
+    text: "W Zadaniu 3 z Laboratorium 5 interpolowano funkcję Rungego $f(x) = \\frac{1}{25x^2 + 1}$ na $[-2, 2]$ w $21$ węzłach równoodległych oraz $21$ węzłach Czebyszewa. Co zaobserwowano?",
+    options: [
+      { text: "Wielomian Lagrange'a w 21 węzłach równoodległych wykazywał ogromne oscylacje na krańcach przedziału $[-2, 2]$ (efekt Rungego).", isCorrect: true },
+      { text: "Zastąpienie węzłów równoodległych węzłami Czebyszewa (gęstszymi przy końcach przedziału) skutecznie stłumiło oscylacje wielomianu Lagrange'a.", isCorrect: true },
+      { text: "Interpolacja funkcjami sklejanymi 3. stopnia (cubic splines) dała gładkie, bardzo dokładne przybliżenie nawet na 21 węzłach równoodległych.", isCorrect: true },
+      { text: "Zwiększenie liczby równoodległych węzłów z 11 do 21 całkowicie zlikwidowało oscylacje wielomianu Lagrange'a na końcach przedziału.", isCorrect: false },
+      { text: "Dla funkcji Rungego splajn sześcienny miał większe oscylacje na końcach przedziału niż wielomian Lagrange'a 20. stopnia.", isCorrect: false }
+    ],
+    explanation: "Lab 5 Zadanie 3 to klasyczna demonstracja efektu Rungego: zwiększanie liczby równoodległych węzłów w jednym wielomianie POGARSZA błąd na krańcach! Lekarstwem są węzły Czebyszewa albo splajny sześcienne."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 4: Splajny",
+    text: "Dlaczego w praktyce inżynierskiej i grafice komputerowej spośród funkcji sklejanych najczęściej wybiera się splajny sześcienne (stopnia 3)?",
+    options: [
+      { text: "Łączą gładkość klasy $C^2$ (ciągłość funkcji, stycznej i krzywizny — gładkie dla ludzkiego oka) z niskim stopniem wielomianu na każdym podprzedziale.", isCorrect: true },
+      { text: "Unikają efektu Rungego, a układ równań na ich współczynniki jest rzadki (trójdiagonalny) i rozwiązuje się w czasie liniowym $O(n)$.", isCorrect: true },
+      { text: "Splajn liniowy ($C^0$) ma załamania w węzłach (nieciągła pochodna), a kwadratowy ($C^1$) ma nieciągłą krzywiznę ($S''$).", isCorrect: true },
+      { text: "Splajn sześcienny wymaga mniejszej liczby warunków brzegowych niż łamana liniowa (splajn stopnia 1).", isCorrect: false },
+      { text: "Splajn sześcienny jest zawsze jednym globalnym wielomianem stopnia $3$ dopasowanym do wszystkich węzłów naraz.", isCorrect: false }
+    ],
+    explanation: "Splajn sześcienny to sklejka osobnych wielomianów stopnia $\\le 3$ na każdym z $n$ podprzedziałów (nie jeden wielomian!). Daje klasę $C^2$ (ciągłość $S, S', S''$), szybkie rozwiązanie $O(n)$ i brak efektu Rungego."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 4: Splajny",
+    text: "Jakie są trzy najczęściej stosowane zestawy dwóch dodatkowych warunków brzegowych dla sześciennej funkcji sklejanej $S(x)$ na przedziale $[x_0, x_n]$?",
+    options: [
+      { text: "Splajn naturalny: $S''(x_0) = S''(x_n) = 0$ na obu końcach przedziału.", isCorrect: true },
+      { text: "Splajn zamknięty (clamped): narzucenie wartości pierwszych pochodnych $S'(x_0), S'(x_n)$.", isCorrect: true },
+      { text: "Warunek „not-a-knot”: ciągłość trzeciej pochodnej $S'''$ w węzłach $x_1$ i $x_{n-1}$.", isCorrect: true },
+      { text: "Warunek naturalny wymusza zerowanie samej funkcji sklejanej na obu końcach przedziału interpolacji ($S(x_0) = S(x_n) = 0$).", isCorrect: false },
+      { text: "Warunek „not-a-knot” polega na usunięciu połowy węzłów ze środka tabeli pomiarowej przed zbudowaniem układu równań.", isCorrect: false }
+    ],
+    explanation: "Mamy $4n$ współczynników i $4n-2$ równań zgodności oraz ciągłości $S, S', S''$, więc potrzebujemy dokładnie 2 warunków brzegowych: naturalny ($S''=0$), clamped (zadane $S'$) lub not-a-knot (ciągłość $S'''$ w $x_1, x_{n-1}$)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 6: Profil stoku",
+    text: "W Zadaniu 1 z Laboratorium 6 („Profil stoku”) ratownicy chcieli poznać nachylenie (pochodną) stoku na podstawie zaszumionych pomiarów wysokości $z(x)$. Dlaczego splajn sześcienny (`CubicSpline`) okazał się tu znacznie gorszy od aproksymacji wielomianem niskiego stopnia (`np.polyfit`)?",
+    options: [
+      { text: "Splajn musi przejść przez każdy zaszumiony pomiar, a różniczkowanie dodatkowo wzmacnia pofalowanie, dając absurdalne nachylenia.", isCorrect: true },
+      { text: "Aproksymacja wielomianem niskiego stopnia wygładziła szum wysokościomierza i dała sensowne nachylenie.", isCorrect: true },
+      { text: "Funkcja `CubicSpline` w SciPy nie jest różniczkowalna w żadnym punkcie między węzłami, dlatego nie można policzyć z niej nachylenia.", isCorrect: false },
+      { text: "Wielomian aproksymacyjny niskiego stopnia zawsze przechodzi dokładnie przez każdy zaszumiony pomiar wysokości, usuwając w ten sposób szum.", isCorrect: false },
+      { text: "Pochodna wielomianu niskiego stopnia jest zawsze większa od pochodnej splajnu w każdym punkcie trasy narciarskiej.", isCorrect: false }
+    ],
+    explanation: "To genialna lekcja praktyczna z Lab 6: interpolacja zaszumionych danych wygląda źle na wartościach, a na POCHODNYCH (nachyleniu stoku!) jest kompletną katastrofą! Aproksymacja niskiego stopnia odfiltrowuje szum i daje sensowną pochodną."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 4: Interpolacja",
+    text: "Dlaczego ekstrapolacja za pomocą wielomianu wysokiego stopnia jest szczególnie ryzykowna (Wykład 4, Lab 6–7)?",
+    options: [
+      { text: "Poza przedziałem danych składnik $a_n x^n$ szybko dominuje i wielomian potrafi błyskawicznie uciekać do $+\\infty$ lub $-\\infty$.", isCorrect: true },
+      { text: "Nawet niewielkie błędy pomiarowe lub zaokrągleń wewnątrz przedziału ulegają silnemu wzmocnieniu przy ekstrapolacji poza węzły.", isCorrect: true },
+      { text: "Dobre dopasowanie (niskie RMSE) wewnątrz przedziału danych nie gwarantuje poprawnego zachowania modelu poza tym przedziałem.", isCorrect: true },
+      { text: "Im wyższy stopień wielomianu, tym dokładniejsze prognozy daje on daleko poza zakresem danych uczących.", isCorrect: false },
+      { text: "Ekstrapolacja jest zawsze dokładniejsza niż interpolacja, ponieważ nie ogranicza jej odległość między węzłami.", isCorrect: false }
+    ],
+    explanation: "Na Lab 6 (prognoza obserwujących na dzień 90 z 60 dni) i Lab 7 (moc na rowerze dla $v > 9\\text{ m/s}$) widać wprost, jak wielomiany niedopasowane do fizyki zjawiska kompletnie rozjeżdżają się przy ekstrapolacji!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 4: Interpolacja",
+    text: "Jak powstaje macierz Vandermonde'a przy wyznaczaniu wielomianu interpolacyjnego $P(x) = a_0 + a_1 x + \\dots + a_{n-1} x^{n-1}$ i jakie ma właściwości numeryczne?",
+    options: [
+      { text: "Wiersze zawierają potęgi węzłów $[1, x_i, x_i^2, \\dots, x_i^{n-1}]$, a macierz jest nieosobliwa dla parami różnych $x_i$.", isCorrect: true },
+      { text: "Wskaźnik uwarunkowania macierzy Vandermonde'a rośnie bardzo szybko wraz z liczbą węzłów $n$.", isCorrect: true },
+      { text: "Macierz Vandermonde'a jest zawsze macierzą ortogonalną o wskaźniku uwarunkowania równym dokładnie $1$ dla dowolnych węzłów.", isCorrect: false },
+      { text: "Rozwiązanie układu z macierzą Vandermonde'a daje w dokładnej arytmetyce inny wielomian niż wzór interpolacyjny Lagrange'a dla tych samych węzłów.", isCorrect: false },
+      { text: "Macierz Vandermonde'a jest zawsze macierzą trójdiagonalną, dlatego układ rozwiązuje się w czasie liniowym $O(n)$.", isCorrect: false }
+    ],
+    explanation: "Kolumny $[1, x, x^2, \\dots, x^{n-1}]$ stają się dla dużych $n$ niemal liniowo zależne (wysokie potęgi wyglądają podobnie!), stąd koszmarny wskaźnik uwarunkowania macierzy Vandermonde'a (badany na Lab 4!)."
+  },
+
+  // --- W. Wykład 5, TLS & Lab 6–7: Aproksymacja liniowa, OLS, TLS, nieliniowa (12 pytań) ---
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 5: Aproksymacja liniowa",
+    text: "Kiedy zadanie aproksymacji (dopasowania modelu do danych) nazywamy „aproksymacją liniową” (Wykład 5, Lab 6–7)?",
+    options: [
+      { text: "Gdy model jest kombinacją liniową zadanych funkcji bazowych względem szukanych parametrów: $f(x; a) = \\sum_{j} a_j \\varphi_j(x)$.", isCorrect: true },
+      { text: "Modele takie jak $a_0 + a_1 x + a_2 x^2$, $c_1 v + c_3 v^3$ czy $a_1 \\sin(x) + a_2 e^{-x}$ są przykładami aproksymacji liniowej.", isCorrect: true },
+      { text: "Wyłącznie wtedy, gdy dopasowywana krzywa jest geometrycznie linią prostą $y = a_0 + a_1 x$, bez wyższych potęg zmiennej $x$.", isCorrect: false },
+      { text: "Aproksymacja funkcją $f(x; c, \\lambda) = c e^{-\\lambda x}$ z nieznanym $\\lambda$ w wykładniku jest również aproksymacją liniową wprost bez przekształceń.", isCorrect: false },
+      { text: "Aproksymacja liniowa wymaga zawsze równości liczby pomiarów i liczby parametrów modelu ($m = n$).", isCorrect: false }
+    ],
+    explanation: "Słowo „liniowa” dotyczy zależności od SZUKANYCH PARAMETRÓW $a_j$ (nie od zmiennej $x$!). Dlatego wielomian dowolnego stopnia albo model $c_1 v + c_3 v^3$ (Lab 7) to aproksymacja liniowa, natomiast $c e^{-\\lambda x}$ z szukanym $\\lambda$ w wykładniku to aproksymacja nieliniowa."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 5: Metoda OLS",
+    text: "Jak sformułowana jest klasyczna metoda najmniejszych kwadratów (OLS) dla modelu liniowego $Xa \\approx y$ ($m > n$)?",
+    options: [
+      { text: "Minimalizuje sumę kwadratów pionowych reszt (odchyleń w zmiennej zależnej $y$): $\\min_a \\|Xa - y\\|_2^2$.", isCorrect: true },
+      { text: "Warunek zerowania gradientu funkcji błędu prowadzi do układu równań normalnych $X^T X a = X^T y$.", isCorrect: true },
+      { text: "Zakłada, że błędy pomiarowe występują przede wszystkim w zmiennej zależnej $y$, a wartości w macierzy $X$ są znane dokładnie.", isCorrect: true },
+      { text: "Minimalizuje odległości prostopadłe od krzywej w obu osiach $x$ oraz $y$ jednocześnie (tak samo jak TLS).", isCorrect: false },
+      { text: "Wymaga rozwiązania równania nieliniowego metodą Newtona, ponieważ funkcja celu $\\|Xa - y\\|_2^2$ ma wiele minimów lokalnych.", isCorrect: false }
+    ],
+    explanation: "Funkcja celu $\\|Xa - y\\|_2^2$ jest ściśle wypukłą formą kwadratową (dla $X$ o pełnym rzędzie kolumnowym), więc ma jedno minimum globalne dane wprost przez równania normalne $X^T X a = X^T y$ (lub stabilniej przez QR/SVD!)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 6: Metryka RMSE",
+    text: "W Laboratoriach 6–8 jako główną miarę jakości dopasowania stosowano błąd RMSE $= \\sqrt{\\frac{1}{m}\\sum_{k=1}^m (y_k - \\hat{y}_k)^2}$. Jakie są jego właściwości?",
+    options: [
+      { text: "Ma tę samą jednostkę fizyczną co mierzone dane $y$ (np. metry, waty, obserwujących), dzięki czemu jest łatwo interpretowalny.", isCorrect: true },
+      { text: "Minimalizacja RMSE jest równoważna minimalizacji sumy kwadratów reszt (OLS), bo pierwiastek i dzielenie przez $m$ są monotoniczne.", isCorrect: true },
+      { text: "Z powodu podnoszenia reszt do kwadratu silniej karze duże pojedyncze błędy niż średni błąd bezwzględny (MAE).", isCorrect: true },
+      { text: "Wartość RMSE może przyjmować liczby ujemne, gdy model systematycznie zaniża przewidywane wartości względem pomiarów.", isCorrect: false },
+      { text: "Wartość RMSE wyrażona jest zawsze w kwadratach jednostek zmiennej $y$ (np. $\\text{m}^2$ dla pomiaru wysokości w metrach).", isCorrect: false }
+    ],
+    explanation: "Pierwiastek w RMSE (Root Mean Squared Error) przywraca oryginalną jednostkę danych (w przeciwieństwie do MSE, które jest w jednostkach kwadratowych!), a RMSE jest zawsze nieujemne ($\\ge 0$)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 6: Zbiór uczący i testowy",
+    text: "Dlaczego na Laboratorium 6 przy doborze stopnia wielomianu aproksymującego dane dzielono na zbiór uczący (`train`) oraz zbiór testowy (`test`)?",
+    options: [
+      { text: "Zwiększanie stopnia wielomianu obniża błąd na zbiorze uczącym, ale od pewnego stopnia model zaczyna dopasowywać losowy szum (przeuczenie).", isCorrect: true },
+      { text: "Wzrost błędu RMSE na zbiorze testowym przy malejącym błędzie na zbiorze uczącym jest sygnałem przeuczenia (overfitting).", isCorrect: true },
+      { text: "Optymalny stopień modelu to ten, dla którego błąd na nieznanych wcześniej danych testowych jest najmniejszy (lub przestaje istotnie spadać).", isCorrect: true },
+      { text: "Podział na zbiór uczący i testowy służy wyłącznie do przyspieszenia działania funkcji `np.polyfit` poprzez zmniejszenie rozmiaru macierzy.", isCorrect: false },
+      { text: "Współczynniki wielomianu wyznacza się zawsze na zbiorze testowym, a błąd generalizacji ocenia się na zbiorze uczącym.", isCorrect: false }
+    ],
+    explanation: "Współczynniki zawsze uczymy na zbiorze uczącym, a zdolność uogólniania (generalizację) oceniamy na zbiorze testowym, którego model nie widział podczas wyznaczania parametrów!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 6: Linearyzacja modelu",
+    text: "W Zadaniu 2 z Laboratorium 6 („Rolki i obserwujący”) liczba obserwujących rosła wykładniczo: $N(t) = c e^{kt}$. Jak dopasowano ten model metodą regresji liniowej (`np.polyfit`)?",
+    options: [
+      { text: "Zlogarytmowano obie strony równania, uzyskując zależność liniową $\\ln N(t) = \\ln c + k \\cdot t$, i dopasowano prostą do $(t, \\ln N)$.", isCorrect: true },
+      { text: "Po wyznaczeniu współczynników prostej $a_0 = \\ln c$ oraz $a_1 = k$ odzyskano oryginalny parametr przez $c = e^{a_0}$.", isCorrect: true },
+      { text: "Taka linearyzacja pozwala dobrze przewidywać ekstrapolację (np. na dzień 90), w przeciwieństwie do zwykłej prostej czy paraboli.", isCorrect: true },
+      { text: "Linearyzacja przez logarytmowanie działa również wtedy, gdy dane $N(t)$ zawierają wiele wartości ujemnych lub równych zero.", isCorrect: false },
+      { text: "Dopasowanie prostej do $(t, \\ln N)$ minimalizuje dokładnie tę samą sumę kwadratów reszt co nieliniowe dopasowanie $c e^{kt}$ bezpośrednio do $(t, N)$.", isCorrect: false }
+    ],
+    explanation: "Logarytmowanie $\\ln(N)$ wymaga $N > 0$ i zamienia problem na łatwą regresję liniową (minimalizującą błędy względne / logarytmiczne, co przy szumie multiplikatywnym z Lab 6 jest wręcz idealne — choć formalnie to inna funkcja celu niż bezpośrednie $\\sum (N - ce^{kt})^2$!)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 7: Model fizyczny vs wielomian",
+    text: "W Zadaniu 1 z Laboratorium 7 („Zdążyć na wykład”) modelowano moc na rowerze $P(v)$ na danych $v \\le 9\\text{ m/s}$ i testowano ekstrapolację dla $v > 9\\text{ m/s}$. Dlaczego model fizyczny $P = c_1 v + c_3 v^3$ wygrał z ogólnym wielomianem 3. stopnia?",
+    options: [
+      { text: "Model fizyczny ma tylko $2$ parametry ($c_1, c_3$) wynikające z oporu toczenia i oporu powietrza, więc nie dopasowuje szumu w zbędnych wyrazach $1$ i $v^2$.", isCorrect: true },
+      { text: "Do wyznaczenia parametrów $c_1, c_3$ zbudowano macierz projektu $X = [v, v^3]$ i rozwiązano układ nadokreślony przez `np.linalg.lstsq`.", isCorrect: true },
+      { text: "Ogólny wielomian 3. stopnia ma więcej stopni swobody, dlatego lepiej ekstrapoluje dla dowolnie dużych prędkości niż model fizyczny.", isCorrect: false },
+      { text: "Model $P = c_1 v + c_3 v^3$ wymagał użycia optymalizacji nieliniowej, ponieważ prędkość występuje w trzeciej potędze.", isCorrect: false },
+      { text: "Wartość RMSE na danych treningowych ($v \\le 9$) była wyższa dla ogólnego wielomianu 3. stopnia niż dla modelu $c_1 v + c_3 v^3$.", isCorrect: false }
+    ],
+    explanation: "Mniejszy zestaw właściwych fizycznie cech ($[v, v^3]$) daje nieco wyższy lub podobny błąd treningowy, ale DRASTYCZNIE lepszą ekstrapolację (mniejsza wariancja estymacji!). I wciąż jest to czysta aproksymacja liniowa rozwiązywana przez `np.linalg.lstsq`!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 7: Aproksymacja nieliniowa",
+    text: "W Zadaniu 2–3 z Laboratorium 7 (fala powodziowa na rzece Rabie) dopasowywano model nieliniowy $f(x; c, \\lambda, d) = c e^{-\\lambda x} + d$. Co charakteryzuje aproksymację nieliniową?",
+    options: [
+      { text: "Gdy parametry występują nieliniowo (np. $\\lambda$ w wykładniku z $+d$), zadanie rozwiązuje się iteracyjnie.", isCorrect: true },
+      { text: "Wymaga podania rozsądnego punktu startowego `p0` dla solverów `curve_fit` lub `minimize`.", isCorrect: true },
+      { text: "W aproksymacji nieliniowej zawsze istnieje jednoznaczny wzór jawny $p = (X^T X)^{-1} X^T y$ całkowicie niezależny od punktu startowego `p0`.", isCorrect: false },
+      { text: "Funkcja `scipy.optimize.curve_fit` działa wyłącznie dla wielomianów stopnia co najwyżej $2$ i nie obsługuje funkcji wykładniczych.", isCorrect: false },
+      { text: "Model $c e^{-\\lambda x} + d$ (z $d > 0$) daje się sprowadzić do zwykłej regresji liniowej przez samo zlogarytmowanie $\\ln y$.", isCorrect: false }
+    ],
+    explanation: "Obecność stałej $+d$ (przepływ bazowy rzeki) sprawia, że nie możemy po prostu zlogarytmować równania — potrzebujemy nieliniowych najmniejszych kwadratów (`curve_fit` / Levenberg-Marquardt albo `minimize` na sumie kwadratów reszt) z dobrym startem `p0`!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 7: Analiza reszt",
+    text: "Co zdradził wykres reszt $r_k = y_k - \\hat{y}_k$ w Zadaniu 3 z Laboratorium 7, gdy do opadającej fali na rzece Rabie dopasowano najpierw prostszy model $f(x) = c e^{-\\lambda x}$ bez stałej $d$?",
+    options: [
+      { text: "Reszty układały się w wyraźny systematyczny wzór (kształt U/S) zamiast losowego szumu wokół zera, co wskazywało na brakujący element w modelu.", isCorrect: true },
+      { text: "Dodanie parametru bazowego $+d$ (naturalny przepływ rzeki po opadnięciu fali) usunęło systematyczny trend w resztach i wyraźnie obniżyło RMSE.", isCorrect: true },
+      { text: "Dla dobrze dobranego modelu wykres reszt powinien przypominać bezstrukturalny szum o średniej bliskiej zeru.", isCorrect: true },
+      { text: "Wyraźny kształt paraboli lub litery S na wykresie reszt dowodzi, że model jest idealnie dopasowany do fizyki zjawiska.", isCorrect: false },
+      { text: "Analiza reszt jest nieprzydatna w aproksymacji, bo sama wartość RMSE mówi zawsze wszystko o poprawności kształtu modelu.", isCorrect: false }
+    ],
+    explanation: "Wykres reszt to jedno z najważniejszych narzędzi diagnostycznych: niska wartość RMSE nie zawsze wystarcza! Systematyczny kształt reszt (np. wszystkie ujemne w środku, dodatnie na końcach) natychmiast zdradza, że brakuje składnika w modelu (tu przepływu bazowego $+d$)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 5: Total Least Squares",
+    text: "Czym różni się sformułowanie problemu Total Least Squares (TLS) od Ordinary Least Squares (OLS) (Wykład 5, materiały `TotalLeastSquares.pdf`)?",
+    options: [
+      { text: "TLS dopuszcza błędy pomiarowe zarówno w wektorze $y$, jak i w macierzy $X$: $(X + \\tilde{X})a = y + \\tilde{y}$.", isCorrect: true },
+      { text: "Celem TLS jest minimalizacja normy Frobeniusa łącznej macierzy zaburzeń $\\|[\\tilde{X}\\ \\tilde{y}]\\|_F^2$.", isCorrect: true },
+      { text: "W przypadku dopasowania prostej w 2D (przy porównywalnych skalach osi) TLS minimalizuje sumę kwadratów odległości prostopadłych punktów od prostej.", isCorrect: true },
+      { text: "TLS zakłada, że kolumny macierzy $X$ są całkowicie bezbłędne, a błędy dotyczą wyłącznie wektora $y$.", isCorrect: false },
+      { text: "Rozwiązanie TLS i rozwiązanie OLS dają zawsze identyczne współczynniki $a$, niezależnie od poziomu szumu w danych.", isCorrect: false }
+    ],
+    explanation: "OLS koryguje tylko $y$ (odległości pionowe), natomiast TLS szuka najmniejszego zaburzenia $[\\tilde{X}\\ \\tilde{y}]$ (w normie Frobeniusa), by zaburzone dane leżały dokładnie w podprzestrzeni modelu (dla prostej 2D: odległości prostopadłe!)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 5: Total Least Squares",
+    text: "W jaki sposób wyznacza się rozwiązanie Total Least Squares (TLS) za pomocą rozkładu SVD rozszerzonej macierzy $[X\\ y]$ (`TotalLeastSquares.pdf`)?",
+    options: [
+      { text: "Wyznacza się SVD macierzy $[X\\ y]$ i zeruje najmniejszą wartość szczególną $\\sigma_{n+1}$ (aproksymacja rzędu $n$).", isCorrect: true },
+      { text: "Parametry $a_{\\text{tls}}^*$ odczytuje się z ostatniej kolumny macierzy $V$: $a_{\\text{tls}}^* = -v_{pq} / v_{qq}$.", isCorrect: true },
+      { text: "Do rozwiązania TLS wystarczy wyznaczyć największą wartość szczególną $\\sigma_1$ oraz pierwszą kolumnę macierzy $U$, pomijając całą macierz $V$.", isCorrect: false },
+      { text: "Metoda TLS nie korzysta w ogóle z rozkładu SVD, lecz wyłącznie z eliminacji Gaussa bez wyboru elementu głównego na macierzy $[X\\ y]$.", isCorrect: false },
+      { text: "Rozwiązanie TLS jest jednoznaczne również wtedy, gdy $\\sigma_{n+1} = \\sigma_n$ oraz ostatni element $v_{qq} = 0$.", isCorrect: false }
+    ],
+    explanation: "Ponieważ $[X + \\tilde{X},\\ y + \\tilde{y}] [a^T, -1]^T = 0$, wektor $[a^T, -1]^T$ leży w jądrze najlepszej aproksymacji rzędu $n$ macierzy $[X\\ y]$ (tw. Eckarta-Younga!) — a to jądro rozpina dokładnie ostatnia kolumna macierzy $V$ z SVD!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 5: Total Least Squares",
+    text: "Jakie są praktyczne zastrzeżenia dotyczące metody Total Least Squares (TLS) omówione w materiałach `TotalLeastSquares.pdf`?",
+    options: [
+      { text: "Uwarunkowanie zadania TLS jest zawsze gorsze niż odpowiadającego mu zadania OLS (Golub i Van Loan określają TLS jako „deregularyzację” OLS).", isCorrect: true },
+      { text: "Jeśli zmienne $X$ i $y$ mają różne jednostki lub poziomy niepewności, konieczne jest ich wcześniejsze przeskalowanie (ważenie).", isCorrect: true },
+      { text: "TLS jest zawsze lepiej uwarunkowane niż OLS, ponieważ pozwala swobodnie modyfikować macierz $X$ podczas obliczeń.", isCorrect: false },
+      { text: "Różnica między rozwiązaniami OLS i TLS rośnie gwałtownie, gdy dwie ostatnie wartości szczególne $\\sigma_n$ i $\\sigma_{n+1}$ macierzy $[X\\ y]$ są sobie bliskie.", isCorrect: true },
+      { text: "W TLS nie trzeba przejmować się jednostkami pomiarowymi, bo zmiana metrów na milimetry nie zmienia położenia prostej TLS.", isCorrect: false }
+    ],
+    explanation: "Z `TotalLeastSquares.pdf` (str. 2 i 7): TLS wymaga spójnej skali (ważenia) kolumn $X$ i $y$, a jej uwarunkowanie jest gorsze niż OLS (różnica rośnie jak $1/(\\sigma_n - \\sigma_{n+1})$). Ponadto dopasowanie $\\hat{y}_{\\text{tls}} = [X + \\tilde{X}] a^*_{\\text{tls}}$ odnosi się do zaburzonej bazy!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 6–7: Narzędzia NumPy/SciPy",
+    text: "Które funkcje Pythona (`NumPy` / `SciPy`) najlepiej dopasować do konkretnych zadań aproksymacji poznanych na Laboratoriach 6 i 7?",
+    options: [
+      { text: "`np.polyfit(x, y, deg)` dopasowuje wielomian metodą OLS, a `np.polyval` / `np.poly1d` liczy jego wartości.", isCorrect: true },
+      { text: "`np.linalg.lstsq(X, y)` rozwiązuje liniowe najmniejsze kwadraty dla dowolnej bazy cech $X$.", isCorrect: true },
+      { text: "`scipy.optimize.curve_fit(f, x, y, p0=...)` dopasowuje model nieliniowy metodą iteracyjną.", isCorrect: true },
+      { text: "`np.polyfit` służy wyłącznie do dopasowania funkcji wykładniczych $c e^{-\\lambda x} + d$ bez żadnego wcześniejszego przekształcenia danych.", isCorrect: false },
+      { text: "`np.linalg.lstsq` wymaga, aby macierz cech $X$ była zawsze kwadratowa, nieosobliwa oraz symetryczna dodatnio określona.", isCorrect: false }
+    ],
+    explanation: "Z Lab 6–7: `np.polyfit` (wielomiany), `np.linalg.lstsq` (dowolna liniowa baza cech, także prostokątne układy!), `scipy.optimize.curve_fit` (modele nieliniowe z punktem startowym `p0`)."
+  },
+
+  // --- X. Wykład 6 & Lab 8: Rozkład SVD i zastosowania (10 pytań) ---
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 6: Rozkład SVD",
+    text: "Jakie są wymiary i własności trzech macierzy w pełnym rozkładzie SVD dowolnej rzeczywistej macierzy $A \\in \\mathbb{R}^{m \\times n}$: $A = U \\Sigma V^T$?",
+    options: [
+      { text: "Macierze $U_{m \\times m}$ i $V_{n \\times n}$ są kwadratowe i ortogonalne ($U^T U = I_m$, $V^T V = I_n$).", isCorrect: true },
+      { text: "Macierz $\\Sigma_{m \\times n}$ ma na przekątnej rzeczywiste, nieujemne wartości $\\sigma_1 \\ge \\sigma_2 \\ge \\dots \\ge 0$.", isCorrect: true },
+      { text: "Wartości szczególne $\\sigma_i$ mogą być liczbami ujemnymi lub zespolonymi, jeśli wyjściowa macierz $A$ jest niesymetryczna.", isCorrect: false },
+      { text: "Macierz $\\Sigma$ w pełnym SVD jest zawsze kwadratowa o wymiarze $m \\times m$, nawet wtedy gdy macierz $A$ jest prostokątna ($m \\ne n$).", isCorrect: false },
+      { text: "W pełnym rozkładzie SVD kolumny macierzy $U$ nie muszą być ortogonalne — wystarczy, by miały długość równą $1$.", isCorrect: false }
+    ],
+    explanation: "W pełnym SVD: $U$ jest $m\\times m$ (ortogonalna), $\\Sigma$ jest $m\\times n$ (pseudodiagonalna z nieujemnymi $\\sigma_1 \\ge \\sigma_2 \\ge \\dots \\ge 0$), $V^T$ jest $n\\times n$ (ortogonalna). Wartości szczególne to $\\sqrt{\\lambda_i(A^T A)} \\ge 0$ — zawsze rzeczywiste i nieujemne!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 6 & Lab 8: SVD",
+    text: "Jak interpretuje się przedstawienie rozkładu SVD w postaci sumy diadycznej $A = \\sum_{i=1}^{r} \\sigma_i u_i v_i^T$ (Wykład 6, Lab 8)?",
+    options: [
+      { text: "Każdy składnik $u_i v_i^T$ (`np.outer(u_i, v_i)`) jest macierzą rzędu dokładnie $1$.", isCorrect: true },
+      { text: "Pierwsze składniki (największe $\\sigma_i$) niosą najwięcej informacji o obrazie; pojedynczy składnik tworzy układ pasków.", isCorrect: true },
+      { text: "Każdy pojedynczy iloczyn diadyczny $u_i v_i^T$ ma pełny rząd równy $\\min(m, n)$, dzięki czemu sam w sobie odtwarza wszystkie szczegóły obrazu.", isCorrect: false },
+      { text: "Ostatni składnik $\\sigma_r u_r v_r^T$ (dla najmniejszej wartości osobliwej $\\sigma_r$) wnosi zawsze największy wkład w rekonstrukcję obrazu.", isCorrect: false },
+      { text: "Sumowanie składników SVD wymaga zawsze równej liczby wierszy i kolumn macierzy ($m = n$).", isCorrect: false }
+    ],
+    explanation: "To serce Lab 8: obraz $A$ rozkładamy na sumę „klocków” rzędu 1 ($\\sigma_i u_i v_i^T$) posortowanych od najważniejszego ($\\sigma_1$) do najmniej istotnego ($\\sigma_r$)!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 6 & Lab 8: SVD",
+    text: "Co oznacza parametr `full_matrices=False` w funkcji `np.linalg.svd(A, full_matrices=False)` stosowanej na Laboratorium 8 oraz czym jest Truncated SVD?",
+    options: [
+      { text: "`full_matrices=False` zwraca Thin SVD ($U$ rozmiaru $m \\times k$, wektor $k$ wartości `s`, $V^T$ rozmiaru $k \\times n$ dla $k = \\min(m, n)$), dokładnie odtwarzając $A$.", isCorrect: true },
+      { text: "Truncated SVD polega na świadomym obcięciu sumy do $k < \\operatorname{rank}(A)$ największych wartości osobliwych, co realizuje stratną kompresję macierzy.", isCorrect: true },
+      { text: "Parametr `compute_uv=False` pozwala szybko wyznaczyć same wartości osobliwe `s` bez kosztownego budowania macierzy $U$ i $V^T$.", isCorrect: true },
+      { text: "`full_matrices=False` odrzuca losową połowę wartości osobliwych, więc `U @ np.diag(s) @ Vt` nie może dokładnie odtworzyć macierzy $A$.", isCorrect: false },
+      { text: "W NumPy funkcja `np.linalg.svd` zwraca trzecią macierz jako $V$ (nie transponowaną), więc rekonstrukcja wymaga `U @ np.diag(s) @ V.T`.", isCorrect: false }
+    ],
+    explanation: "Uwaga na częsty detal z Lab 8: `np.linalg.svd` zwraca już transponowane `Vt` ($V^T$), więc rekonstrukcja to `U @ np.diag(s) @ Vt`! `full_matrices=False` to bezstratny Thin SVD, a dopiero ręczne obcięcie do `U[:, :k] @ np.diag(s[:k]) @ Vt[:k, :]` daje stratną kompresję (Truncated SVD)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 6 & Lab 8: Eckart-Young",
+    text: "W Zadaniu 3 z Laboratorium 8 sprawdzano numerycznie twierdzenie Eckarta-Younga-Mirskiego dla aproksymacji obrazu $A_k = \\sum_{i=1}^k \\sigma_i u_i v_i^T$. Jakie wzory na błąd aproksymacji z niego wynikają?",
+    options: [
+      { text: "Błąd w normie Frobeniusa wynosi $\\|A - A_k\\|_F = \\sqrt{\\sum_{i=k+1}^r \\sigma_i^2}$.", isCorrect: true },
+      { text: "Błąd w normie spektralnej równa się pierwszej odrzuconej wartości osobliwej: $\\|A - A_k\\|_2 = \\sigma_{k+1}$.", isCorrect: true },
+      { text: "Błąd $\\|A - A_k\\|_F$ jest równy sumie wszystkich zachowanych wartości osobliwych $\\sum_{i=1}^k \\sigma_i$ bez podnoszenia do kwadratu.", isCorrect: false },
+      { text: "Istnieje inna macierz rzędu $k$, która daje ściśle mniejszy błąd w normie Frobeniusa niż obcięty rozkład SVD $A_k$.", isCorrect: false },
+      { text: "Aby obliczyć błąd względny $\\|A - A_k\\|_F / \\|A\\|_F$, trzeba zawsze jawnie zrekonstruować całą macierz $A_k$ i odjąć ją od $A$.", isCorrect: false }
+    ],
+    explanation: "To niesamowita praktyczna zaleta SVD (sprawdzona na Lab 8 przez `np.isclose`): znając same wartości osobliwe `s`, od razu wiemy, jakie minimalne $k$ wybrać, aby osiągnąć np. $99\\%$ zachowanej energii lub błąd względny poniżej $5\\%$, bez rekonstruowania macierzy $A_k$!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 8: Kompresja obrazu SVD",
+    text: "W Zadaniu 1 z Laboratorium 8 kompresowano obraz w skali szarości rozmiaru $m \\times n$ za pomocą $k$ pierwszych składowych SVD. Ile liczb trzeba przesłać lub zapisać?",
+    options: [
+      { text: "Zamiast $m \\cdot n$ pikseli wystarczy zapisać $k(m + n + 1)$ liczb ($k$ kolumn $U$ długości $m$, $k$ wierszy $V^T$ długości $n$ oraz $k$ wartości osobliwych $\\sigma_i$).", isCorrect: true },
+      { text: "Kompresja przynosi realną oszczędność pamięci tylko wtedy, gdy $k(m + n + 1) < m \\cdot n$.", isCorrect: true },
+      { text: "Dla obrazu kolorowego RGB rozkład SVD stosuje się niezależnie dla każdego z trzech kanałów (R, G, B).", isCorrect: true },
+      { text: "Przechowywanie $k$ składowych SVD wymaga zawsze dokładnie $k^2$ liczb, niezależnie od rozdzielczości obrazu $m \\times n$.", isCorrect: false },
+      { text: "Im większe $k$ wybierzemy (nawet $k = \\min(m, n)$), tym wyższy stopień kompresji i mniejszy rozmiar pliku uzyskamy.", isCorrect: false }
+    ],
+    explanation: "Każdy składnik $i$ to wektor $u_i$ ($m$ liczb), wektor $v_i$ ($n$ liczb) i skalar $\\sigma_i$ ($1$ liczba), więc razem $k(m+n+1)$. Dla dużych $k$ (bliskich $\\min(m,n)$) zapis SVD zajmuje wręcz WIĘCEJ miejsca niż oryginalny obraz!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 8: Widmo wartości osobliwych",
+    text: "W Zadaniu 2 z Laboratorium 8 porównywano w skali logarytmicznej (`plt.semilogy`) widma wartości osobliwych trzech obrazów: szachownicy $8 \\times 8$ (z drobnym szumem), naturalnego zdjęcia oraz losowego białego szumu. Co pokazały wykresy?",
+    options: [
+      { text: "Szachownica ma zaledwie kilka dużych wartości osobliwych, po których następuje gwałtowny spadek do poziomu szumu — kompresuje się znakomicie (bardzo niskie $k$).", isCorrect: true },
+      { text: "Zdjęcie naturalne ma płynny, stopniowy spadek wartości osobliwych, więc wymaga umiarkowanego $k$ do dobrej jakości rekonstrukcji.", isCorrect: true },
+      { text: "Losowy biały szum ma niemal płaskie widmo (brak struktury i korelacji między pikselami), więc praktycznie nie poddaje się kompresji SVD.", isCorrect: true },
+      { text: "Losowy biały szum kompresuje się najlepiej ze wszystkich trzech obrazów, bo ma dokładnie jedną niezerową wartość osobliwą.", isCorrect: false },
+      { text: "Szachownica $8 \\times 8$ bez szumu ma pełny rząd równy rozdzielczości w pikselach (np. $512$), przez co nie da się jej skompresować.", isCorrect: false }
+    ],
+    explanation: "Idealna szachownica składa się z tylko 2 różnych typów wierszy (białe-czarne i czarne-białe), więc ma rząd dokładnie $2$! Dodanie drobnego szumu tworzy niski „ogonek” małych wartości osobliwych. Biały szum nie ma żadnej redundancji — jego widmo jest płaskie."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 8: PSNR i ocena obrazu",
+    text: "W Zadaniu 3 z Laboratorium 8 do ilościowej oceny jakości skompresowanego obrazu (o pikselach w $[0, 1]$) użyto miary PSNR $= -20 \\log_{10}(\\text{RMSE})$. Jakie są jej cechy?",
+    options: [
+      { text: "Im mniejsze RMSE rekonstrukcji, tym wyższe PSNR (w decybelach, dB).", isCorrect: true },
+      { text: "PSNR jest miarą obiektywną, lecz uśrednia błąd globalnie i może przeoczyć lokalne zniekształcenia (np. napisów).", isCorrect: true },
+      { text: "Im wyższa wartość PSNR w decybelach, tym gorsza jakość zrekonstruowanego obrazu i tym większy błąd średniokwadratowy.", isCorrect: false },
+      { text: "Dla idealnej rekonstrukcji ($\\text{RMSE} = 0$) wartość PSNR wynosi $0\\text{ dB}$.", isCorrect: false },
+      { text: "Wartość PSNR zależy od rozmiaru monitora i oświetlenia pokoju.", isCorrect: false }
+    ],
+    explanation: "Gdy $\\text{RMSE} \\to 0$, to $-20\\log_{10}(\\text{RMSE}) \\to +\\infty$ (im wyższe PSNR, tym lepiej — np. powyżej $30$–$35\\text{ dB}$ obraz wygląda już bardzo dobrze). Mimo to PSNR uśrednia błąd globalnie i nie oddaje w pełni percepcji ludzkiego oka."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 8: Odszumianie przez SVD",
+    text: "W Zadaniu 3c z Laboratorium 8 do zdjęcia dodano szum gaussowski (`A_szum`), policzono jego SVD i mierzono błąd RMSE rekonstrukcji `A_k` względem CZYSTEGO oryginału `A` w funkcji $k$. Jaki kształt miał ten wykres?",
+    options: [
+      { text: "Błąd względem czystego obrazu spada do minimum dla pośredniego $k^*$, a dla większych $k$ rośnie przez odtwarzanie szumu.", isCorrect: true },
+      { text: "Błąd względem czystego obrazu `A` spadał monotonicznie aż do zera przy $k = \\min(m, n)$.", isCorrect: false },
+      { text: "Najlepsze odszumianie uzyskano dla pełnego $k = \\min(m, n)$.", isCorrect: false },
+      { text: "Rozkład SVD nie usuwa szumu, bo szum koncentruje się wyłącznie w $\\sigma_1$.", isCorrect: false },
+      { text: "Usunięcie pierwszej, największej wartości osobliwej $\\sigma_1$ przy zachowaniu najmniejszych daje najlepszy czysty obraz.", isCorrect: false }
+    ],
+    explanation: "To kapitalna obserwacja z Lab 8! Gdy mierzymy błąd wobec zaszumionego `A_szum`, maleje on monotonicznie do $0$. Ale gdy mierzymy błąd wobec prawdziwego czystego `A`, krzywa ma wyraźne minimum w punkcie $k^*$ — zachowanie kolejnych składowych ponad $k^*$ tylko przywraca szum!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 6: Pseudoodwrotność",
+    text: "Jak działa pseudoodwrotność Moore'a-Penrose'a $A^+ = V \\Sigma^+ U^T$ w rozwiązywaniu układów liniowych $Ax = b$ o dowolnym kształcie (Wykład 6)?",
+    options: [
+      { text: "Dla kwadratowej macierzy nieosobliwej $A$ pokrywa się ze zwykłą odwrotnością: $A^+ = A^{-1}$.", isCorrect: true },
+      { text: "Dla układu nadokreślonego ($m > n$) wektor $x = A^+ b$ minimalizuje normę residuum $\\|Ax - b\\|_2$ (rozwiązanie OLS).", isCorrect: true },
+      { text: "Dla układu podokreślonego ($m < n$) lub o niepełnym rzędzie wektor $x = A^+ b$ spośród wszystkich rozwiązań minimalizujących residuum wybiera to o najmniejszej normie $\\|x\\|_2$.", isCorrect: true },
+      { text: "Macierz $\\Sigma^+$ powstaje przez odwrócenie wszystkich wartości szczególnych, łącznie z zamianą zer $\\sigma_i = 0$ na $\\infty$.", isCorrect: false },
+      { text: "Pseudoodwrotność $A^+$ istnieje wyłącznie dla macierzy symetrycznych dodatnio określonych.", isCorrect: false }
+    ],
+    explanation: "W $\\Sigma^+$ odwracamy WYŁĄCZNIE niezerowe wartości szczególne ($1/\\sigma_i$), a zera pozostają zerami! Dzięki temu $A^+$ istnieje dla absolutnie każdej macierzy i rozwiązuje jednolicie układy kwadratowe, nadokreślone, podokreślone i osobliwe."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 6: SVD i PCA",
+    text: "W jaki sposób analiza głównych składowych (PCA) wykorzystuje rozkład SVD w redukcji wymiarowości danych (Wykład 6)?",
+    options: [
+      { text: "Najpierw centruje się dane (odejmuje średnią w każdej kolumnie/cesze), aby główny kierunek nie wskazywał po prostu średniej zbioru.", isCorrect: true },
+      { text: "Kolumny macierzy $V$ odpowiadające największym wartościom osobliwym wyznaczają kierunki (osie), wzdłuż których dane mają największą wariancję.", isCorrect: true },
+      { text: "Rzutując dane na pierwsze $k$ głównych składowych ($A V_k$), redukujemy wymiarowość z $n$ do $k$ przy minimalnej utracie wariancji.", isCorrect: true },
+      { text: "PCA usuwa pierwsze $k$ największych wartości osobliwych, zachowując wyłącznie najmniejsze, bo niosą one najwięcej wariancji.", isCorrect: false },
+      { text: "PCA nie wymaga centrowania danych, ponieważ przesunięcie całego zbioru o wektor stały nigdy nie wpływa na kierunek pierwszego wektora $v_1$.", isCorrect: false }
+    ],
+    explanation: "Dla wycentrowanej macierzy danych $A$ macierz kowariancji jest proporcjonalna do $A^T A = V \\Sigma^2 V^T$. Kolumny $V$ są więc dokładnie wektorami własnymi macierzy kowariancji, a rzut $A V_k = U_k \\Sigma_k$ przenosi dane w nową, $k$-wymiarową bazę nieskorelowanych cech!"
+  },
+
+  // --- Y. Wykład 7 & Lab 9 / 9_1: Optymalizacja (10 pytań) ---
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 7: Wstęp do optymalizacji",
+    text: "Jakie podstawowe pojęcia definiuje się w zadaniach optymalizacji (Wykład 7, Lab 9_1)? Zaznacz wszystkie prawdziwe zdania:",
+    options: [
+      { text: "Funkcja celu (w uczeniu maszynowym: funkcja straty) to wielkość skalarna $f(x)$, którą minimalizujemy lub maksymalizujemy.", isCorrect: true },
+      { text: "Maksymalizację funkcji $f(x)$ można zawsze sprowadzić do minimalizacji funkcji $-f(x)$.", isCorrect: true },
+      { text: "Punkt siodłowy to punkt stacjonarny ($\\nabla f = 0$), w którym w pewnych kierunkach funkcja rośnie, a w innych maleje.", isCorrect: true },
+      { text: "Każde minimum lokalne dowolnej gładkiej funkcji jest automatycznie jej minimum globalnym.", isCorrect: false },
+      { text: "Zadanie optymalizacji z ograniczeniami nie różni się w żaden sposób od zadania bez ograniczeń — rozwiązanie leży zawsze wewnątrz dziedziny z $\\nabla f = 0$.", isCorrect: false }
+    ],
+    explanation: "W optymalizacji bez ograniczeń punkty stacjonarne ($\\nabla f = 0$) mogą być minimami, maksimami albo punktami siodłowymi. W zadaniach z ograniczeniami minimum leży bardzo często na BRZEGU obszaru dopuszczalnego (gdzie $\\nabla f \\ne 0$!)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 7: Warunki optymalności",
+    text: "Jakie warunki dotyczące gradientu $\\nabla f(x^*)$ i macierzy Hessego $H(x^*) = \\nabla^2 f(x^*)$ charakteryzują minimum lokalne dwukrotnie różniczkowalnej funkcji $f: \\mathbb{R}^n \\to \\mathbb{R}$ bez ograniczeń?",
+    options: [
+      { text: "Warunkiem koniecznym 1. rzędu jest zerowanie się gradientu: $\\nabla f(x^*) = 0$.", isCorrect: true },
+      { text: "Warunkiem koniecznym 2. rzędu jest półdodatnia określoność hesjanu w punkcie $x^*$ (wszystkie jego wartości własne $\\lambda_i \\ge 0$).", isCorrect: true },
+      { text: "Warunkiem wystarczającym istnienia ścisłego minimum lokalnego jest $\\nabla f(x^*) = 0$ oraz dodatnia określoność hesjanu (wszystkie $\\lambda_i > 0$).", isCorrect: true },
+      { text: "Jeżeli w punkcie stacjonarnym $\\nabla f(x^*) = 0$ wszystkie wartości własne hesjanu są ujemne ($\\lambda_i < 0$), to $x^*$ jest ścisłym minimum lokalnym.", isCorrect: false },
+      { text: "Warunek $\\nabla f(x^*) = 0$ bez sprawdzania hesjanu zawsze wystarcza do rozstrzygnięcia, że punkt $x^*$ jest minimum.", isCorrect: false }
+    ],
+    explanation: "Pamiętaj prostą analogię z 1D ($f'(x^*)=0$ i $f''(x^*) > 0$ dla minimum!): w $n$ wymiarach rolę $f'$ przejmuje gradient $\\nabla f$, a rolę $f''$ macierz drugich pochodnych — hesjan $H$ (dodatnio określony $\\implies$ minimum, ujemnie określony $\\implies$ maksimum, nieokreślony $\\implies$ siodło!)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 7: Metody gradientowe",
+    text: "Czym różnią się trzy podstawowe metody gradientowe: spadek gradientowy (GD), metoda najszybszego spadku (steepest descent) oraz metoda gradientów sprzężonych (CG)?",
+    options: [
+      { text: "Antygradient $-\\nabla f(x_k)$ wskazuje lokalnie kierunek najszybszego spadku wartości funkcji celu.", isCorrect: true },
+      { text: "W spadku gradientowym ze stałym krokiem $\\eta$ nie rozwiązuje się zadania 1D w każdym kroku, natomiast w najszybszym spadku dobiera się optymalne $\\alpha_k$ wzdłuż antygradientu.", isCorrect: true },
+      { text: "Metoda gradientów sprzężonych poprawia kierunek ruchu (dodając składową poprzedniego kierunku), unikając „zygzakowania” w wąskich dolinach.", isCorrect: true },
+      { text: "W metodzie gradientu prostego ruch odbywa się zawsze w kierunku $+\\nabla f(x_k)$ (zgodnie z gradientem), aby minimalizować funkcję.", isCorrect: false },
+      { text: "Metoda najszybszego spadku znajduje zawsze minimum dowolnej formy kwadratowej w dokładnie $1$ kroku, nawet w silnie wydłużonej dolinie.", isCorrect: false }
+    ],
+    explanation: "Gradient $+\\nabla f$ wskazuje kierunek najszybszego WZROSTU, więc przy minimalizacji idziemy w kierunku $-\\nabla f$! Najszybszy spadek „zygzakuje” pod kątami prostymi w wąskich dolinach (w 1 kroku trafia tylko dla idealnie okrągłych poziomic $\\kappa = 1$!)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 7: Optymalizatory w ML",
+    text: "Jak działają i czym się różnią metody optymalizacji 1. rzędu używane w uczeniu maszynowym (Wykład 7)? Zaznacz wszystkie poprawne stwierdzenia:",
+    options: [
+      { text: "SGD liczy przybliżony gradient na losowym mini-batchu zamiast na całym zbiorze uczącym.", isCorrect: true },
+      { text: "Momentum uśrednia historyczne gradienty, tłumiąc oscylacje w wąskich dolinach.", isCorrect: true },
+      { text: "AdaGrad i RMSProp skalują krok osobno dla każdego parametru na podstawie historii kwadratów gradientów.", isCorrect: true },
+      { text: "Adam łączy ideę pędu (Momentum) z adaptacyjnym skalowaniem kroku jak w RMSProp.", isCorrect: true },
+      { text: "SGD oraz Adam wymagają w każdej iteracji obliczenia i odwrócenia pełnej macierzy drugich pochodnych (hesjanu) na całym zbiorze uczącym.", isCorrect: false }
+    ],
+    explanation: "Cała ta rodzina (SGD $\\to$ Momentum/Nesterov $\\to$ AdaGrad $\\to$ RMSProp $\\to$ Adam) to metody wyłącznie 1. rzędu (pamięć $O(n)$, brak hesjanu!), stworzone z myślą o ogromnych zbiorach danych i milionach parametrów."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 7: Metoda Newtona",
+    text: "Jakie są zalety oraz ograniczenia klasycznej metody Newtona w optymalizacji wielowymiarowej ($x_{k+1} = x_k - [\\nabla^2 f(x_k)]^{-1} \\nabla f(x_k)$)?",
+    options: [
+      { text: "Blisko minimum zbiega kwadratowo (dla wypukłej formy kwadratowej trafia w minimum w 1 kroku).", isCorrect: true },
+      { text: "Wymaga pamięci $O(n^2)$ na hesjan oraz kosztu $O(n^3)$ na rozwiązanie układu w każdym kroku.", isCorrect: true },
+      { text: "Dla dowolnej funkcji niewypukłej z dowolnego startu czysta metoda Newtona gwarantuje zawsze spadek wartości funkcji w każdej iteracji.", isCorrect: false },
+      { text: "Metoda Newtona w optymalizacji nie wymaga obliczania gradientu ani drugich pochodnych funkcji celu, korzysta wyłącznie z wartości $f(x)$.", isCorrect: false },
+      { text: "Nawet gdy hesjan jest ujemnie określony, krok Newtona kieruje się zawsze w stronę minimum lokalnego funkcji celu.", isCorrect: false }
+    ],
+    explanation: "Newton aproksymuje funkcję lokalnie paraboloidą (rozwinięcie Taylora 2. rzędu) i skacze w jej wierzchołek — stąd 1 krok dla formy kwadratowej i kwadratowa zbieżność! Ale jeśli lokalna paraboloida jest „do góry nogami” (nieokreślony/ujemny hesjan), Newton skoczy w stronę siodła lub maksimum!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 7: BFGS i L-BFGS",
+    text: "Dlaczego metody quasi-Newtonowskie (BFGS oraz L-BFGS) są tak często wybieranymi solverami w `scipy.optimize.minimize` (Wykład 7, Lab 9)?",
+    options: [
+      { text: "Nie wymagają jawnego obliczania macierzy Hessego — przybliżają ją (lub jej odwrotność) iteracyjnie wyłącznie na podstawie kolejnych zmian położenia i gradientu.", isCorrect: true },
+      { text: "Osiągają zbieżność superliniową (znacznie szybszą niż zwykły gradient prosty) kosztem $O(n^2)$ na krok zamiast $O(n^3)$ w metodzie Newtona.", isCorrect: true },
+      { text: "Wariant L-BFGS (Limited-memory BFGS) przechowuje jedynie kilka ostatnich par wektorów zmian, redukując pamięć z $O(n^2)$ do $O(mn)$.", isCorrect: true },
+      { text: "BFGS jest metodą bezgradientową (0. rzędu), która w ogóle nie używa informacji o gradiencie funkcji celu.", isCorrect: false },
+      { text: "L-BFGS wymaga wielokrotnie więcej pamięci niż klasyczny BFGS, ponieważ przechowuje pełne hesjany z wszystkich dotychczasowych iteracji.", isCorrect: false }
+    ],
+    explanation: "BFGS to złoty standard dla gładkich problemów średniej skali (koszt $O(n^2)$ zamiast $O(n^3)$ w Newtonie), a L-BFGS (i wersja z ograniczeniami pudełkowymi `L-BFGS-B`) skaluje tę ideę na duże wymiary dzięki pamięci liniowej $O(mn)$!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 7: Gauss-Newton i LM",
+    text: "Do jakich zadań służą metody Gaussa-Newtona oraz Levenberga-Marquardta i jaka jest między nimi relacja?",
+    options: [
+      { text: "Są wyspecjalizowane do zadań nieliniowych najmniejszych kwadratów: $\\min_p \\frac{1}{2} \\sum_k (r_k(p))^2$.", isCorrect: true },
+      { text: "Metoda Gaussa-Newtona przybliża hesjan za pomocą samych pierwszych pochodnych reszt (macierzy Jacobiego $J$): $H \\approx J^T J$.", isCorrect: true },
+      { text: "Metoda Levenberga-Marquardta dodaje człon tłumiący $+\\lambda I$ do $J^T J$, płynnie przechodząc między krokiem gradientowym (duże $\\lambda$) a krokiem Gaussa-Newtona (małe $\\lambda$).", isCorrect: true },
+      { text: "Metoda Levenberga-Marquardta stanowi jeden z domyślnych algorytmów pod spodem funkcji `scipy.optimize.curve_fit`.", isCorrect: true },
+      { text: "Metoda Gaussa-Newtona może być stosowana wyłącznie wtedy, gdy funkcja $r_k(p)$ jest liniowa względem parametrów $p$.", isCorrect: false }
+    ],
+    explanation: "W nieliniowych najmniejszych kwadratach pełny hesjan to $J^T J + \\sum r_k \\nabla^2 r_k$. Pominięcie trudnego drugiego składnika daje metodę Gaussa-Newtona, a dodanie regularyzacji $+\\lambda I$ daje niezawodnego Levenberga-Marquardta (chroniącego przed osobliwym $J^T J$ i zapewniającego zbieżność!)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 9 & 9_1: Funkcje testowe",
+    text: "Jakie właściwości mają dwie klasyczne funkcje testowe optymalizacji z Laboratoriów 9 i 9_1: funkcja Rosenbrocka oraz funkcja Rastrigina?",
+    options: [
+      { text: "Rosenbrock ma jedno minimum globalne w $(1, 1)$ ($f = 0$) w wąskiej zakrzywionej dolinie, którą ujawnia skala logarytmiczna.", isCorrect: true },
+      { text: "Rastrigin ma minimum globalne w $(0, 0)$ ($f = 0$) oraz gęstą kratę minimów lokalnych przez wyraz $-A\\cos(2\\pi x_i)$.", isCorrect: true },
+      { text: "Minimum globalne dwuwymiarowej funkcji Rosenbrocka znajduje się w punkcie $(0, 0)$, a funkcji Rastrigina w punkcie $(1, 1)$.", isCorrect: false },
+      { text: "Funkcja Rastrigina jest funkcją ściśle wypukłą, więc posiada wyłącznie jedno minimum lokalne równe minimum globalnemu.", isCorrect: false },
+      { text: "Skala liniowa pokazuje dno doliny Rosenbrocka znacznie wyraźniej niż skala logarytmiczna, ponieważ nie kompresuje dużych wartości na zboczach.", isCorrect: false }
+    ],
+    explanation: "Z Lab 9 i 9_1: Rosenbrock (minimum w $(1,1)$, $f=0$) testuje radzenie sobie ze źle uwarunkowaną, zakrzywioną doliną (stąd skala logarytmiczna na wykresie!); Rastrigin (minimum w $(0,0)$, $f=0$) testuje wielomodalność (setki lokalnych dołków!)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 9_1: Wyścig solverów",
+    text: "W Zadaniu 3 z Laboratorium 9_1 uruchamiano solvery `scipy.optimize.minimize` (CG, BFGS, L-BFGS-B) na funkcji Rosenbrocka najpierw BEZ podanego gradientu, a potem Z jawnym gradientem (`jac=rosen_grad`). Co zaobserwowano?",
+    options: [
+      { text: "Minimalizacja w `scipy.optimize.minimize` z jawnym gradientem (`jac=...`) zużywa znacznie mniej wywołań `nfev` i unika błędu `precision loss` w BFGS.", isCorrect: true },
+      { text: "Podanie dokładnego gradientu spowalnia BFGS i CG na funkcji Rosenbrocka.", isCorrect: false },
+      { text: "Metoda Nelder-Mead używa parametru `jac` do obliczania dokładnego hesjanu.", isCorrect: false },
+      { text: "Różnice skończone w `minimize` dają zawsze tę samą precyzję i liczbę wywołań co dokładny gradient.", isCorrect: false },
+      { text: "Bez podanego `jac` solver `minimize` zawsze rzuca wyjątek i nie uruchamia żadnej metody gradientowej.", isCorrect: false }
+    ],
+    explanation: "To ważna lekcja inżynierska z Lab 9_1: metody gradientowe (CG, BFGS, L-BFGS-B) z dokładnym gradientem (analitycznym lub z AD!) są o niebo szybsze i dokładniejsze niż z domyślnym gradientem z różnic skończonych (który potrafi zmylić line search i dać `precision loss`!). Nelder-Mead jest metodą bezgradientową i w ogóle nie korzysta z `jac`."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 9_1: Optymalizacja globalna",
+    text: "Na Laboratorium 9_1 do znalezienia minimum globalnego wielomodalnej funkcji Rastrigina zastosowano globalne solvery z `scipy.optimize`: `differential_evolution` oraz `dual_annealing`. Co je charakteryzuje?",
+    options: [
+      { text: "Są to metody globalne (ewolucyjna i symulowane wyżarzanie), które potrafią skutecznie omijać lokalne minima funkcji Rastrigina.", isCorrect: true },
+      { text: "Wymagają podania ograniczonego obszaru poszukiwań (`bounds`) oraz — w celu powtarzalności eksperymentów — ziarna generatora losowego (`seed`).", isCorrect: true },
+      { text: "Zużywają znacznie więcej wywołań funkcji celu (`nfev`) niż metody lokalne, co jest ceną za przeszukiwanie całego obszaru.", isCorrect: true },
+      { text: "Działają całkowicie deterministycznie bez użycia liczb losowych i znajdują minimum Rastrigina w mniej niż 5 wywołaniach funkcji.", isCorrect: false },
+      { text: "Wymagają, aby użytkownik podał dokładny analityczny hesjan funkcji celu.", isCorrect: false }
+    ],
+    explanation: "Na Rastriginie lokalne solvery (Nelder-Mead, BFGS, CG) niemal zawsze wpadają w najbliższy dołek, podczas gdy `differential_evolution` i `dual_annealing` przeszukują obszar `bounds` globalnie (kosztem tysięcy `nfev`, bez wymogu pochodnych!)."
+  },
+
+  // --- Z. Wykład 8 & Lab 10: Całkowanie, różniczkowanie i AD (10 pytań) ---
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 8: Całkowanie numeryczne",
+    text: "Na czym polega ogólna postać kwadratury numerycznej $\\int_a^b f(x) dx \\approx \\sum_{i=0}^n w_i f(x_i)$ oraz jak definiuje się jej rząd dokładności (Wykład 8)?",
+    options: [
+      { text: "Kwadratura przybliża całkę sumą ważoną wartości funkcji w wybranych węzłach: $\\sum w_i f(x_i)$.", isCorrect: true },
+      { text: "Rząd dokładności $p$ to najwyższy stopień wielomianu całkowanego przez kwadraturę dokładnie.", isCorrect: true },
+      { text: "Rząd dokładności kwadratury określa zawsze liczbę iteracji pętli `for` potrzebną do zsumowania wag i węzłów.", isCorrect: false },
+      { text: "Każda kwadratura numeryczna wymaga najpierw symbolicznego wyznaczenia elementarnej funkcji pierwotnej $F(x)$ na przedziale $[a, b]$.", isCorrect: false },
+      { text: "Kwadratury Newtona-Cotesa wybierają węzły losowo z rozkładu jednostajnego zamiast na siatce równoodległej.", isCorrect: false }
+    ],
+    explanation: "Kwadratury numeryczne liczą całkę oznaczoną wyłącznie z wartości funkcji w węzłach $\\sum w_i f(x_i)$ (bez funkcji pierwotnej!). Rząd dokładności $p$ mówi, że wszystkie wielomiany stopnia $\\le p$ są całkowane dokładnie."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 8 & Lab 10: Newton-Cotes",
+    text: "Porównaj trzy podstawowe proste kwadratury Newtona-Cotesa na przedziale $[a, b]$ (Wykład 8, Lab 10): prostokątów (punktu środkowego), trapezów i Simpsona.",
+    options: [
+      { text: "Wzór punktu środkowego używa 1 węzła w środku przedziału $(a+b)/2$ (kwadratura otwarta) i całkuje dokładnie wielomiany stopnia $\\le 1$.", isCorrect: true },
+      { text: "Wzór trapezów używa 2 węzłów na końcach $a, b$ (kwadratura zamknięta), przybliża funkcję odcinkiem i ma rząd $p = 1$.", isCorrect: true },
+      { text: "Wzór Simpsona używa 3 węzłów ($a, \\frac{a+b}{2}, b$), przybliża funkcję parabolą i osiąga rząd aż $p = 3$.", isCorrect: true },
+      { text: "Wzór trapezów jest kwadraturą otwartą, ponieważ nie korzysta z wartości funkcji na końcach przedziału $a$ oraz $b$.", isCorrect: false },
+      { text: "Prosty wzór Simpsona ma rząd dokładności $p = 2$, więc dla funkcji $f(x) = x^3$ daje już duży błąd.", isCorrect: false }
+    ],
+    explanation: "Dla $f(x) = x^3$ prosty wzór Simpsona daje błąd dokładnie ZERO (bonus symetrii: parabola ma stopień 2, ale kwadratura Simpsona ma rząd $p = 3$)! Wzór trapezów i Simpsona to kwadratury zamknięte (używają końców $a, b$), a punktu środkowego — otwarta."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 10: Kwadratury złożone",
+    text: "W Zadaniu 1 z Laboratorium 10 obliczano całkę $\\int_0^1 e^{-2x} dx$ prostymi i złożonymi (10 podprzedziałów) metodami prostokątów, trapezów i Simpsona. Co wykazało porównanie?",
+    options: [
+      { text: "Złożony wzór Simpsona (10 podprzedziałów) uzyskał najwyższą dokładność (ok. 6 poprawnych miejsc po przecinku) dzięki rzędowi błędu $O(h^4)$.", isCorrect: true },
+      { text: "Złożony wzór trapezów (błąd $O(h^2)$) okazał się znacznie dokładniejszy od prostego wzoru trapezów na całym przedziale $[0, 1]$.", isCorrect: true },
+      { text: "Podział przedziału $[a, b]$ na wiele krótkich podprzedziałów (kwadratury złożone) unika problemów numerycznych wysokostopniowych kwadratur Newtona-Cotesa.", isCorrect: true },
+      { text: "Prosty wzór prostokątów na całym $[0, 1]$ był dokładniejszy niż złożony wzór Simpsona na 10 podprzedziałach.", isCorrect: false },
+      { text: "Złożony wzór Simpsona nie może być stosowany do funkcji wykładniczych takich jak $e^{-2x}$, a wyłącznie do wielomianów.", isCorrect: false }
+    ],
+    explanation: "Na Lab 10 dla $e^{-2x}$ i $n=10$ ($h = 0.1$) błąd $h^4 = 10^{-4}$ (z dzielnikiem $180$ we wzorze na błąd!) daje od razu dokładność rzędu $10^{-6}$ — podczas gdy złożone trapezy ($O(h^2)$) dają dopiero ok. $10^{-3}$."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 8: Kwadratury Gaussa",
+    text: "Czym kwadratury Gaussa (np. Gaussa-Legendre'a) różnią się od kwadratur Newtona-Cotesa (Wykład 8)?",
+    options: [
+      { text: "W kwadraturach Gaussa dobiera się optymalnie zarówno wagi, jak i położenia węzłów.", isCorrect: true },
+      { text: "Na $n + 1$ węzłach kwadratura Gaussa osiąga maksymalny rząd $2n + 1$, a jej wagi są dodatnie.", isCorrect: true },
+      { text: "Kwadratury Gaussa-Legendre'a mają wszystkie węzły rozmieszczone równoodlegle, włącznie z obydwoma końcami przedziału $-1$ oraz $+1$.", isCorrect: false },
+      { text: "Dla tej samej liczby węzłów kwadratury Gaussa osiągają zawsze niższy rząd dokładności niż otwarte i zamknięte kwadratury Newtona-Cotesa.", isCorrect: false },
+      { text: "Węzły kwadratury Gaussa-Legendre'a są liczbami całkowitymi.", isCorrect: false }
+    ],
+    explanation: "Węzły Gaussa-Legendre'a leżą WEWNĄTRZ przedziału $(-1, 1)$ (kwadratura otwarta!), są niewymiernymi zerami wielomianów Legendre'a, wszystkie wagi są dodatnie (świetna stabilność!), a rząd $2n+1$ jest maksymalny możliwy dla $n+1$ węzłów!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 8: Romberg i Monte Carlo",
+    text: "Kiedy warto sięgnąć po metodę Romberga, a kiedy po całkowanie metodą Monte Carlo (Wykład 8)?",
+    options: [
+      { text: "Metoda Romberga dla gładkich funkcji 1D systematycznie poprawia złożony wzór trapezów za pomocą ekstrapolacji Richardsona, osiągając bardzo wysoką dokładność.", isCorrect: true },
+      { text: "Metoda Monte Carlo szacuje całkę przez uśrednianie wartości funkcji w $N$ losowych punktach dziedziny i ma błąd malejący jak $O(1/\\sqrt{N})$.", isCorrect: true },
+      { text: "Największą zaletą Monte Carlo jest brak „przekleństwa wymiarowości” — tempo $O(1/\\sqrt{N})$ nie pogarsza się ze wzrostem wymiaru całki $d$.", isCorrect: true },
+      { text: "Klasyczne kwadratury siatkowe (np. produktowy Simpson) wymagają $m^d$ węzłów w $d$ wymiarach, co czyni je niewykonalnymi już dla kilkunastu wymiarów.", isCorrect: true },
+      { text: "Aby zmniejszyć błąd całkowania Monte Carlo $10$-krotnie, wystarczy zwiększyć liczbę losowanych punktów $N$ zaledwie dwukrotnie.", isCorrect: false }
+    ],
+    explanation: "Ponieważ błąd Monte Carlo maleje jak $1/\\sqrt{N}$, zmniejszenie błędu $10$-krotnie wymaga aż $100$-krotnie więcej próbek $N$! W 1D to wolne, ale w $20$ wymiarach siatka po $10$ punktów na oś wymagałaby $10^{20}$ ewaluacji — tam Monte Carlo nie ma konkurencji!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 8: Różniczkowanie numeryczne",
+    text: "Porównaj podstawowe ilorazy różnicowe wyznaczania pierwszej pochodnej $f'(x_0)$ (Wykład 8): 2-punktowy w przód/wstecz oraz 3-punktowy centralny.",
+    options: [
+      { text: "Dwupunktowy iloraz w przód $\\frac{f(x_0+h) - f(x_0)}{h}$ oraz wstecz $\\frac{f(x_0) - f(x_0-h)}{h}$ mają błąd obcięcia rzędu $O(h)$.", isCorrect: true },
+      { text: "Iloraz centralny $\\frac{f(x_0+h) - f(x_0-h)}{2h}$ dzięki symetrycznemu zniesieniu wyrazu z $f''$ osiąga wyższy rząd dokładności $O(h^2)$.", isCorrect: true },
+      { text: "Wszystkie rzeczywiste ilorazy różnicowe dzielą różnicę bliskich wartości przez małe $h$, więc dla zbyt małego $h$ ulegają katastrofalnej utracie cyfr znaczących.", isCorrect: true },
+      { text: "Iloraz centralny wymaga wyznaczenia trzech wartości funkcji ($f(x_0-h), f(x_0), f(x_0+h)$), więc jest droższy od ilorazu w przód.", isCorrect: false },
+      { text: "Dwupunktowy iloraz w przód ma błąd obcięcia rzędu $O(h^4)$, ponieważ korzysta z rozwinięcia Taylora.", isCorrect: false }
+    ],
+    explanation: "Iloraz centralny $\\frac{f(x_0+h) - f(x_0-h)}{2h}$ NIE używa $f(x_0)$ (tylko 2 wywołania $f$, dokładnie tyle samo co iloraz w przód!), a przy tym daje o rząd lepszą dokładność $O(h^2)$ zamiast $O(h)$!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Lab 10: Różniczkowanie przy asymptocie",
+    text: "W Zadaniu 1–2 z Laboratorium 10 różniczkowano numerycznie funkcję $f(x) = \\sqrt{\\tan^2(x) + 1} - \\tan(x)$ w pobliżu asymptot $\\frac{\\pi}{2} + k\\pi$. Co pokazało badanie błędu względnego po obu stronach asymptoty?",
+    options: [
+      { text: "Dla $\\tan(x) \\to +\\infty$ odejmowanie dwóch wielkich, niemal równych liczb powoduje utratę cyfr znaczących.", isCorrect: true },
+      { text: "Dla $\\tan(x) \\to -\\infty$ wyrażenie staje się dodawaniem dwóch dużych liczb dodatnich bez utraty cyfr.", isCorrect: true },
+      { text: "Błąd względny obliczeń był idealnie symetryczny i identyczny po lewej oraz po prawej stronie każdej asymptoty $x = \\frac{\\pi}{2} + k\\pi$.", isCorrect: false },
+      { text: "W pobliżu asymptoty funkcja $f(x)$ jest dokładnie stała i równa $1$, dzięki czemu wszystkie ilorazy różnicowe dają błąd równy zero.", isCorrect: false },
+      { text: "Utrata cyfr znaczących w tym przykładzie występuje wyłącznie po stronie $\\tan(x) \\to -\\infty$ przy dodawaniu dwóch liczb dodatnich.", isCorrect: false }
+    ],
+    explanation: "Piękny przykład z Lab 10 łączący Wykład 1 (utrata cyfr przy odejmowaniu!) z Wykładem 8 (różniczkowanie): gdy $\\tan x \\gg 0$, mamy $\\sqrt{t^2+1} - t \\approx 0$ (catastrophic cancellation!), natomiast gdy $\\tan x \\ll 0$, mamy $\\sqrt{t^2+1} + |t|$ (bezpieczne dodawanie!)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 8: Krok zespolony",
+    text: "Jak działa metoda różniczkowania z krokiem zespolonym $f'(x_0) \\approx \\frac{\\operatorname{Im}(f(x_0 + ih))}{h}$ (Wykład 8) i dlaczego jest tak dokładna?",
+    options: [
+      { text: "Z rozwinięcia Taylora $f(x_0 + ih) = f(x_0) + i h f'(x_0) - \\frac{h^2}{2} f''(x_0) - i\\frac{h^3}{6} f'''(x_0) + \\dots$ część urojona podzielona przez $h$ daje $f'(x_0) + O(h^2)$.", isCorrect: true },
+      { text: "We wzorze nie ma odejmowania dwóch bliskich liczb, więc nie zachodzi utrata cyfr znaczących i można brać bardzo małe $h$ (np. $h = 10^{-30}$).", isCorrect: true },
+      { text: "Działa tylko dla funkcji holomorficznych (analitycznych), których kod w programie poprawnie obsługuje liczby zespolone.", isCorrect: true },
+      { text: "Metoda z krokiem zespolonym daje zawsze błąd rzędu $O(h)$ — gorszy niż iloraz centralny — przy każdym kroku $h$.", isCorrect: false },
+      { text: "Krok zespolony można stosować bez ograniczeń do funkcji nieróżniczkowalnych i zawierających operacje nieanalityczne jak `abs(x)` lub `max(0, x)`.", isCorrect: false }
+    ],
+    explanation: "Brak odejmowania usuwa gałąź błędów zaokrągleń $\\varepsilon/h$ z wykresu „V” — można więc zejść z $h$ do $10^{-30}$ i uzyskać pełną dokładność maszynową $16$ cyfr! Wymaga jednak funkcji analitycznej i obsługi arytmetyki zespolonej."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 8: Metody różniczkowania",
+    text: "Porównaj trzy podejścia do obliczania pochodnych na komputerze omówione na Wykładzie 8: różniczkowanie numeryczne (ilorazy), symboliczne (np. SymPy) oraz automatyczne (AD).",
+    options: [
+      { text: "Różniczkowanie numeryczne (ilorazy) działa na „czarnej skrzynce”, ale ma błąd obcięcia i zaokrągleń.", isCorrect: true },
+      { text: "Różniczkowanie symboliczne buduje wzór pochodnej, ale dla złożonych funkcji grozi rozrostem wyrażeń.", isCorrect: true },
+      { text: "Różniczkowanie automatyczne (AD) stosuje regułę łańcuchową w programie i daje dokładność maszynową bez błędu obcięcia.", isCorrect: true },
+      { text: "Różniczkowanie automatyczne (AD) jest po prostu inną nazwą dla ilorazu różnicowego centralnego z małym krokiem $h = 10^{-8}$ w arytmetyce `double`.", isCorrect: false },
+      { text: "Różniczkowanie symboliczne jest najszybszym i najoszczędniejszym pamięciowo sposobem wyznaczania gradientu głębokiej sieci neuronowej o miliardzie wag.", isCorrect: false }
+    ],
+    explanation: "Prowadzący bardzo pilnuje tego rozróżnienia! AD to NIE różniczkowanie numeryczne (brak kroku $h$, brak błędu obcięcia!) i NIE różniczkowanie symboliczne (nie buduje gigantycznego wzoru algebraicznego, tylko propaguje liczby przez graf obliczeniowy regułą łańcuchową!)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 8 & Lab 10: Różniczkowanie automatyczne",
+    text: "Na Laboratorium 10 zaimplementowano różniczkowanie automatyczne w przód (Forward Mode AD) za pomocą klasy liczb dualnych w Pythonie. Które stwierdzenia poprawnie opisują forward vs reverse mode AD?",
+    options: [
+      { text: "Liczby dualne ($v + \\varepsilon v'$, $\\varepsilon^2 = 0$) z przeciążeniem operatorów liczą jednocześnie wartość i pochodną.", isCorrect: true },
+      { text: "Forward mode AD wygrywa przy małej liczbie wejść i wielu wyjściach ($m \\gg n$).", isCorrect: true },
+      { text: "Reverse mode AD (backpropagation) wygrywa przy wielu wejściach i jednym wyjściu ($n \\gg m$).", isCorrect: true },
+      { text: "Forward mode AD jest wielokrotnie szybszy od reverse mode AD przy obliczaniu gradientu jednej funkcji straty względem miliona wag sieci neuronowej.", isCorrect: false },
+      { text: "Implementacja liczb dualnych wymaga dobrania małego kroku przyrostowego $h = 10^{-6}$ w metodach `__add__` oraz `__mul__`.", isCorrect: false }
+    ],
+    explanation: "Dla funkcji straty $L: \\mathbb{R}^{10^6} \\to \\mathbb{R}$ forward mode potrzebowałby miliona przejść, a reverse mode (backprop) wyznacza WSZYSTKIE milion pochodnych cząstkowych w JEDNYM przejściu wstecz (kosztem zapamiętania wartości pośrednich z forward passu)!"
+  },
+
+  // --- AA. Wykład 9 (nadchodzący) + Algebra 1: Wartości własne, algorytm QR, podstawy algebry (14 pytań) ---
+  {
+    category: "Pytania autorskie",
+    source: "Wartości własne i algorytm QR",
+    text: "Co oznacza równanie $Av = \\lambda v$ (dla kwadratowej macierzy $A$ oraz niezerowego wektora $v \\ne 0$) w sensie algebraicznym i geometrycznym?",
+    options: [
+      { text: "Geometrycznie wektor własny $v$ wyznacza kierunek niezmienniczy przekształcenia $A$ — macierz $A$ jedynie rozciąga, kurczy lub odwraca ten wektor o czynnik $\\lambda$, bez obracania go z jego prostej.", isCorrect: true },
+      { text: "Każda niezerowa wielokrotność $c \\cdot v$ ($c \\ne 0$) wektora własnego $v$ jest również wektorem własnym dla tej samej wartości własnej $\\lambda$.", isCorrect: true },
+      { text: "Wektor zerowy $v = 0$ jest zawsze uznawany za najważniejszy wektor własny odpowiadający każdej liczbie $\\lambda \\in \\mathbb{C}$.", isCorrect: false },
+      { text: "Wartość własna $\\lambda = 0$ występuje wtedy i tylko wtedy, gdy macierz $A$ jest osobliwa ($\\det(A) = 0$).", isCorrect: true },
+      { text: "Wektor własny $v$ jest zawsze jednoznaczny co do długości — jego norma musi być z definicji równa dokładnie $|\\lambda|$.", isCorrect: false }
+    ],
+    explanation: "Wektor zerowy jest z definicji wykluczony (bo $A\\cdot 0 = \\lambda \\cdot 0$ zachodzi trywialnie dla każdego $\\lambda$!). Wektory własne są określone z dokładnością do niezerowego skalara (w numeryce zwykle normujemy je do $\\|v\\|_2 = 1$). Gdy $\\lambda = 0$, mamy $Av = 0$ dla $v \\ne 0$, czyli $A$ jest osobliwa!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wartości własne i algorytm QR",
+    text: "Jakie związki łączą wielomian charakterystyczny $p(\\lambda) = \\det(A - \\lambda I)$ macierzy $A_{n \\times n}$ z jej wartościami własnymi $\\lambda_1, \\dots, \\lambda_n$?",
+    options: [
+      { text: "Wielomian charakterystyczny ma stopień $n$, dając $n$ wartości własnych w $\\mathbb{C}$ (z krotnościami).", isCorrect: true },
+      { text: "Suma wartości własnych to ślad $\\operatorname{tr}(A)$, a ich iloczyn to wyznacznik $\\det(A)$.", isCorrect: true },
+      { text: "Dla macierzy trójkątnej i diagonalnej wartości własne stoją bezpośrednio na głównej przekątnej.", isCorrect: true },
+      { text: "Dla dowolnej pełnej macierzy kwadratowej $A$ wszystkie jej wartości własne są zawsze dokładnie równe elementom stojącym na głównej przekątnej $a_{ii}$.", isCorrect: false },
+      { text: "Suma wszystkich wartości własnych macierzy kwadratowej jest równa jej wyznacznikowi, a ich iloczyn równa się śladowi macierzy.", isCorrect: false }
+    ],
+    explanation: "Dla macierzy trójkątnej $\\det(A - \\lambda I) = \\prod (a_{ii} - \\lambda)$, więc wartości własne stoją wprost na przekątnej — to właśnie dlatego algorytm QR dąży do sprowadzenia macierzy do postaci trójkątnej (lub diagonalnej)! Dla ogólnej pełnej macierzy przekątna NIE jest zbiorem wartości własnych, ale jej suma (ślad) równa się sumie $\\lambda_i$."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wartości własne i algorytm QR",
+    text: "Kiedy macierz kwadratowa $A_{n \\times n}$ jest diagonalizowalna (istnieje rozkład $A = V \\Lambda V^{-1}$)? Zaznacz prawdziwe stwierdzenia:",
+    options: [
+      { text: "Macierz $A_{n \\times n}$ jest diagonalizowalna dokładnie wtedy, gdy ma $n$ liniowo niezależnych wektorów własnych.", isCorrect: true },
+      { text: "Każda rzeczywista macierz symetryczna jest diagonalizowalna macierzą ortogonalną ($A = Q\\Lambda Q^T$).", isCorrect: true },
+      { text: "Każda macierz kwadratowa o niezerowym wyznaczniku ($\\det(A) \\ne 0$) jest automatycznie diagonalizowalna w bazie swoich wektorów własnych.", isCorrect: false },
+      { text: "Jeżeli macierz ma wielokrotną wartość własną (jak macierz jednostkowa $I_n$), to nigdy nie może być diagonalizowalna.", isCorrect: false },
+      { text: "Macierz $A_{n \\times n}$ o $n$ parami różnych wartościach własnych może nie posiadać $n$ liniowo niezależnych wektorów własnych.", isCorrect: false }
+    ],
+    explanation: "Kontrprzykład na pułapkę 4: $\\begin{bmatrix} 1 & 1 \\\\ 0 & 1 \\end{bmatrix}$ ma $\\det = 1 \\ne 0$, lecz ma tylko 1 kierunek własny (niediagonalizowalna!). Z kolei macierz jednostkowa $I_n$ ma $n$-krotną wartość własną $1$, a mimo to jest trywialnie diagonalna (krotność geometryczna = algebraiczna)!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wartości własne i algorytm QR",
+    text: "Z jakich kroków składa się pojedyncza iteracja podstawowej metody potęgowej dla macierzy $A$?",
+    options: [
+      { text: "Pomnożenie bieżącego wektora przez macierz: $w_k = A v_k$.", isCorrect: true },
+      { text: "Normalizacja otrzymanego wektora do długości jednostkowej: $v_{k+1} = w_k / \\|w_k\\|$.", isCorrect: true },
+      { text: "Oszacowanie bieżącej wartości własnej np. za pomocą ilorazu Rayleigha $\\lambda^{(k)} = \\frac{v_{k+1}^T A v_{k+1}}{v_{k+1}^T v_{k+1}}$ (lub ilorazu składowych).", isCorrect: true },
+      { text: "Wyznaczenie w każdym kroku pełnego rozkładu QR macierzy $A$ oraz jej wyznacznika.", isCorrect: false },
+      { text: "Odwrócenie macierzy $A$ w każdej iteracji w celu utrzymania normy wektora równej $1$.", isCorrect: false }
+    ],
+    explanation: "Prostota metody potęgowej jest jej największym atutem: w każdej iteracji wykonujemy tylko JEDNO mnożenie macierz-wektor $Av_k$ i normalizację wektora!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wartości własne i algorytm QR",
+    text: "Jakie warunki zapewniają zbieżność podstawowej metody potęgowej do dominującej wartości własnej $\\lambda_1$ oraz od czego zależy liczba potrzebnych iteracji?",
+    options: [
+      { text: "Musi istnieć jedna ściśle dominująca co do modułu wartość własna: $|\\lambda_1| > |\\lambda_2| \\ge \\dots \\ge |\\lambda_n|$.", isCorrect: true },
+      { text: "Wektor startowy $v_0$ musi mieć niezerową składową w kierunku dominującego wektora własnego $u_1$.", isCorrect: true },
+      { text: "Błąd maleje liniowo jak $|\\lambda_2 / \\lambda_1|^k$ — im większa przerwa spektralna między $|\\lambda_1|$ a $|\\lambda_2|$, tym szybsza zbieżność.", isCorrect: true },
+      { text: "Metoda potęgowa zbiega tym szybciej, im bliższy jedynki jest stosunek $|\\lambda_2 / \\lambda_1|$.", isCorrect: false },
+      { text: "Metoda potęgowa zawsze zbiega do najmniejszej co do modułu wartości własnej $\\lambda_n$.", isCorrect: false }
+    ],
+    explanation: "Gdy $|\\lambda_2 / \\lambda_1| = 0.1$, w każdym kroku zyskujemy całą cyfrę dziesiętną (błyskawicznie!). Gdy $|\\lambda_2 / \\lambda_1| = 0.999$, potrzeba tysięcy iteracji! Podstawowa metoda potęgowa szuka NAJWIĘKSZEJ co do modułu $\\lambda_1$ (do najmniejszej służy odwrotna metoda potęgowa)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wartości własne i algorytm QR",
+    text: "Czym różni się odwrotna metoda potęgowa (z przesunięciem $q$ lub bez przesunięcia $q = 0$) od zwykłej metody potęgowej?",
+    options: [
+      { text: "Zamiast mnożyć przez $A$, w każdym kroku rozwiązujemy układ liniowy $(A - qI)y_{k+1} = x_k$ (bez jawnego wyznaczania macierzy odwrotnej) i normalizujemy $y_{k+1}$.", isCorrect: true },
+      { text: "Dla $q = 0$ (gdy $A$ nieosobliwa) wyznacza wartość własną najmniejszą co do modułu (bo $1/\\lambda_n$ jest największą wartością własną $A^{-1}$).", isCorrect: true },
+      { text: "Dla dowolnego $q$ wyznacza wartość własną najbliższą $q$, a szybkość zbieżności rośnie tym bardziej, im bliżej szukanej wartości własnej leży $q$.", isCorrect: true },
+      { text: "Odwrotna metoda potęgowa jest zawsze szybsza od zwykłej metody potęgowej na pojedynczą iterację, bo nie wymaga rozwiązywania układu liniowego.", isCorrect: false },
+      { text: "Dla stałego przesunięcia $q$ nie można użyć rozkładu LU przed pętlą, bo macierz $(A - qI)$ zmienia się w każdej iteracji.", isCorrect: false }
+    ],
+    explanation: "Dla stałego $q$ macierz $(A - qI)$ jest STAŁA — raz robimy rozkład LU ($O(n^3)$), a każda iteracja to tylko tanie podstawianie w przód i wstecz ($O(n^2)$). Pozwala to precyzyjnie „wycelować” w dowolną wartość własną w środku widma!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wartości własne i algorytm QR",
+    text: "Jaką rolę pełni iloraz Rayleigha $R(x) = \\frac{x^T A x}{x^T x}$ w metodach wyznaczania wartości własnych?",
+    options: [
+      { text: "Jeśli $x$ jest dokładnym wektorem własnym macierzy $A$, to $R(x)$ zwraca dokładnie odpowiadającą mu wartość własną $\\lambda$.", isCorrect: true },
+      { text: "Dla macierzy symetrycznej, jeśli przybliżenie wektora własnego ma błąd rzędu $\\delta$, to iloraz Rayleigha daje przybliżenie wartości własnej z błędem aż rzędu $\\delta^2$!", isCorrect: true },
+      { text: "Użycie $q_k = R(x_k)$ jako zmiennego przesunięcia w odwrotnej metodzie potęgowej (iteracja ilorazu Rayleigha) daje zbieżność sześcienną dla macierzy symetrycznych.", isCorrect: true },
+      { text: "Iloraz Rayleigha działa wyłącznie dla wektorów $x$, których wszystkie współrzędne są dodatnimi liczbami całkowitymi.", isCorrect: false },
+      { text: "Dla macierzy symetrycznej wartość ilorazu Rayleigha może być dowolnie duża (większa od $\\lambda_{\\max}$), jeśli wydłużymy wektor $x$.", isCorrect: false }
+    ],
+    explanation: "Ponieważ $R(cx) = R(x)$, iloraz Rayleigha nie zależy od długości wektora $x$ i dla symetrycznej $A$ leży zawsze w $[\\lambda_{\\min}, \\lambda_{\\max}]$. Z powodu stacjonarności $R(x)$ w wektorach własnych symetrycznej $A$, błąd $\\delta$ w wektorze daje błąd zaledwie $O(\\delta^2)$ w wartości własnej!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wartości własne i algorytm QR",
+    text: "Na czym polega podstawowy krok algorytmu QR ($A_0 = A$, dla $k = 0, 1, \\dots$: $A_k = Q_k R_k$, $A_{k+1} = R_k Q_k$) i do jakiej postaci zbiega ciąg $A_k$?",
+    options: [
+      { text: "Każda kolejna macierz $A_{k+1} = Q_k^T A_k Q_k$ jest podobna ortogonalnie do $A$ i zachowuje jej widmo.", isCorrect: true },
+      { text: "Dla macierzy symetrycznej ciąg $A_k$ zbiega do postaci diagonalnej z wartościami własnymi na przekątnej.", isCorrect: true },
+      { text: "Algorytm QR wyznacza zawsze wyłącznie jedną, największą co do modułu wartość własną macierzy $A$, podobnie jak zwykła metoda potęgowa.", isCorrect: false },
+      { text: "Algorytm QR wymaga tylko jednego kroku $A_1 = R_0 Q_0$, by zdiagonalizować macierz.", isCorrect: false },
+      { text: "Dla niesymetrycznej macierzy rzeczywistej z zespolonymi wartościami własnymi ciąg $A_k$ w arytmetyce rzeczywistej zbiega zawsze do macierzy czysto diagonalnej.", isCorrect: false }
+    ],
+    explanation: "Algorytm QR jest najważniejszym standardowym algorytmem wyznaczania CAŁEGO widma gęstej macierzy (używanym w LAPACK / `np.linalg.eig` / `eigh`!). Jest procesem iteracyjnym, w którym kolejne podobieństwa ortogonalne stopniowo zerują elementy pod przekątną."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wartości własne i algorytm QR",
+    text: "Jakie dwa kluczowe usprawnienia sprawiają, że współczesny praktyczny algorytm QR jest tak szybki (całkowity koszt $O(n^3)$ zamiast $O(n^4)$)?",
+    options: [
+      { text: "Wstępna redukcja do postaci Hessenberga (lub trójdiagonalnej), którą zachowuje krok QR.", isCorrect: true },
+      { text: "Przesunięcia widma ($A_k - \\mu_k I = Q_k R_k$, $A_{k+1} = R_k Q_k + \\mu_k I$) oraz deflacja po wyzerowaniu podprzekątnej.", isCorrect: true },
+      { text: "Zastąpienie rozkładu QR w każdej iteracji jawnym stosowaniem wzorów Cramera i rozwijaniem wyznacznika według pierwszego wiersza.", isCorrect: false },
+      { text: "Dodawanie losowego szumu do macierzy $A_k$ w każdej iteracji w celu zniszczenia jej postaci trójdiagonalnej przed rozkładem QR.", isCorrect: false },
+      { text: "Rezygnacja z podobieństwa ortogonalnego na rzecz mnożenia w każdej iteracji przez jawnie odwróconą macierz $A_k^{-1}$.", isCorrect: false }
+    ],
+    explanation: "Te dwa filary (redukcja Hessenberga/trójdiagonalna $\\implies$ tania iteracja $O(n^2)$/$O(n)$ + przesunięcia widma z deflacją $\\implies$ zaledwie ok. 2–3 iteracje na jedną wartość własną!) sprawiają, że wyznaczenie WSZYSTKICH wartości własnych kosztuje łącznie tylko $O(n^3)$!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wartości własne i algorytm QR",
+    text: "Jak wyznacza się koła (dyski) Gerszgorina dla kwadratowej macierzy $A_{n \\times n}$ i do czego służy twierdzenie Gerszgorina?",
+    options: [
+      { text: "Środek $i$-tego koła wierszowego to $a_{ii}$, a promień to suma modułów poza przekątną: $R_i = \\sum_{j \\ne i} |a_{ij}|$.", isCorrect: true },
+      { text: "Wszystkie wartości własne $A$ leżą w sumie jej kół Gerszgorina (i pozwalają szybko oszacować widmo w $O(n^2)$).", isCorrect: true },
+      { text: "Promieniem $i$-tego koła Gerszgorina jest moduł elementu diagonalnego $|a_{ii}|$, a środkiem suma elementów pozaprzekątnych w wierszu.", isCorrect: false },
+      { text: "Twierdzenie Gerszgorina wyznacza dokładne wartości własne dowolnej macierzy kwadratowej z precyzją maszynową bez żadnych iteracji.", isCorrect: false },
+      { text: "Dla macierzy niesymetrycznej koła Gerszgorina dotyczą wyłącznie wierszy i nie można ich zbudować dla kolumn macierzy.", isCorrect: false }
+    ],
+    explanation: "Środek koła = element na przekątnej $a_{ii}$, promień = suma modułów poza przekątną w wierszu (lub kolumnie). Dla macierzy diagonalnej promienie wynoszą $0$, więc koła kurczą się do punktów $a_{ii}$ — dokładnych wartości własnych!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Algebra liniowa",
+    text: "Przypomnij podstawowe reguły algebry macierzy (Sylabus Algebra 1). Zaznacz wszystkie zawsze prawdziwe równości (przy założeniu odpowiednich wymiarów i odwracalności):",
+    options: [
+      { text: "Transpozycja iloczynu odwraca kolejność czynników: $(AB)^T = B^T A^T$.", isCorrect: true },
+      { text: "Odwrotność iloczynu dwóch nieosobliwych macierzy odwraca kolejność czynników: $(AB)^{-1} = B^{-1} A^{-1}$.", isCorrect: true },
+      { text: "Mnożenie macierzy jest łączne ($(AB)C = A(BC)$), ale w ogólności nie jest przemienne ($AB \\ne BA$).", isCorrect: true },
+      { text: "Dla dowolnych nieosobliwych macierzy $A$ i $B$ zachodzi zawsze $(A + B)^{-1} = A^{-1} + B^{-1}$.", isCorrect: false },
+      { text: "Transpozycja iloczynu zachowuje kolejność czynników: $(AB)^T = A^T B^T$.", isCorrect: false }
+    ],
+    explanation: "Zasada „butów i skarpetek”: zarówno transpozycja $(AB)^T = B^T A^T$, jak i odwracanie $(AB)^{-1} = B^{-1} A^{-1}$ odwracają kolejność czynników! Natomiast $(A+B)^{-1}$ praktycznie nigdy nie równa się $A^{-1} + B^{-1}$."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Algebra liniowa",
+    text: "Jak operacje elementarne na wierszach (sprowadzanie do postaci schodkowej w eliminacji Gaussa) wpływają na wyznacznik, rząd oraz zbiór rozwiązań układu $Ax = b$ (Algebra 1)?",
+    options: [
+      { text: "Dodanie do jednego wiersza wielokrotności innego wiersza nie zmienia wyznacznika, rzędu ani zbioru rozwiązań układu.", isCorrect: true },
+      { text: "Zamiana miejscami dwóch wierszy zmienia znak wyznacznika na przeciwny, lecz nie zmienia rzędu ani zbioru rozwiązań układu.", isCorrect: true },
+      { text: "Rząd macierzy jest równy liczbie niezerowych wierszy (liczbie schodków / pivotów) w jej postaci schodkowej.", isCorrect: true },
+      { text: "Pomnożenie jednego wiersza macierzy przez stałą $c \\ne 0$ nie zmienia wartości jej wyznacznika.", isCorrect: false },
+      { text: "Zamiana miejscami dwóch wierszy macierzy $A$ (wraz z odpowiednimi elementami wektora $b$) zmienia rozwiązanie $x$ układu $Ax = b$.", isCorrect: false }
+    ],
+    explanation: "Wszystkie trzy operacje elementarne na wierszach (wraz z wektorem $b$) zachowują zbiór rozwiązań i rząd macierzy. Na wyznacznik wpływają jasno: dodanie wielokrotności wiersza $\\to$ bez zmian; zamiana dwóch wierszy $\\to$ zmiana znaku; pomnożenie wiersza przez $c$ $\\to$ pomnożenie wyznacznika przez $c$."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Algebra liniowa",
+    text: "Rozważmy standardowy iloczyn skalarny $x^T y = \\sum_{i=1}^n x_i y_i$ w przestrzeni $\\mathbb{R}^n$ (Algebra 1). Zaznacz wszystkie prawdziwe stwierdzenia:",
+    options: [
+      { text: "Nierówność Cauchy'ego-Schwarza: $|x^T y| \\le \\|x\\|_2 \\|y\\|_2$ (równość dla wektorów liniowo zależnych).", isCorrect: true },
+      { text: "Wektory niezerowe są ortogonalne wtedy i tylko wtedy, gdy $x^T y = 0$.", isCorrect: true },
+      { text: "Kosinus kąta między wektorami wynosi $\\cos\\theta = \\frac{x^T y}{\\|x\\|_2 \\|y\\|_2}$.", isCorrect: true },
+      { text: "Dla ortogonalnych wektorów zachodzi twierdzenie Pitagorasa: $\\|x + y\\|_2^2 = \\|x\\|_2^2 + \\|y\\|_2^2$.", isCorrect: true },
+      { text: "Iloczyn skalarny dwóch prostopadłych wektorów jednostkowych w przestrzeni $\\mathbb{R}^n$ wynosi zawsze dokładnie $1$, a wektorów równoległych $0$.", isCorrect: false }
+    ],
+    explanation: "Dla wektorów prostopadłych $\\cos 90^\\circ = 0$, więc $x^T y = 0$ (jedynkę daje iloczyn wektora jednostkowego z samym sobą!). Z $x^T y = 0$ natychmiast wynika twierdzenie Pitagorasa $\\|x+y\\|_2^2 = \\|x\\|_2^2 + 2x^T y + \\|y\\|_2^2 = \\|x\\|_2^2 + \\|y\\|_2^2$."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Algebra liniowa",
+    text: "Jak klasyfikuje się rzeczywistą symetryczną macierz $A$ (i związaną z nią formę kwadratową $x^T A x$) na podstawie znaków jej wartości własnych $\\lambda_1, \\dots, \\lambda_n$ (Algebra 1)?",
+    options: [
+      { text: "Dodatnio określona: wszystkie $\\lambda_i > 0$; dodatnio półokreślona: wszystkie $\\lambda_i \\ge 0$.", isCorrect: true },
+      { text: "Ujemnie określona: wszystkie $\\lambda_i < 0$; ujemnie półokreślona: wszystkie $\\lambda_i \\le 0$.", isCorrect: true },
+      { text: "Nieokreślona: macierz ma co najmniej jedną wartość własną ściśle dodatnią i co najmniej jedną ściśle ujemną.", isCorrect: true },
+      { text: "Macierz dodatnio półokreślona z jedną wartością własną $\\lambda = 0$ jest zawsze nieosobliwa i posiada rozkład Cholesky'ego z dodatnią przekątną.", isCorrect: false },
+      { text: "Macierz symetryczna mająca wartości własne $\\{2, -3, 5\\}$ jest dodatnio określona, ponieważ większość jej wartości własnych jest dodatnia.", isCorrect: false }
+    ],
+    explanation: "Ta klasyfikacja łączy bezpośrednio Algebrę 1 z optymalizacją (klasyfikacja hesjanu: minimum / maksimum / punkt siodłowy!) oraz rozkładem Cholesky'ego (wymaga ścisłej dodatniej określoności, czyli wszystkich $\\lambda_i > 0$ — przy $\\lambda = 0$ macierz jest osobliwa!)."
   }
 ];
 
