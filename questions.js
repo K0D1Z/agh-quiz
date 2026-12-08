@@ -1,7 +1,7 @@
 // Baza pytań — Metody Numeryczne (AGH)
 // Struktura kategorii:
 // 1. "Pytania z kolokwiów" — dosłowne pytania ze wszystkich archiwalnych kolokwiów i kartkówek
-// 2. "Pytania od studentów" — kategoria na pytania zaproponowane przez studentów (do uzupełnienia)
+// 2. "Pytania od studentów" — 33 pytania zaproponowane przez studentów (oczyszczone i uzupełnione o wyjaśnienia)
 // 3. "Pytania autorskie" — 264 pytania (w tym 40 dedykowanych Wykładowi 9: teoria + styl kolokwium)
 
 const QUIZ_CATEGORIES = [
@@ -5507,6 +5507,438 @@ const questionDatabase = [
       { text: "Bo wyznacznik $\\det(A - \\lambda I)$ dla macierzy $n \\times n$ jest zawsze funkcją liniową zmiennej $\\lambda$ niezależnie od rozmiaru $n$.", isCorrect: false }
     ],
     explanation: "Dokładna odpowiedź na dwa pytania otwierające ze slajdu 5 Wykładu 9: równanie $\\det(A - \\lambda I) = 0$ jest w 100% poprawne matematycznie, ale numerycznie bezużyteczne dla dużych $n$ — z powodu braku wzorów (Abel-Ruffini) oraz tragicznego uwarunkowania pierwiastków wielomianu (Wilkinson)!"
+  },
+
+  // =========================================================================
+  // KATEGORIA 2: PYTANIA OD STUDENTÓW (33 pytania)
+  // =========================================================================
+
+  // --- Błędy numeryczne (5 pytań) ---
+  {
+    category: "Pytania od studentów",
+    source: "Błędy numeryczne",
+    text: "Które stwierdzenia dotyczące obliczeń numerycznych i miar błędu są prawdziwe?",
+    options: [
+      { text: "Koszt obliczeń oraz dokładność wyniku stanowią podstawowe kryteria oceny algorytmu.", isCorrect: true },
+      { text: "Błąd bezwzględny $\\Delta = |x_0 - x|$ określa odległość między wartością dokładną $x_0$ a wartością przybliżoną $x$.", isCorrect: true },
+      { text: "Błąd względny stosujemy bezpiecznie dla dokładnej wartości $x_0 = 0$.", isCorrect: false },
+      { text: "Metody symboliczne rozwiązują każdy wielomian dowolnego stopnia.", isCorrect: false }
+    ],
+    explanation: "Podstawowe kryteria oceny algorytmu numerycznego to koszt (czas) i dokładność (Wykład 1). Błąd względny $\\delta = |x_0 - x|/|x_0|$ nie jest określony dla $x_0 = 0$ (dzielenie przez zero!), a z twierdzenia Abela-Ruffiniego nie istnieją ogólne wzory symboliczne na pierwiastki wielomianów stopnia $\\ge 5$."
+  },
+  {
+    category: "Pytania od studentów",
+    source: "Błędy numeryczne",
+    text: "Które stwierdzenie dotyczące źródeł błędów w obliczeniach numerycznych jest prawdziwe?",
+    options: [
+      { text: "Błąd obcięcia powstaje przez przerwanie obliczeń przed osiągnięciem dokładnego wyniku.", isCorrect: true },
+      { text: "Ułamek dziesiętny $0.2_{(10)}$ ma zawsze skończone rozwinięcie w systemie dwójkowym.", isCorrect: false },
+      { text: "Operacje arytmetyczne na bezbłędnych liczbach maszynowych nie generują błędów.", isCorrect: false }
+    ],
+    explanation: "Błąd obcięcia (truncation error) pochodzi z przerwania nieskończonego procesu (np. szeregu lub metody iteracyjnej). Ułamek $0.2_{(10)} = 0.00110011(0011)_2$ ma nieskończone okresowe rozwinięcie dwójkowe, a wynik operacji arytmetycznej nawet na dokładnie zapisanych liczbach może wymagać zaokrąglenia (błąd zaokrąglenia)."
+  },
+  {
+    category: "Pytania od studentów",
+    source: "Błędy numeryczne",
+    text: "Które stwierdzenia opisujące format podwójnej precyzji w standardzie IEEE 754 są prawdziwe?",
+    options: [
+      { text: "Pole mantysy zajmuje dokładnie 52 bity pamięci.", isCorrect: true },
+      { text: "Cecha zajmuje 11 bitów oraz wykorzystuje kodowanie nadmiarowe (z przesunięciem).", isCorrect: true },
+      { text: "W tym formacie istnieją dwie reprezentacje zera: $+0$ oraz $-0$.", isCorrect: true },
+      { text: "Cecha jest kodowana w klasycznym kodzie uzupełnieniowym (U2).", isCorrect: false }
+    ],
+    explanation: "W formacie IEEE 754 `double` (64 bity) mamy: 1 bit znaku, 11 bitów cechy (kodowanej z przesunięciem/nadmiarem $+1023$, NIE w kodzie uzupełnieniowym U2!) oraz 52 bity mantysy. Z osobnego bitu znaku wynikają dwie reprezentacje zera: $+0$ i $-0$."
+  },
+  {
+    category: "Pytania od studentów",
+    source: "Błędy numeryczne",
+    text: "Które stwierdzenia dotyczące dokładności maszynowej $\\varepsilon$ oraz liczb nieznormalizowanych są prawdziwe?",
+    options: [
+      { text: "Dokładność maszynowa $\\varepsilon$ oznacza odległość między jedynką a kolejną reprezentowalną liczbą maszynową większą od $1$.", isCorrect: true },
+      { text: "Maksymalny względny błąd zaokrąglenia liczb znormalizowanych wynosi dokładnie $\\varepsilon/2$.", isCorrect: true },
+      { text: "Dla liczb nieznormalizowanych maksymalny względny błąd zaokrąglenia również wynosi $\\varepsilon/2$.", isCorrect: false }
+    ],
+    explanation: "Dla liczb znormalizowanych maksymalny względny błąd zaokrąglenia to $\\varepsilon/2$. Dla liczb nieznormalizowanych (subnormal) tracimy kolejne wiodące bity znaczące (niejawny bit to `0` zamiast `1`), więc ich maksymalny względny błąd zaokrąglenia jest WIĘKSZY niż $\\varepsilon/2$."
+  },
+  {
+    category: "Pytania od studentów",
+    source: "Błędy numeryczne",
+    text: "Które stwierdzenia dotyczące przenoszenia błędów w operacjach arytmetycznych są prawdziwe?",
+    options: [
+      { text: "Odejmowanie dwóch liczb o bliskich wartościach może znacząco wzmocnić błąd względny.", isCorrect: true },
+      { text: "Gwałtowny wzrost błędu względnego przy odejmowaniu nazywamy utratą cyfr znaczących.", isCorrect: true },
+      { text: "Dodawanie dwóch liczb dodatnich wywołuje katastrofalną utratę cyfr znaczących.", isCorrect: false },
+      { text: "Błąd względny iloczynu dwóch zaburzonych czynników wynosi dokładnie zero.", isCorrect: false }
+    ],
+    explanation: "Katastrofalna utrata cyfr znaczących (catastrophic cancellation) zachodzi przy odejmowaniu dwóch bliskich sobie liczb tego samego znaku. Dodawanie dwóch liczb dodatnich jest bezpieczne (nie wzmacnia błędu względnego ponad sumę błędów składników), a błąd względny iloczynu jest w przybliżeniu sumą błędów względnych czynników."
+  },
+
+  // --- Uwarunkowanie, metody iteracyjne (8 pytań) ---
+  {
+    category: "Pytania od studentów",
+    source: "Uwarunkowanie i metody iteracyjne",
+    text: "Wskaż przykłady algorytmów bezpośrednich:",
+    options: [
+      { text: "Klasyczna metoda eliminacji Gaussa.", isCorrect: true },
+      { text: "Wzór na miejsca zerowe równania kwadratowego z deltą.", isCorrect: true },
+      { text: "Metoda bisekcji.", isCorrect: false },
+      { text: "Iteracyjna metoda stycznych (Newtona-Raphsona).", isCorrect: false }
+    ],
+    explanation: "Algorytm bezpośredni daje rozwiązanie (z dokładnością do błędów zaokrągleń) po z góry znanej, skończonej liczbie operacji (eliminacja Gaussa, wzory na pierwiastki trójmianu kwadratowego). Bisekcja i metoda stycznych to metody iteracyjne."
+  },
+  {
+    category: "Pytania od studentów",
+    source: "Uwarunkowanie i metody iteracyjne",
+    text: "Kiedy zatrzymuje się algorytm iteracyjny z kryterium stopu?",
+    options: [
+      { text: "Gdy zostanie osiągnięty dopuszczalny poziom błędu (tolerancja).", isCorrect: true },
+      { text: "Gdy zostanie osiągnięta dokładna wartość analityczna.", isCorrect: false },
+      { text: "Gdy kolejne przybliżenie dojdzie dokładnie do zera.", isCorrect: false },
+      { text: "Gdy algorytm wykona maksymalną dopuszczalną liczbę kroków (limit iteracji).", isCorrect: true }
+    ],
+    explanation: "W praktyce algorytm iteracyjny przerywa pracę, gdy spełniona zostanie zadana tolerancja błędu ALBO gdy wyczerpie limit maksymalnej liczby iteracji (`max_iter`, zabezpieczenie przed nieskończoną pętlą)."
+  },
+  {
+    category: "Pytania od studentów",
+    source: "Uwarunkowanie i metody iteracyjne",
+    text: "Jakie są wymagane informacje dla algorytmu szukającego miejsc zerowych funkcji?",
+    options: [
+      { text: "Algorytm obliczania wartości funkcji $f(x)$.", isCorrect: true },
+      { text: "Kryterium stopu.", isCorrect: true },
+      { text: "Funkcja licząca całkę z $f(x)$.", isCorrect: false },
+      { text: "Dokładna wartość całki oznaczonej.", isCorrect: false },
+      { text: "Minimum globalne funkcji.", isCorrect: false },
+      { text: "Liczba wszystkich miejsc zerowych funkcji.", isCorrect: false }
+    ],
+    explanation: "Do iteracyjnego szukania miejsc zerowych potrzebujemy sposobu wyliczania $f(x)$ (ew. pochodnej w Newtonie), danych startowych (przedział/punkt) oraz kryterium stopu — nie potrzebujemy całek, minimów globalnych ani znajomości liczby wszystkich pierwiastków."
+  },
+  {
+    category: "Pytania od studentów",
+    source: "Uwarunkowanie i metody iteracyjne",
+    text: "Które algorytmy w swojej implementacji wymagają znania wartości pochodnej funkcji w punkcie?",
+    options: [
+      { text: "Klasyczna metoda stycznych Newtona.", isCorrect: true },
+      { text: "Metoda bisekcji.", isCorrect: false },
+      { text: "Klasyczna metoda siecznych.", isCorrect: false },
+      { text: "Iteracyjny algorytm odwrotnej interpolacji kwadratowej.", isCorrect: false },
+      { text: "Hybrydowa metoda Brenta.", isCorrect: false }
+    ],
+    explanation: "Spośród wymienionych wyłącznie klasyczna metoda stycznych Newtona-Raphsona ($x_{k+1} = x_k - f(x_k)/f'(x_k)$) wymaga znajomości pochodnej $f'(x)$! Bisekcja, sieczne, odwrotna interpolacja kwadratowa i Brent korzystają wyłącznie z wartości samej funkcji $f(x)$."
+  },
+  {
+    category: "Pytania od studentów",
+    source: "Uwarunkowanie i metody iteracyjne",
+    text: "Które warunki stopu (w połączeniu z innymi) są sensowne i bezpieczne w praktyce?",
+    options: [
+      { text: "$|f(x_k)| < \\text{tol}$", isCorrect: true },
+      { text: "$|x_{k+1} - x_k| < \\text{tol}$", isCorrect: true },
+      { text: "Limit maksymalnej liczby iteracji.", isCorrect: true },
+      { text: "$x_k == x_{k+1}$ (ścisła równość bez tolerancji).", isCorrect: false }
+    ],
+    explanation: "Łączenie tolerancji na wartość funkcji $|f(x_k)| < \\text{tol}$, tolerancji na zmianę kroku $|x_{k+1} - x_k| < \\text{tol}$ oraz limitu `max_iter` to bezpieczny standard. Ścisła równość `x_k == x_{k+1}` na liczbach zmiennoprzecinkowych grozi nieskończoną pętlą przy oscylacji między sąsiednimi liczbami maszynowymi."
+  },
+  {
+    category: "Pytania od studentów",
+    source: "Uwarunkowanie i metody iteracyjne",
+    text: "Uwarunkowanie dotyczy …, a stabilność dotyczy …:",
+    options: [
+      { text: "rozwiązywanego problemu, użytego algorytmu.", isCorrect: true },
+      { text: "nas, wszystkich innych.", isCorrect: false },
+      { text: "użytego algorytmu, rozwiązywanego problemu.", isCorrect: false },
+      { text: "danych wejściowych, rozwiązywanego problemu.", isCorrect: false }
+    ],
+    explanation: "Fundamentalna zasada z Wykładu 2 i 3: uwarunkowanie jest właściwością samego PROBLEMU matematycznego (wrażliwość dokładnego wyniku na zaburzenia danych), a stabilność jest właściwością konkretnego ALGORYTMU (propagacja błędów zaokrągleń podczas obliczeń)."
+  },
+  {
+    category: "Pytania od studentów",
+    source: "Uwarunkowanie i metody iteracyjne",
+    text: "Zakładając, że warunki działania wszystkich poniższych algorytmów są spełnione, który z nich ma największy rząd zbieżności (najszybciej znajdzie jednokrotne miejsce zerowe)?",
+    options: [
+      { text: "Klasyczna metoda stycznych Newtona.", isCorrect: true },
+      { text: "Klasyczna metoda siecznych.", isCorrect: false },
+      { text: "Iteracyjna metoda odwrotnej interpolacji kwadratowej.", isCorrect: false },
+      { text: "Metoda bisekcji.", isCorrect: false }
+    ],
+    explanation: "Porównanie rzędów zbieżności dla jednokrotnego pierwiastka: bisekcja ($p = 1$) < sieczne ($p \\approx 1.618$) < odwrotna interpolacja kwadratowa ($p \\approx 1.839$) < metoda stycznych Newtona ($p = 2$, zbieżność kwadratowa)!"
+  },
+  {
+    category: "Pytania od studentów",
+    source: "Uwarunkowanie i metody iteracyjne",
+    text: "Zakładając, że warunki działania wszystkich poniższych algorytmów są spełnione, który z nich wymaga znajomości wartości funkcji (wraz z pochodną) wyłącznie w jednym punkcie startowym?",
+    options: [
+      { text: "Klasyczna metoda stycznych Newtona.", isCorrect: true },
+      { text: "Klasyczna metoda siecznych.", isCorrect: false },
+      { text: "Iteracyjna metoda odwrotnej interpolacji kwadratowej.", isCorrect: false },
+      { text: "Metoda bisekcji.", isCorrect: false }
+    ],
+    explanation: "Metoda Newtona startuje z JEDNEGO punktu $x_0$ (licząc w nim $f(x_0)$ i $f'(x_0)$). Bisekcja oraz sieczne wymagają dwóch punktów ($x_0, x_1$), a odwrotna interpolacja kwadratowa aż trzech punktów."
+  },
+
+  // --- Nieosobliwe układy równań liniowych (1 pytanie) ---
+  {
+    category: "Pytania od studentów",
+    source: "Układy równań liniowych",
+    text: "Metoda SOR ze współczynnikiem relaksacji $\\omega = 1$ to:",
+    options: [
+      { text: "Klasyczna metoda Gaussa-Seidela.", isCorrect: true },
+      { text: "Klasyczna metoda Jacobiego.", isCorrect: false },
+      { text: "Iteracyjna metoda odwrotnej interpolacji kwadratowej.", isCorrect: false },
+      { text: "Metoda stycznych Newtona.", isCorrect: false },
+      { text: "Metoda najmniejszych kwadratów.", isCorrect: false }
+    ],
+    explanation: "W metodzie SOR ($0 < \\omega < 2$) nowe przybliżenie jest średnią ważoną kroku Gaussa-Seidela (z wagą $\\omega$) i poprzedniego przybliżenia (z wagą $1 - \\omega$). Dla $\\omega = 1$ składnik $(1 - \\omega)$ znika i dostajemy dokładnie klasyczną metodę Gaussa-Seidela."
+  },
+
+  // --- Interpolacja (3 pytania) ---
+  {
+    category: "Pytania od studentów",
+    source: "Interpolacja",
+    text: "Jak nazywa się macierz układu równań, która w bazie potęgowej opisuje warunek zgodności wielomianu interpolującego z wartościami funkcji w węzłach?",
+    options: [
+      { text: "Macierz Vandermonde'a.", isCorrect: true },
+      { text: "Macierz Hilberta.", isCorrect: false },
+      { text: "Macierz diagonalnie dominująca.", isCorrect: false },
+      { text: "Macierz jednostkowa.", isCorrect: false }
+    ],
+    explanation: "Wstawienie węzłów $x_0, \\dots, x_{n-1}$ do wielomianu $a_0 + a_1 x + \\dots + a_{n-1} x^{n-1}$ tworzy układ liniowy z macierzą Vandermonde'a o wierszach $[1, x_i, x_i^2, \\dots, x_i^{n-1}]$, której wskaźnik uwarunkowania bardzo szybko rośnie z $n$."
+  },
+  {
+    category: "Pytania od studentów",
+    source: "Interpolacja",
+    text: "W efekcie Rungego gdzie najbardziej spada dokładność wielomianu interpolacyjnego?",
+    options: [
+      { text: "Na krańcach zadanego przedziału interpolacji.", isCorrect: true },
+      { text: "W samym środku badanego przedziału.", isCorrect: false },
+      { text: "Wyłącznie dokładnie w węzłach interpolacji.", isCorrect: false },
+      { text: "Równomiernie na całym przedziale.", isCorrect: false }
+    ],
+    explanation: "Przy równoodległych węzłach wielomian wysokiego stopnia (np. dla $f(x) = \\frac{1}{1+25x^2}$) zaczyna gwałtownie oscylować przede wszystkim przy krańcach przedziału (w samych węzłach błąd wynosi zawsze dokładnie $0$!)."
+  },
+  {
+    category: "Pytania od studentów",
+    source: "Interpolacja",
+    text: "Które z poniższych należą do metod interpolacji?",
+    options: [
+      { text: "Interpolacja wielomianowa Lagrange'a.", isCorrect: true },
+      { text: "Interpolacja funkcjami sklejanymi (splajnami).", isCorrect: true },
+      { text: "Interpolacja funkcjami bazowymi liniowo niezależnymi.", isCorrect: true },
+      { text: "Eliminacja Gaussa z wyborem elementu głównego.", isCorrect: false },
+      { text: "Metoda bisekcji.", isCorrect: false }
+    ],
+    explanation: "Interpolację można realizować za pomocą wielomianów Lagrange'a/Newtona, funkcji sklejanych (splajnów) albo ogólnych kombinacji liniowo niezależnych funkcji bazowych $\\Phi(x) = \\sum a_i \\varphi_i(x)$. Eliminacja Gaussa służy do układów liniowych, a bisekcja do miejsc zerowych."
+  },
+
+  // --- Rozkład LU i QR (2 pytania) ---
+  {
+    category: "Pytania od studentów",
+    source: "Rozkład LU i QR",
+    text: "Czym charakteryzują się obroty Givensa w wyznaczaniu rozkładu QR?",
+    options: [
+      { text: "W jednym kroku zerują pojedynczy wybrany element macierzy.", isCorrect: true },
+      { text: "Są łatwe do zrównoleglenia (paralelizacji).", isCorrect: true },
+      { text: "Są szybsze od odbić Householdera dla gęstych macierzy pełnych.", isCorrect: false },
+      { text: "W jednym kroku zerują wszystkie elementy pod przekątną w danej kolumnie.", isCorrect: false },
+      { text: "Wymagają, aby macierz $A$ była symetryczna i dodatnio określona.", isCorrect: false }
+    ],
+    explanation: "Każdy obrót Givensa zeruje dokładnie jeden wybrany element (modyfikując tylko 2 wiersze), dzięki czemu łatwo się zrównolegla i świetnie działa na macierzach rzadkich/trójdiagonalnych. Dla gęstych macierzy pełnych ok. $2\\times$ szybsze są odbicia Householdera (zerujące całą kolumnę naraz)."
+  },
+  {
+    category: "Pytania od studentów",
+    source: "Rozkład LU i QR",
+    text: "Dlaczego rozkład LU opłaca się przy rozwiązywaniu układu $Ax = b$ dla wielu różnych wektorów prawej strony $b$?",
+    options: [
+      { text: "Kosztowną faktoryzację $O(n^3)$ wykonuje się tylko raz, a dla każdego kolejnego wektora $b$ rozwiązanie kosztuje $O(n^2)$.", isCorrect: true },
+      { text: "Pozwala uniknąć kosztownego i mniej stabilnego jawnego wyznaczania macierzy odwrotnej $A^{-1}$.", isCorrect: true },
+      { text: "Dla każdego wektora $b$ skraca koszt rozwiązania układu trójkątnego do $O(n)$.", isCorrect: false },
+      { text: "Eliminuje konieczność stosowania podstawiania wstecz.", isCorrect: false },
+      { text: "Działa tylko wtedy, gdy wektory $b$ są wzajemnie ortogonalne.", isCorrect: false }
+    ],
+    explanation: "Po jednorazowym wyznaczeniu $PA = LU$ (koszt $O(n^3)$) dla każdego kolejnego $b^{(i)}$ wykonujemy jedynie podstawianie w przód ($Ly = Pb$) i wstecz ($Ux = y$) w czasie $O(n^2)$ (nie $O(n)$!) — bez odwracania macierzy $A$."
+  },
+
+  // --- Aproksymacja liniowa (2 pytania) ---
+  {
+    category: "Pytania od studentów",
+    source: "Aproksymacja liniowa",
+    text: "Które z poniższych to metody (podejścia) stosowane w aproksymacji?",
+    options: [
+      { text: "OLS (Ordinary Least Squares).", isCorrect: true },
+      { text: "TLS (Total Least Squares).", isCorrect: true },
+      { text: "Metoda bisekcji.", isCorrect: false },
+      { text: "Metoda siecznych.", isCorrect: false },
+      { text: "Wzór interpolacyjny Lagrange'a.", isCorrect: false }
+    ],
+    explanation: "OLS (minimalizacja pionowych kwadratów błędów w $y$) oraz TLS (minimalizacja błędów w obu zmiennych $X$ i $y$) to główne podejścia aproksymacji liniowej. Bisekcja i sieczne służą do równań nieliniowych, a wzór Lagrange'a do interpolacji."
+  },
+  {
+    category: "Pytania od studentów",
+    source: "Aproksymacja liniowa",
+    text: "Co oznacza słowo „liniowa” w pojęciu aproksymacja liniowa?",
+    options: [
+      { text: "Funkcja aproksymująca jest liniowa względem szukanych parametrów (współczynników).", isCorrect: true },
+      { text: "Funkcje bazowe mogą być nieliniowe względem zmiennej $x$ (np. $x^2$, $\\sin(x)$).", isCorrect: true },
+      { text: "Funkcja aproksymująca musi być zawsze linią prostą $y = ax + b$.", isCorrect: false },
+      { text: "Punkty pomiarowe $(x_i, y_i)$ muszą leżeć na jednej prostej.", isCorrect: false },
+      { text: "Liczba pomiarów musi być równa liczbie szukanych parametrów.", isCorrect: false }
+    ],
+    explanation: "W aproksymacji liniowej $f(x; a) = \\sum a_j \\varphi_j(x)$ liniowość dotyczy wyłącznie szukanych parametrów $a_j$, dzięki czemu wyznaczamy je z układu liniowego (np. wielomian $a_0 + a_1 x + a_2 x^2$ czy $a_1 \\sin x + a_2 e^x$ są nadal aproksymacją liniową!)."
+  },
+
+  // --- SVD (5 pytań) ---
+  {
+    category: "Pytania od studentów",
+    source: "Rozkład SVD",
+    text: "Mamy rzeczywistą macierz $A$ i jej rozkład SVD ($A = U\\Sigma V^T$). Które stwierdzenia o lewych i prawych wektorach szczególnych są prawdziwe?",
+    options: [
+      { text: "Wektory własne macierzy $AA^T$ to lewe wektory szczególne (kolumny macierzy $U$).", isCorrect: true },
+      { text: "Wektory własne macierzy $A^T A$ to prawe wektory szczególne (kolumny macierzy $V$).", isCorrect: true },
+      { text: "Wektory własne macierzy $A^T A$ to lewe wektory szczególne (kolumny macierzy $U$).", isCorrect: false },
+      { text: "Wektory własne macierzy $AA^T$ to prawe wektory szczególne (kolumny macierzy $V$).", isCorrect: false }
+    ],
+    explanation: "Z $A = U\\Sigma V^T$ mamy $AA^T = U (\\Sigma \\Sigma^T) U^T$ (więc kolumny $U$ to wektory własne $AA^T$) oraz $A^T A = V (\\Sigma^T \\Sigma) V^T$ (więc kolumny $V$ to wektory własne $A^T A$). Łatwa mnemotechnika po wymiarach: $AA^T$ ma rozmiar $m \\times m$ (jak $U$), a $A^T A$ ma rozmiar $n \\times n$ (jak $V$)!"
+  },
+  {
+    category: "Pytania od studentów",
+    source: "Rozkład SVD",
+    text: "Dla jakich macierzy rzeczywistych istnieje rozkład spektralny w postaci $A = Q\\Lambda Q^T$ (gdzie $Q$ jest ortogonalna, a $\\Lambda$ diagonalna)?",
+    options: [
+      { text: "Dla każdej macierzy kwadratowej symetrycznej ($A = A^T$).", isCorrect: true },
+      { text: "Dla dowolnej macierzy prostokątnej.", isCorrect: false },
+      { text: "Dla każdej macierzy kwadratowej nieosobliwej.", isCorrect: false },
+      { text: "Wyłącznie dla macierzy trójkątnych górnych.", isCorrect: false }
+    ],
+    explanation: "Z twierdzenia spektralnego każda rzeczywista macierz symetryczna ($A = A^T$) jest diagonalizowalna ortogonalnie: $A = Q\\Lambda Q^T$. Dla macierzy niesymetrycznych (lub prostokątnych) ten rozkład w ogólnym przypadku nie istnieje — zamiast niego używa się rozkładu SVD ($U\\Sigma V^T$)."
+  },
+  {
+    category: "Pytania od studentów",
+    source: "Rozkład SVD",
+    text: "W rozkładzie SVD ($A = U\\Sigma V^T$) otrzymujemy trzy macierze. Które opisy poprawnie je nazywają?",
+    options: [
+      { text: "$U$ — macierz lewych wektorów osobliwych (szczególnych).", isCorrect: true },
+      { text: "$\\Sigma$ — macierz diagonalna (pseudodiagonalna) wartości szczególnych.", isCorrect: true },
+      { text: "$V^T$ — transponowana macierz prawych wektorów szczególnych.", isCorrect: true },
+      { text: "$U$ — macierz trójkątna górna.", isCorrect: false },
+      { text: "$\\Sigma$ — macierz permutacji wierszy.", isCorrect: false },
+      { text: "$V^T$ — macierz odwrotna do macierzy $A$.", isCorrect: false }
+    ],
+    explanation: "W rozkładzie $A = U\\Sigma V^T$: kolumny $U$ to lewe wektory szczególne, przekątna $\\Sigma$ zawiera nieujemne wartości szczególne $\\sigma_i$, a wiersze $V^T$ (czyli kolumny $V$) to prawe wektory szczególne."
+  },
+  {
+    category: "Pytania od studentów",
+    source: "Rozkład SVD",
+    text: "Mając pełny (lub Thin) rozkład SVD macierzy $A$ o wymiarach $m \\times n$, ile mamy wartości osobliwych na przekątnej $\\Sigma$?",
+    options: [
+      { text: "Dokładnie $\\min(m, n)$ (przy czym część z nich może być równa zero, gdy rząd macierzy jest mniejszy niż $\\min(m, n)$).", isCorrect: true },
+      { text: "Zawsze tyle samo, ile wszystkich elementów macierzy ($m \\cdot n$).", isCorrect: false },
+      { text: "Dokładnie tyle, ile wynosi suma liczby wierszy i kolumn ($m + n$).", isCorrect: false },
+      { text: "Zawsze dokładnie tyle, ile wierszy ma macierz ($m$), nawet gdy $m > n$.", isCorrect: false }
+    ],
+    explanation: "Główna przekątna macierzy $\\Sigma_{m \\times n}$ ma długość dokładnie $\\min(m, n)$, więc w Full i Thin SVD mamy $\\min(m, n)$ wartości osobliwych $\\sigma_1 \\ge \\dots \\ge \\sigma_{\\min(m,n)} \\ge 0$ (z czego dokładnie $\\operatorname{rank}(A)$ jest ściśle dodatnich)."
+  },
+  {
+    category: "Pytania od studentów",
+    source: "Rozkład SVD",
+    text: "Co jest prawdą o rozkładzie SVD ($A = U\\Sigma V^T$) rzeczywistej macierzy $A$?",
+    options: [
+      { text: "Istnieje dla każdej macierzy prostokątnej (i kwadratowej).", isCorrect: true },
+      { text: "Macierze $U$ i $V$ są ortogonalne, a wartości szczególne na przekątnej $\\Sigma$ są nieujemne i uporządkowane nierosnąco.", isCorrect: true },
+      { text: "Istnieje wyłącznie dla macierzy symetrycznych dodatnio określonych.", isCorrect: false },
+      { text: "Macierz $\\Sigma$ może zawierać ujemne wartości na głównej przekątnej.", isCorrect: false },
+      { text: "Wymaga, aby macierz $A$ była odwracalna ($\\det(A) \\ne 0$).", isCorrect: false }
+    ],
+    explanation: "Największą potęgą SVD jest jego uniwersalność: istnieje dla KAŻDEJ macierzy (prostokątnej, osobliwej, niesymetrycznej, nawet zerowej!), bazy $U$ i $V$ są zawsze ortogonalne, a wartości szczególne spełniają $\\sigma_1 \\ge \\sigma_2 \\ge \\dots \\ge 0$."
+  },
+
+  // --- Optymalizacja (3 pytania) ---
+  {
+    category: "Pytania od studentów",
+    source: "Optymalizacja",
+    text: "Czym jest programowanie matematyczne?",
+    options: [
+      { text: "Poszukiwaniem optymalnego ekstremum (minimum lub maksimum) funkcji celu przy zadanych ograniczeniach.", isCorrect: true },
+      { text: "Tworzeniem prostych skryptów obliczeniowych w środowisku Matlab.", isCorrect: false },
+      { text: "Automatycznym dowodzeniem twierdzeń algebraicznych za pomocą komputera.", isCorrect: false },
+      { text: "Numerycznym rozwiązywaniem wyłącznie liniowych układów równań różniczkowych.", isCorrect: false }
+    ],
+    explanation: "Historyczna nazwa „programowanie matematyczne” (np. programowanie liniowe, kwadratowe, nieliniowe) to po prostu synonim optymalizacji — szukania ekstremum funkcji celu w zbiorze dopuszczalnym opisanym ograniczeniami."
+  },
+  {
+    category: "Pytania od studentów",
+    source: "Optymalizacja",
+    text: "Która z poniższych metod optymalizacji automatycznie dopasowuje rozmiar kroku (learning rate) dla każdego parametru i wykorzystuje pęd (momentum)?",
+    options: [
+      { text: "Adam.", isCorrect: true },
+      { text: "Metoda Newtona.", isCorrect: false },
+      { text: "BFGS (quasi-Newtona).", isCorrect: false },
+      { text: "Metoda gradientów sprzężonych.", isCorrect: false },
+      { text: "Metoda gradientu prostego (gradient descent).", isCorrect: false }
+    ],
+    explanation: "Adam (Adaptive Moment Estimation) łączy średnią ruchomą gradientów (Momentum — pęd) ze średnią ruchomą kwadratów gradientów (RMSProp — adaptacyjny krok na każdą współrzędną) oraz korektą obciążenia na starcie."
+  },
+  {
+    category: "Pytania od studentów",
+    source: "Optymalizacja",
+    text: "Co jest prawdą o metodzie gradientu prostego (gradient descent) w zadaniu minimalizacji funkcji $f(x)$?",
+    options: [
+      { text: "Kolejny krok wykonywany jest w kierunku przeciwnym do gradientu ($-\\nabla f(x_k)$).", isCorrect: true },
+      { text: "Zbyt duży rozmiar kroku (learning rate) może spowodować oscylacje i rozbieżność algorytmu.", isCorrect: true },
+      { text: "Kolejny krok wykonywany jest w kierunku zgodnym z gradientem ($+\\nabla f(x_k)$).", isCorrect: false },
+      { text: "Nie wymaga obliczania pochodnych funkcji $f(x)$.", isCorrect: false },
+      { text: "Zawsze gwarantuje znalezienie minimum globalnego dla dowolnej funkcji niewypukłej.", isCorrect: false }
+    ],
+    explanation: "Gradient wskazuje kierunek najszybszego wzrostu, więc przy minimalizacji idziemy w stronę antygradientu ($-\\nabla f$). Zbyt duży krok powoduje przeskakiwanie nad doliną i rozbieżność, a na funkcjach niewypukłych metoda może utknąć w minimum lokalnym lub punkcie siodłowym."
+  },
+
+  // --- Całkowanie i różniczkowanie (4 pytania) ---
+  {
+    category: "Pytania od studentów",
+    source: "Całkowanie i różniczkowanie",
+    text: "Czemu zwiększenie liczby węzłów w pojedynczej kwadraturze Newtona-Cotesa na równoodległych węzłach powoduje zwiększenie błędu numerycznego?",
+    options: [
+      { text: "Pojawiają się silne oscylacje wielomianu interpolacyjnego (efekt Rungego) oraz ujemne wagi kwadratury.", isCorrect: true },
+      { text: "Wzrasta niestabilność numeryczna przez bardzo duże wartości wag całkowania o przeciwnych znakach (utrata cyfr znaczących).", isCorrect: true },
+      { text: "Funkcja podcałkowa traci wtedy swoją ciągłość w każdym punkcie przedziału.", isCorrect: false },
+      { text: "Wszystkie wagi kwadratury stają się wtedy równe dokładnemu zeru.", isCorrect: false },
+      { text: "Przedział całkowania rozszerza się automatycznie aż do nieskończoności.", isCorrect: false }
+    ],
+    explanation: "Dla wysokiego stopnia $n$ (już od $n = 8$ dla kwadratur zamkniętych!) w pojedynczej kwadraturze Newtona-Cotesa pojawiają się duże wagi o przeciwnych znakach, co powoduje silną utratę cyfr znaczących przy sumowaniu i efekt Rungego. Dlatego w praktyce stosuje się kwadratury ZŁOŻONE (np. złożony Simpson) albo kwadratury Gaussa!"
+  },
+  {
+    category: "Pytania od studentów",
+    source: "Całkowanie i różniczkowanie",
+    text: "Mamy funkcję złożoną $f = \\sin(\\cos(2x))$. Względem których zmiennych / wyrażeń pośrednich możemy ją zróżniczkować (np. stosując regułę łańcuchową w grafie obliczeniowym)?",
+    options: [
+      { text: "Względem $x$.", isCorrect: true },
+      { text: "Względem $2x$ (np. $u = 2x \\implies \\frac{d}{du} \\sin(\\cos u)$).", isCorrect: true },
+      { text: "Względem $\\cos(2x)$ (np. $v = \\cos(2x) \\implies \\frac{d}{dv} \\sin(v) = \\cos(v)$).", isCorrect: true },
+      { text: "Nie da się jej zróżniczkować względem żadnego wyrażenia pośredniego, bo jest funkcją złożoną.", isCorrect: false }
+    ],
+    explanation: "W oryginalnym pytaniu studenckim odpowiedź brzmiała „po wszystkim” — funkcję złożoną $\\sin(\\cos(2x))$ można różniczkować względem dowolnego węzła grafu obliczeniowego: po $x$, po $u = 2x$ oraz po $v = \\cos(2x)$! Właśnie na składaniu takich prostych pochodnych cząstkowych regułą łańcuchową opiera się różniczkowanie automatyczne (AD)."
+  },
+  {
+    category: "Pytania od studentów",
+    source: "Całkowanie i różniczkowanie",
+    text: "Czym różni się kwadratura zamknięta od kwadratury otwartej?",
+    options: [
+      { text: "Kwadratura zamknięta wykorzystuje oba krańce przedziału całkowania $[a, b]$ jako węzły (np. wzór trapezów, Simpsona).", isCorrect: true },
+      { text: "Kwadratura otwarta używa wyłącznie węzłów leżących ściśle wewnątrz przedziału $(a, b)$ (np. punkt środkowy, kwadratury Gaussa).", isCorrect: true },
+      { text: "Kwadratura otwarta nie potrafi przybliżać żadnych funkcji ciągłych.", isCorrect: false },
+      { text: "Kwadratura zamknięta nie wymaga znajomości wartości całkowanej funkcji w żadnym punkcie.", isCorrect: false },
+      { text: "Kwadratura otwarta stosuje zawsze dokładnie dwa węzły na samych krańcach przedziału.", isCorrect: false }
+    ],
+    explanation: "Kwadratura zamknięta korzysta z wartości na końcach $a$ i $b$ (trapezy, Simpson), natomiast otwarta bierze wyłącznie punkty z wnętrza $(a, b)$ — dzięki czemu otwarta działa nawet wtedy, gdy na krańcu przedziału funkcja ma osobliwość (np. $1/\\sqrt{x}$ dla $x=0$)!"
+  },
+  {
+    category: "Pytania od studentów",
+    source: "Całkowanie i różniczkowanie",
+    text: "Kiedy w różniczkowaniu automatycznym (AD) dla funkcji $f: \\mathbb{R}^n \\to \\mathbb{R}^m$ stosujemy propagację w przód (forward mode), a kiedy propagację wstecz (reverse mode) w zależności od $n$ i $m$?",
+    options: [
+      { text: "Propagację w przód stosujemy, gdy liczba wejść $n$ jest znacznie mniejsza od liczby wyjść $m$ ($n \\ll m$).", isCorrect: true },
+      { text: "Propagację wstecz stosujemy, gdy liczba wejść $n$ jest znacznie większa od liczby wyjść $m$ ($n \\gg m$, np. funkcja straty sieci neuronowej).", isCorrect: true },
+      { text: "Propagację w przód wybieramy zawsze wtedy, gdy funkcja ma tylko jedno wyjście ($m = 1$) oraz miliony wejść.", isCorrect: false },
+      { text: "Propagację wstecz stosujemy wyłącznie dla funkcji stałych bez żadnych zmiennych wejściowych.", isCorrect: false }
+    ],
+    explanation: "Forward mode wyznacza jedną kolumnę macierzy Jacobiego na przejście (więc koszt to $n$ przejść — świetny dla $n \\ll m$). Reverse mode (backpropagation) wyznacza jeden wiersz Jacobiego na przejście (koszt $m$ przejść — niezastąpiony dla $n \\gg m$, gdy mamy np. $1$ funkcję straty i miliony parametrów!)."
   }
 ];
 
