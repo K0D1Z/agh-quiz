@@ -2,7 +2,7 @@
 // Struktura kategorii:
 // 1. "Pytania z kolokwiów" — dosłowne pytania ze wszystkich archiwalnych kolokwiów i kartkówek
 // 2. "Pytania od studentów" — kategoria na pytania zaproponowane przez studentów (do uzupełnienia)
-// 3. "Pytania autorskie" — 224 pytania (100 podchwytliwych + 124 przekrojowe z wykładów, labów, algebry i QR)
+// 3. "Pytania autorskie" — 264 pytania (w tym 40 dedykowanych Wykładowi 9: teoria + styl kolokwium)
 
 const QUIZ_CATEGORIES = [
   "Pytania z kolokwiów",
@@ -2005,7 +2005,7 @@ const questionDatabase = [
   },
 
   // =========================================================================
-  // KATEGORIA 3: PYTANIA AUTORSKIE (224 pytania — przekrojowo z całego kursu)
+  // KATEGORIA 3: PYTANIA AUTORSKIE (264 pytania — przekrojowo z całego kursu)
   // =========================================================================
 
   // --- A. Iteracyjne wyznaczanie wartości i wektorów własnych + algorytm QR (12 pytań) ---
@@ -4978,6 +4978,535 @@ const questionDatabase = [
       { text: "W standardzie IEEE 754 liczba zero może być zapisana bezpośrednio przy użyciu znormalizowanej mantysy z przedziału $[1, 2)$ bez specjalnego kodu cechy.", isCorrect: false }
     ],
     explanation: "W formacie o stałej liczbie bitów (np. `float16` vs `bfloat16`, `float32`, `float64`) więcej bitów cechy = większy zakres kosztem mniejszej precyzji mantysy! Ponieważ $1.m \\cdot 2^c$ nigdy nie daje zera, zero (oraz liczby subnormal) wymaga specjalnego kodu cechy `000...0`."
+  },
+
+  // =========================================================================
+  // CZĘŚĆ III: WYKŁAD 9 — WARTOŚCI I WEKTORY WŁASNE, ALGORYTM QR (40 pytań)
+  // A. 20 prostszych pytań do nauki i zrozumienia teorii ze slajdów
+  // =========================================================================
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (podstawy)",
+    text: "Dla jakich macierzy definiuje się wartości i wektory własne, a dla jakich wyłącznie wartości i wektory szczególne (Wykład 9, slajd 4)?",
+    options: [
+      { text: "Wartości i wektory własne definiuje się wyłącznie dla macierzy kwadratowych $A_{n \\times n}$.", isCorrect: true },
+      { text: "Macierze prostokątne ($n \\ne m$) mają wyłącznie wartości i wektory szczególne.", isCorrect: true },
+      { text: "Każda macierz prostokątna $m \\times n$ posiada dokładnie $\\max(m, n)$ wartości własnych wyznaczanych z równania $\\det(A - \\lambda I) = 0$.", isCorrect: false },
+      { text: "Dla macierzy kwadratowych nie można definiować wartości szczególnych — istnieją dla nich wyłącznie wartości własne.", isCorrect: false },
+      { text: "Wartości własne definiuje się wyłącznie dla macierzy, których wszystkie elementy są dodatnimi liczbami całkowitymi.", isCorrect: false }
+    ],
+    explanation: "W równaniu $Av = \\lambda v$ wektor wejściowy $v$ i wyjściowy $Av$ muszą leżeć w tej samej przestrzeni (mieć ten sam wymiar $n$), więc $A$ MUSI być kwadratowa! Macierze prostokątne mają wyłącznie wartości i wektory szczególne (SVD), natomiast macierze kwadratowe mają zarówno własne, jak i szczególne."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (podstawy)",
+    text: "Na Wykładzie 9 (slajdy 6–8) pokazano na płaszczyźnie 2D okrąg jednostkowy, jego obraz (elipsę), wektor $x$ oraz jego obraz $Ax$. Jak na takim rysunku od razu rozpoznać, że $x$ jest wektorem własnym macierzy $A$?",
+    options: [
+      { text: "Wektor $Ax$ leży na tej samej prostej co $x$ (z tym samym albo przeciwnym zwrotem).", isCorrect: true },
+      { text: "Wektor $Ax$ jest prostopadły do wektora $x$ i tworzy z nim dokładnie kąt $90^\\circ$ na płaszczyźnie.", isCorrect: false },
+      { text: "Wektor $Ax$ musi mieć zawsze dokładnie taką samą długość jak wektor jednostkowy $x$ (czyli kończyć się na okręgu).", isCorrect: false },
+      { text: "Wektor $x$ musi leżeć dokładnie wzdłuż osi poziomej $OX$ albo pionowej $OY$ układu współrzędnych.", isCorrect: false },
+      { text: "Obraz $Ax$ musi być wektorem zerowym, niezależnie od wartości własnej $\\lambda$ macierzy $A$.", isCorrect: false }
+    ],
+    explanation: "Definicja $Ax = \\lambda x$ oznacza geometrycznie, że $Ax$ jest wielokrotnością skalarną $x$, czyli leży dokładnie na tej samej prostej (nie ulega obrotowi!). Jego długość skaluje się o $|\\lambda|$ (może wyjść poza okrąg lub do środka okręgu), a przy $\\lambda < 0$ zmienia się tylko zwrot na przeciwny."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (podstawy)",
+    text: "Co mówią podstawowe twierdzenia o liczbie wartości własnych macierzy kwadratowej $A_{n \\times n}$ (Wykład 9, slajd 9)?",
+    options: [
+      { text: "Licząc z krotnościami algebraicznymi, liczba wartości własnych jest równa stopniowi wielomianu charakterystycznego, czyli dokładnie $n$.", isCorrect: true },
+      { text: "Liczba parami różnych wartości własnych macierzy $A_{n \\times n}$ wynosi co najwyżej $n$ (może być mniejsza, jeśli występują pierwiastki wielokrotne).", isCorrect: true },
+      { text: "Wszystkie wartości własne rzeczywistej macierzy symetrycznej są liczbami rzeczywistymi.", isCorrect: true },
+      { text: "Każda macierz rozmiaru $n \\times n$ musi mieć zawsze dokładnie $n$ parami różnych wartości własnych bez żadnych pierwiastków wielokrotnych.", isCorrect: false },
+      { text: "Macierz symetryczna o rzeczywistych elementach może mieć pary sprzężonych zespolonych wartości własnych o niezerowej części urojonej.", isCorrect: false }
+    ],
+    explanation: "Wielomian charakterystyczny $\\det(A - \\lambda I) = 0$ ma stopień $n$, więc w $\\mathbb{C}$ ma zawsze $n$ pierwiastków licząc z krotnościami (i $\\le n$ różnych). Dla rzeczywistej macierzy symetrycznej wszystkie wartości własne są zawsze rzeczywiste!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (podstawy)",
+    text: "Jak na Wykładzie 9 (slajd 11) zdefiniowano krotność algebraiczną $\\mu$ oraz krotność geometryczną $\\gamma$ wartości własnej $\\lambda$?",
+    options: [
+      { text: "Krotność algebraiczna $\\mu$ to krotność liczby $\\lambda$ jako pierwiastka wielomianu charakterystycznego $|A - \\lambda I| = 0$.", isCorrect: true },
+      { text: "Krotność geometryczna $\\gamma$ to maksymalna liczba liniowo niezależnych wektorów własnych dla $\\lambda$ (wymiar przestrzeni rozwiązań $(A - \\lambda I)v = 0$).", isCorrect: true },
+      { text: "Dla każdej wartości własnej zachodzi zawsze nierówność $1 \\le \\gamma \\le \\mu$.", isCorrect: true },
+      { text: "Krotność geometryczna $\\gamma$ może być większa od krotności algebraicznej $\\mu$, jeżeli macierz ma dużą liczbę zer.", isCorrect: false },
+      { text: "Dla każdej macierzy niesymetrycznej zachodzi zawsze $\\gamma = 0$, ponieważ brak jest rzeczywistych wektorów własnych.", isCorrect: false }
+    ],
+    explanation: "Każda wartość własna ma co najmniej jeden niezerowy wektor własny ($\\gamma \\ge 1$) i nigdy nie ma więcej liniowo niezależnych wektorów własnych niż jej krotność jako pierwiastka wielomianu charakterystycznego ($\\gamma \\le \\mu$). Stąd uniwersalna nierówność $1 \\le \\gamma \\le \\mu$."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (podstawy)",
+    text: "Co wynika z twierdzenia Kiełbasińskiego (1.2.3) przywołanego na Wykładzie 9 (slajd 12) dla rzeczywistych macierzy symetrycznych?",
+    options: [
+      { text: "Dla rzeczywistej macierzy symetrycznej krotność geometryczna równa się algebraicznej ($\\gamma = \\mu$).", isCorrect: true },
+      { text: "Dla $1 < \\gamma = \\mu$ każda niezerowa kombinacja liniowa krotnych wektorów własnych też jest wektorem własnym.", isCorrect: true },
+      { text: "Przy krotnej wartości własnej baza ortonormalna wektorów własnych nie jest jednoznaczna.", isCorrect: true },
+      { text: "Dla macierzy symetrycznej o wielokrotnej wartości własnej krotność geometryczna jest zawsze ściśle mniejsza niż algebraiczna ($\\gamma < \\mu$).", isCorrect: false },
+      { text: "Dla każdej macierzy symetrycznej istnieje dokładnie jedna, w pełni jednoznaczna baza ortonormalna wektorów własnych (nawet dla macierzy jednostkowej $I$).", isCorrect: false }
+    ],
+    explanation: "Dla rzeczywistej macierzy symetrycznej zawsze $\\gamma = \\mu$, więc ZAWSZE istnieje pełna baza $n$ ortonormalnych wektorów własnych (stąd $A = U\\Lambda U^T$). Przy $\\mu > 1$ (np. dla $I_2$, gdzie $\\lambda=1$ ma $\\mu=\\gamma=2$) dowolny obrót w tej podprzestrzeni daje inną poprawną bazę ortonormalną!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (podstawy)",
+    text: "Na Wykładzie 9 (slajd 13) zapisano rozkład spektralny symetrycznej macierzy $A \\in \\mathbb{S}^{n,n}$ jako $A = U \\Lambda U^T = \\sum_{i=1}^n u_i \\lambda_i u_i^T$. Co oznaczają poszczególne symbole w tym wzorze?",
+    options: [
+      { text: "$U \\in \\mathbb{R}^{n \\times n}$ to macierz ortogonalna, której kolumnami są ortonormalne wektory własne $u_i$ macierzy $A$.", isCorrect: true },
+      { text: "$\\Lambda = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$ to macierz diagonalna zawierająca na przekątnej wartości własne macierzy $A$.", isCorrect: true },
+      { text: "Wzór ten powstaje z zapisu macierzowego $AU = U\\Lambda$ po prawostronnym pomnożeniu przez $U^{-1} = U^T$.", isCorrect: true },
+      { text: "Każdy składnik $u_i \\lambda_i u_i^T$ jest skalarem, a ich suma daje wyznacznik macierzy $A$.", isCorrect: false },
+      { text: "Macierz $U$ w rozkładzie spektralnym jest zawsze macierzą trójkątną górną o zerach pod przekątną.", isCorrect: false }
+    ],
+    explanation: "Zauważ piękny związek z SVD (podkreślony na slajdzie 13!): w SVD mamy $A = U\\Sigma V^T = \\sum \\sigma_i u_i v_i^T$ (dwie różne macierze ortogonalne), a dla symetrycznej $A$ w rozkładzie spektralnym mamy jedną macierz ortogonalną $U$ po obu stronach: $A = U\\Lambda U^T = \\sum \\lambda_i u_i u_i^T$ (każdy składnik to macierz rzędu $1$!)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (podstawy)",
+    text: "Jakie cztery główne rodziny numerycznych algorytmów wyznaczania wartości własnych wymieniono w planie Wykładu 9 (slajd 14)?",
+    options: [
+      { text: "Metoda potęgowa (oraz jej rozszerzenie przez deflację).", isCorrect: true },
+      { text: "Metody z przesunięciem widma oraz odwrotna metoda potęgowa.", isCorrect: true },
+      { text: "Algorytm z rozkładem QR (algorytm QR).", isCorrect: true },
+      { text: "Metoda wzorów Cramera z jawnym wyznaczaniem wielomianu charakterystycznego stopnia $n$.", isCorrect: false },
+      { text: "Interpolacja wielomianowa Lagrange'a oraz kwadratury Gaussa-Legendre'a na węzłach równoodległych.", isCorrect: false }
+    ],
+    explanation: "Slajd 14 Wykładu 9 wymienia dokładnie cztery elementy: (1) Metoda potęgowa, (2) Metody z przesunięciem widma, (3) Odwrotna metoda potęgowa, (4) Algorytm z rozkładem QR."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (podstawy)",
+    text: "W wyprowadzeniu metody potęgowej (Wykład 9, slajdy 15–17) wektor początkowy zapisujemy jako $x_0 = \\sum_{j=1}^n \\alpha_j v_j$, a po $k$ mnożeniach otrzymujemy $x_k = A^k x_0 = \\sum_{j=1}^n \\alpha_j \\lambda_j^k v_j$. Co wynika z wyciągnięcia przed nawias $\\lambda_1^k$?",
+    options: [
+      { text: "Otrzymujemy $x_k = \\lambda_1^k (\\alpha_1 v_1 + \\sum_{j=2}^n \\alpha_j (\\lambda_j/\\lambda_1)^k v_j)$, gdzie ułamki dążą do $0$.", isCorrect: true },
+      { text: "Dla dużych $k$ kierunek wektora $x_k$ zbiega do kierunku $v_1$ (gdy $\\alpha_1 \\ne 0$).", isCorrect: true },
+      { text: "Normalizacja w każdym kroku chroni przed przepełnieniem lub niedomiarem czynnika $\\lambda_1^k$.", isCorrect: true },
+      { text: "Po wyciągnięciu $\\lambda_1^k$ wszystkie wyrazy dla $j \\ge 2$ rosną szybciej niż wyraz pierwszy, więc wektor zbiega do $v_n$.", isCorrect: false },
+      { text: "Wyprowadzenie to pokazuje, że kierunek $x_k$ zbiega do $v_1$ wyłącznie wtedy, gdy $|\\lambda_1| > 1$ — dla $|\\lambda_1| < 1$ metoda nie działa.", isCorrect: false }
+    ],
+    explanation: "Kluczem jest stosunek $|\\lambda_j / \\lambda_1| < 1$! Nawet gdy $|\\lambda_1| < 1$ (np. $\\lambda_1 = 0.5, \\lambda_2 = 0.1$), ułamek $(0.1/0.5)^k = (0.2)^k \\to 0$ — składnik przy $v_1$ po prostu NAJWOLNIEJ maleje, więc po normalizacji w każdej iteracji kierunek nadal zbiega do $v_1$!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (podstawy)",
+    text: "Jak na Wykładzie 9 (slajdy 18–19) wyprowadzono wzór na przybliżenie wartości własnej $\\lambda_1$ z przybliżenia wektora własnego $x_{k+1}$ (iloraz Rayleigha)?",
+    options: [
+      { text: "Mnożąc $Av_1 = \\lambda_1 v_1$ lewostronnie przez $v_1^T$ i dzieląc przez $v_1^T v_1 = \\|v_1\\|_2^2 \\ne 0$, dostajemy $\\lambda_1 = \\frac{v_1^T A v_1}{v_1^T v_1}$.", isCorrect: true },
+      { text: "Dla znormalizowanego wektora ($\\|x_{k+1}\\|_2 = 1$) mianownik wynosi $1$, więc wzór upraszcza się do $\\lambda_1 \\approx x_{k+1}^T A x_{k+1}$.", isCorrect: true },
+      { text: "Skalowanie wektora $x_{k+1} \\to c x_{k+1}$ ($c \\ne 0$) zmienia wartość ilorazu $\\frac{x^T A x}{x^T x}$ proporcjonalnie do $c^2$.", isCorrect: false },
+      { text: "Iloraz Rayleigha wymaga wcześniejszego wyznaczenia macierzy odwrotnej $A^{-1}$ w celu podzielenia przez $x^T x$.", isCorrect: false },
+      { text: "We wzorze $\\lambda_1 \\approx x_{k+1}^T A x_{k+1}$ wektor $x_{k+1}$ nie musi być unormowany, bo mianownik $x^T x$ nigdy nie ma wpływu na wynik.", isCorrect: false }
+    ],
+    explanation: "W ilorazie $\\frac{(cx)^T A (cx)}{(cx)^T (cx)}$ czynnik $c^2$ skraca się całkowicie! Dopiero gdy specjalnie unormujemy wektor ($\\|x_{k+1}\\|_2 = 1$), mianownik staje się równy $1$ i możemy pisać krótko $\\lambda_1 \\approx x_{k+1}^T A x_{k+1}$."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (podstawy)",
+    text: "W jakiej kolejności wykonuje się kroki pętli w szkicu algorytmu metody potęgowej ze slajdu 20 Wykładu 9 (traktowanego jako metoda punktu stałego)?",
+    options: [
+      { text: "Start z unormowanego $x$, dalej $y := Ax$, $y_p := \\|y\\|$, normalizacja $x := y / y_p$ oraz warunek stopu.", isCorrect: true },
+      { text: "Najpierw wyznacza się pełny rozkład QR macierzy $A$, następnie odwraca macierz $R$, a na końcu mnoży wektor $x$ przez $R^{-1}$.", isCorrect: false },
+      { text: "Najpierw oblicza się normę $\\|x\\|$, potem dzieli całą macierz $A$ przez tę normę, a wektor $x$ pozostaje bez zmian w pętli.", isCorrect: false },
+      { text: "W każdym kroku wyznacza się najpierw wyznacznik macierzy $A$, a następnie odejmuje go od wektora $x$ bez mnożenia $Ax$.", isCorrect: false },
+      { text: "W każdej iteracji najpierw sumuje się wszystkie wiersze macierzy $A$, a potem szuka miejsc zerowych wielomianu metodą bisekcji.", isCorrect: false }
+    ],
+    explanation: "Szkic ze slajdu 20 jest prosty jak drut: (1) ustal unormowany $x$, (2) $y := Ax$, (3) $y_p := \\|y\\|$, (4) $x := y / y_p$, (5) warunek stopu (albo powrót do kroku 2). Na końcu $x$ przybliża wektor własny, a $y_p$ przybliża $|\\lambda_1|$ (znak sprawdzamy np. przez $x^T A x$)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (podstawy)",
+    text: "Na czym polega deflacja Hotellinga dla macierzy symetrycznej (Wykład 9, slajd 22) po wyznaczeniu pierwszej pary $(\\lambda_1, v_1)$ z $\\|v_1\\|_2 = 1$?",
+    options: [
+      { text: "Tworzy się macierz $A_1 = A - \\lambda_1 v_1 v_1^T$, w której wartość dla $v_1$ zostaje wyzerowana.", isCorrect: true },
+      { text: "Pozostałe pary $(\\lambda_j, v_j)$ ($j \\ge 2$) pozostają niezmienione, bo dla symetrycznej $A$ mamy $v_1^T v_j = 0$.", isCorrect: true },
+      { text: "Kolejna metoda potęgowa na $A_1$ wyznacza następną dominującą parę $(\\lambda_2, v_2)$.", isCorrect: true },
+      { text: "Główną zaletą wielokrotnej deflacji jest całkowite zerowanie błędów z poprzednich kroków, więc ostatnie wartości własne są najdokładniejsze.", isCorrect: false },
+      { text: "W deflacji Hotellinga macierz $A_1$ powstaje przez odjęcie skalarnej wielokrotności macierzy jednostkowej $A - \\lambda_1 I$.", isCorrect: false }
+    ],
+    explanation: "Z symetrii $v_1^T v_j = 0$ dla $j \\ge 2$, więc $A_1 v_j = A v_j - \\lambda_1 v_1 (v_1^T v_j) = \\lambda_j v_j$, podczas gdy $A_1 v_1 = \\lambda_1 v_1 - \\lambda_1 v_1 (v_1^T v_1) = 0$. Wada: błąd przybliżenia $(\\lambda_1, v_1)$ przenosi się na $A_1$ i narasta w kolejnych krokach!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (podstawy)",
+    text: "Jak zmienia się widmo (zbiór wartości własnych) oraz zbiór wektorów własnych nieosobliwej macierzy $A$ po przejściu do macierzy $A^{-1}$ oraz macierzy przesuniętej $A - qI$ (Wykład 9, slajd 29)?",
+    options: [
+      { text: "Widmo macierzy $A^{-1}$ składa się z odwrotności wartości własnych: $\\{1/\\lambda_1, \\dots, 1/\\lambda_n\\}$.", isCorrect: true },
+      { text: "Widmo macierzy $A - qI$ jest przesunięte o $-q$: $\\{\\lambda_1 - q, \\dots, \\lambda_n - q\\}$.", isCorrect: true },
+      { text: "Wszystkie trzy macierze $A$, $A^{-1}$ oraz $A - qI$ mają dokładnie te same wektory własne $v_i$.", isCorrect: true },
+      { text: "Przejście od $A$ do $A - qI$ zmienia kierunki wszystkich wektorów własnych o kąt proporcjonalny do $q$.", isCorrect: false },
+      { text: "Widmo macierzy $A^{-1}$ powstaje przez zmianę znaku wszystkich wartości własnych na $\\{-\\lambda_1, \\dots, -\\lambda_n\\}$.", isCorrect: false }
+    ],
+    explanation: "Slajd 29: z $Av_i = \\lambda_i v_i$ natychmiast mamy $(A - qI)v_i = (\\lambda_i - q)v_i$ oraz $A^{-1} v_i = \\frac{1}{\\lambda_i} v_i$ — wektory własne $v_i$ pozostają w 100% niezmienione!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (podstawy)",
+    text: "Jak brzmi twierdzenie Gerszgorina o lokalizacji wartości własnych macierzy $A \\in \\mathbb{C}^{n \\times n}$ na płaszczyźnie zespolonej (Wykład 9, slajd 30)?",
+    options: [
+      { text: "Każda wartość własna leży w co najmniej jednym kole $|\\lambda - a_{ii}| \\le \\sum_{j \\ne i} |a_{ij}|$.", isCorrect: true },
+      { text: "Środkiem $i$-tego koła jest $a_{ii}$, a promieniem suma modułów pozostałych elementów $i$-tego wiersza.", isCorrect: true },
+      { text: "Pozwala szybko oszacować widmo (np. do wyboru $q$), zwłaszcza gdy koła są rozłączne.", isCorrect: true },
+      { text: "Środkiem $i$-tego koła jest zawsze punkt $(0, 0)$ na płaszczyźnie zespolonej, a promieniem wartość bezwzględna $|a_{ii}|$.", isCorrect: false },
+      { text: "Twierdzenie Gerszgorina stosuje się wyłącznie do macierzy rzeczywistych o samych dodatnich elementach poza przekątną.", isCorrect: false }
+    ],
+    explanation: "Twierdzenie Gerszgorina działa dla dowolnej macierzy zespolonej $A \\in \\mathbb{C}^{n,n}$: środki kół to elementy diagonalne $a_{ii}$, a promienie to sumy modułów pozaprzekątnych w wierszach (lub kolumnach). Uwaga: na slajdzie 30 jest drobna literówka w tekście „Promienie kolejnych kół to wartość na diagonali”, natomiast sam wzór $K_i = \\{|\\lambda - a_{ii}| \\le r_i\\}$ i slajd 31 pokazują jasno, że $a_{ii}$ to ŚRODKI kół, a $r_i$ to PROMIENIE!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (podstawy)",
+    text: "Do czego służy odwrotna metoda potęgowa z przesunięciem $q$ i jaką macierz wykorzystuje (Wykład 9, slajdy 32–33)?",
+    options: [
+      { text: "Służy do znalezienia wartości własnej leżącej najbliżej zadanej liczby $q$ (oraz jej wektora własnego).", isCorrect: true },
+      { text: "Opiera się na zastosowaniu idei metody potęgowej do macierzy $(A - qI)^{-1}$, której wartości własne to $\\frac{1}{\\lambda_i - q}$.", isCorrect: true },
+      { text: "Dla $q = 0$ zbiega do najmniejszej co do modułu wartości własnej macierzy $A$.", isCorrect: true },
+      { text: "Zamiast wyznaczać jawnie $(A - qI)^{-1}$, w każdej iteracji rozwiązuje się układ równań liniowych $(A - qI) x_{n+1} = x_n$.", isCorrect: true },
+      { text: "Odwrotna metoda potęgowa wymaga najpierw wyznaczenia wszystkich pozostałych wartości własnych algorytmem QR.", isCorrect: false }
+    ],
+    explanation: "Wartości własne $(A - qI)^{-1}$ to $\\frac{1}{\\lambda_i - q}$ — największy moduł ma ta, dla której $|\\lambda_i - q|$ jest NAJMNIEJSZE! A zamiast kosztownego i niestabilnego odwracania $(A - qI)^{-1}$ w każdej iteracji rozwiązujemy układ $(A - qI)x_{n+1} = x_n$ (najlepiej z jednym wcześniejszym rozkładem LU)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (podstawy)",
+    text: "Kiedy dwie macierze kwadratowe $A$ i $B$ nazywamy podobnymi ($A \\sim B$) i jak transformują się ich wektory własne (Wykład 9, slajd 34)?",
+    options: [
+      { text: "Gdy istnieje macierz nieosobliwa $P$ taka, że $B = P^{-1} A P$ — opisują one to samo przekształcenie liniowe w różnych bazach.", isCorrect: true },
+      { text: "Macierze podobne mają identyczne wartości własne, ślad, wyznacznik oraz wielomian charakterystyczny.", isCorrect: true },
+      { text: "Jeżeli $Av = \\lambda v$, to wektorem własnym macierzy podobnej $B = P^{-1}AP$ jest wektor $w = P^{-1} v$.", isCorrect: true },
+      { text: "Jeżeli $Av = \\lambda v$, to ten sam wektor $v$ bez żadnej transformacji jest zawsze wektorem własnym macierzy $B = P^{-1}AP$.", isCorrect: false },
+      { text: "Macierze $A$ i $B$ są podobne wtedy i tylko wtedy, gdy mają identyczną sumę wszystkich elementów w każdym wierszu.", isCorrect: false }
+    ],
+    explanation: "Sprawdzenie z definicji ze slajdu 34: $Bw = (P^{-1}AP)(P^{-1}v) = P^{-1}Av = P^{-1}(\\lambda v) = \\lambda(P^{-1}v) = \\lambda w$! Wartości własne są identyczne, a wektory własne przechodzą w $w = P^{-1}v$."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (podstawy)",
+    text: "Czym jest podobieństwo ortogonalne $B = Q^T A Q$ i dlaczego stanowi fundament algorytmu QR (Wykład 9, slajd 35)?",
+    options: [
+      { text: "To przypadek szczególny podobieństwa $B = P^{-1} A P$, w którym macierz przejścia $P = Q$ jest ortogonalna ($Q^{-1} = Q^T$).", isCorrect: true },
+      { text: "Geometrycznie zmiana bazy odbywa się wyłącznie przez obroty i odbicia, co czyni to przekształcenie numerycznie stabilnym.", isCorrect: true },
+      { text: "W podobieństwie ortogonalnym trzeba rozwiązywać kosztowny układ liniowy, aby wyznaczyć macierz odwrotną $Q^{-1}$.", isCorrect: false },
+      { text: "Podobieństwo ortogonalne zmienia wartości własne macierzy $A$, ale zachowuje wszystkie elementy spoza głównej przekątnej.", isCorrect: false },
+      { text: "Podobieństwo ortogonalne zachowuje wyłącznie wyznacznik macierzy, natomiast zmienia jej ślad oraz wielomian charakterystyczny.", isCorrect: false }
+    ],
+    explanation: "Dla macierzy ortogonalnej $Q$ mamy $Q^{-1} = Q^T$ oraz $\\kappa_2(Q) = 1$ (same obroty i odbicia!), więc przekształcenie $Q^T A Q$ nie wzmacnia błędów zaokrągleń i zachowuje zarówno widmo, jak i symetrię macierzy!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (podstawy)",
+    text: "Jak przebiega podstawowy algorytm QR wyznaczania wartości własnych (Wykład 9, slajd 37)?",
+    options: [
+      { text: "Startujemy od $A_0 = A$, a w każdym kroku $k$ wyznaczamy rozkład $A_k = Q_k R_k$ i budujemy $A_{k+1} = R_k Q_k$.", isCorrect: true },
+      { text: "Ponieważ $R_k = Q_k^T A_k$, mamy $A_{k+1} = Q_k^T A_k Q_k$, czyli w każdym kroku wykonujemy podobieństwo ortogonalne.", isCorrect: true },
+      { text: "Iteracje powtarza się aż do uzyskania (z zadaną tolerancją) macierzy trójkątnej górnej lub diagonalnej.", isCorrect: true },
+      { text: "W każdym kroku $k$ mnoży się czynniki w oryginalnej kolejności $A_{k+1} = Q_k R_k$, co w jednej iteracji zeruje elementy pod przekątną.", isCorrect: false },
+      { text: "W każdym kroku $k$ dodaje się do siebie czynniki $A_{k+1} = Q_k + R_k$ aż do wyzerowania wyznacznika.", isCorrect: false }
+    ],
+    explanation: "Sercem algorytmu QR jest „odwrócenie kolejności mnożenia”: rozkładamy $A_k = Q_k R_k$, a następnie mnożymy $A_{k+1} = R_k Q_k$ (co jest identyczne z $Q_k^T A_k Q_k$!)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (podstawy)",
+    text: "Do jakiej postaci zbiega ciąg macierzy $A_k$ w algorytmie QR i jak wyznacza się wektory własne (Wykład 9, slajd 38)?",
+    options: [
+      { text: "Ciąg $A_k$ zbiega (dla rzeczywistych $\\lambda_i$) do trójkątnej górnej postaci Schura $T$ z $\\lambda_i$ na przekątnej.", isCorrect: true },
+      { text: "Dla symetrycznej $A$ macierz $T$ jest diagonalna ($\\Lambda$), a kolumny $Q = Q_0\\cdots Q_m$ są wektorami własnymi $A$.", isCorrect: true },
+      { text: "Dla niesymetrycznej $A$ kolumny $Q$ to wektory Schura, a wektory własne $A$ daje wzór $v_i = Q y_i$.", isCorrect: true },
+      { text: "Dla dowolnej macierzy niesymetrycznej kolumny $Q = Q_0 Q_1 \\cdots Q_m$ są zawsze bezpośrednio wektorami własnymi macierzy $A$ bez żadnych dodatkowych obliczeń.", isCorrect: false },
+      { text: "Algorytm QR pozwala wyznaczyć wyłącznie wartości własne i z definicji nie daje żadnej informacji o wektorach własnych ani wektorach Schura.", isCorrect: false }
+    ],
+    explanation: "Slajd 38 Wykładu 9 — bardzo ważne rozróżnienie! Ponieważ $A Q = Q T$, dla symetrycznej $A$ mamy $T = \\Lambda$, więc $A Q = Q \\Lambda$ (kolumny $Q$ to wprost wektory własne!). Dla niesymetrycznej $A$ macierz $T$ jest tylko trójkątna górna (nie diagonalna), więc kolumny $Q$ to wektory Schura, a wektory własne $A$ dostajemy z $v_i = Q y_i$, gdzie $T y_i = \\lambda_i y_i$!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (podstawy)",
+    text: "Jakie dwie praktyczne modyfikacje algorytmu QR wymieniono na Wykładzie 9 (slajd 39), aby obniżyć złożoność i przyspieszyć zbieżność?",
+    options: [
+      { text: "Wstępna redukcja macierzy $A$ do postaci Hessenberga (zmniejsza złożoność pojedynczego kroku QR).", isCorrect: true },
+      { text: "Zastosowanie przesunięć Wilkinsona (przyspiesza zbieżność elementów podprzekątnych).", isCorrect: true },
+      { text: "Zastąpienie rozkładu QR w każdej iteracji metodą eliminacji Gaussa bez pivotingu.", isCorrect: false },
+      { text: "Pominięcie warunku ortogonalności macierzy $Q_k$ w celu przyspieszenia mnożenia $R_k Q_k$.", isCorrect: false },
+      { text: "Sprowadzenie macierzy $A$ najpierw do macierzy Vandermonde'a o wysokim wskaźniku uwarunkowania.", isCorrect: false }
+    ],
+    explanation: "Slajd 39 wskazuje wprost dwa filary praktycznego algorytmu QR: redukcja do postaci Hessenberga (mniejsza złożoność) oraz przesunięcia Wilkinsona (znacznie szybsza zbieżność)!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (podstawy)",
+    text: "Porównaj metodę potęgową z metodą (algorytmem) QR na podstawie tabeli podsumowującej z Wykładu 9 (slajd 40). Zaznacz wszystkie prawdziwe stwierdzenia:",
+    options: [
+      { text: "Metoda potęgowa szuka jednej dominującej wartości, ma niski koszt kroku i świetnie działa na macierzach rzadkich.", isCorrect: true },
+      { text: "Metoda QR wyznacza wszystkie wartości naraz, jest stabilna i uniwersalna, lecz droższa w pojedynczej iteracji.", isCorrect: true },
+      { text: "Metoda potęgowa zbiega słabo, gdy dwie największe co do modułu wartości są bliskie ($|\\lambda_1| \\approx |\\lambda_2|$).", isCorrect: true },
+      { text: "Metoda potęgowa wyznacza zawsze wszystkie $n$ wartości własnych naraz, natomiast metoda QR potrafi znaleźć wyłącznie jedną dominującą wartość własną.", isCorrect: false },
+      { text: "Metoda QR ma niższy koszt pojedynczej iteracji niż metoda potęgowa i najlepiej nadaje się do szukania jednej wartości własnej w ogromnej macierzy rzadkiej.", isCorrect: false }
+    ],
+    explanation: "Tabela ze slajdu 40 podsumowuje intuicję doboru algorytmu: 1 dominująca wartość w wielkiej rzadkiej macierzy $\\to$ metoda potęgowa; pełne widmo w mniejszej/gęstej macierzy $\\to$ algorytm QR!"
+  },
+
+  // =========================================================================
+  // B. 20 trudniejszych pytań z Wykładu 9 w stylu prowadzącego (intuicja, łączenie faktów)
+  // =========================================================================
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (styl kolokwium)",
+    text: "Na slajdzie 3 Wykładu 9 prowadzący porównał podejście do macierzy w rozkładzie QR dla układu $Ax = b$ z zagadnieniem własnym. Które różnice dobrze oddają to porównanie?",
+    options: [
+      { text: "W rozkładzie QR dla $Ax = b$ liczy się struktura (trójkątność, rzadkość), nieosobliwość i ortogonalność — bez wnikania w wartości elementów.", isCorrect: true },
+      { text: "W zagadnieniu własnym traktujemy kwadratową $A$ jako operator $x \\to Ax$ i szukamy jego kierunków niezmienniczych.", isCorrect: true },
+      { text: "Rozkład QR dla $Ax = b$ znajduje wszystkie wartości własne macierzy $A$ już na przekątnej czynnika $R$ w jednym przebiegu.", isCorrect: false },
+      { text: "W zagadnieniu własnym wartości niezerowych elementów macierzy nie mają żadnego wpływu na wartości własne — liczy się wyłącznie to, czy macierz jest rzadka czy gęsta.", isCorrect: false },
+      { text: "Zarówno w rozwiązywaniu $Ax = b$ przez QR, jak i w zagadnieniu własnym macierz $A$ może być dowolną macierzą prostokątną $m \\times n$ ($m \\ne n$).", isCorrect: false }
+    ],
+    explanation: "Świetne spostrzeżenie ze slajdu 3: w faktoryzacji dla $Ax=b$ ważna jest struktura i osobliwość/ortogonalność (i QR działa też dla prostokątnych macierzy!), podczas gdy w zagadnieniu własnym $A$ musi być kwadratowa i interesują nas jej wewnętrzne kierunki niezmiennicze ($Av = \\lambda v$)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (styl kolokwium)",
+    text: "Macierz symetryczna $A_{4 \\times 4}$ ma dwie wartości własne: $\\lambda_1 = 3$ o krotności algebraicznej $\\mu_1 = 1$ oraz $\\lambda_2 = -2$ o krotności algebraicznej $\\mu_2 = 3$. Co można z pewnością powiedzieć o jej wektorach własnych?",
+    options: [
+      { text: "Z symetrii dla $\\lambda_2 = -2$ mamy $\\gamma_2 = 3$ liniowo niezależne wektory własne (możliwe do wyboru ortonormalnie).", isCorrect: true },
+      { text: "Wektor własny dla $\\lambda_1 = 3$ jest automatycznie prostopadły do całej podprzestrzeni własnej dla $\\lambda_2 = -2$.", isCorrect: true },
+      { text: "Każda niezerowa kombinacja liniowa wektorów własnych dla $\\lambda_2 = -2$ jest też wektorem własnym dla $-2$.", isCorrect: true },
+      { text: "Ponieważ $\\lambda_2 = -2$ jest wartością potrójną, macierz $A$ ma maksymalnie dwa liniowo niezależne wektory własne i nie da się jej zdiagonalizować.", isCorrect: false },
+      { text: "Baza ortonormalna wektorów własnych macierzy $A$ jest wyznaczona całkowicie jednoznacznie (z dokładnością do znaków $\\pm 1$).", isCorrect: false }
+    ],
+    explanation: "Dla symetrycznej macierzy zawsze $\\gamma = \\mu$ (tutaj $\\gamma_2 = 3$), wektory dla różnych $\\lambda$ ($3$ i $-2$) są zawsze prostopadłe, a w 3-wymiarowej podprzestrzeni dla $\\lambda_2 = -2$ dowolna baza ortonormalna tej podprzestrzeni jest poprawna — więc baza wektorów własnych NIE jest jednoznaczna!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (styl kolokwium)",
+    text: "Rozważmy symetryczną macierz $A_{3 \\times 3}$ o wartościach własnych $\\lambda_1 = 10$, $\\lambda_2 = 8$, $\\lambda_3 = 1$. Po znalezieniu $\\lambda_1 = 10$ metodą potęgową uruchamiamy zwykłą metodę potęgową na macierzy przesuniętej $B = A - 10 I$ (zgodnie ze slajdem 21 Wykładu 9). Do której wartości własnej macierzy $A$ zbiegnie metoda?",
+    options: [
+      { text: "Do najmniejszej wartości $\\lambda_3 = 1$, bo w $B = A - 10I$ daje ona największy moduł $|1 - 10| = 9$.", isCorrect: true },
+      { text: "Do drugiej największej wartości własnej $\\lambda_2 = 8$, ponieważ po wyzerowaniu $\\lambda_1 = 10$ zostaje ona kolejną największą wartością własną $A$.", isCorrect: false },
+      { text: "Do wartości $\\lambda_1 = 10$, ponieważ przesunięcie $A - 10I$ nie zmienia wartości własnych macierzy $A$.", isCorrect: false },
+      { text: "Metoda będzie rozbieżna, ponieważ wszystkie niezerowe wartości własne macierzy $B = A - 10I$ są ujemne ($-2$ oraz $-9$).", isCorrect: false },
+      { text: "Zbiegnie do średniej arytmetycznej pozostałych wartości własnych, czyli do $\\frac{8 + 1}{2} = 4.5$.", isCorrect: false }
+    ],
+    explanation: "KLASYK ze slajdu 21 Wykładu 9! Widmo $B = A - 10I$ to $\\{0, -2, -9\\}$. Metoda potęgowa szuka wartości o NAJWIĘKSZYM MODULE, czyli $-9$ — co odpowiada najmniejszej wartości własnej $\\lambda_3 = 1$ macierzy $A$ (a NIE drugiej największej $\\lambda_2 = 8$)! Aby dostać kolejno $\\lambda_2 = 8$, stosuje się deflację Hotellinga $A - \\lambda_1 v_1 v_1^T$!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (styl kolokwium)",
+    text: "Rozważmy macierz $A_{3 \\times 3}$ o wartościach własnych $\\lambda_1 = 0.6$, $\\lambda_2 = 0.2$, $\\lambda_3 = 0.1$ (wszystkie mają moduł mniejszy od $1$). Jak zachowają się potęgi $A^k x_0$ bez normalizacji oraz z normalizacją w metodzie potęgowej?",
+    options: [
+      { text: "Bez normalizacji długość wektora $A^k x_0$ maleje wykładniczo do zera (ryzyko underflow), przy czym składowa wzdłuż $v_1$ maleje najwolniej.", isCorrect: true },
+      { text: "Z normalizacją w każdym kroku metoda potęgowa zbiega normalnie do kierunku $v_1$ i wartości $\\lambda_1 = 0.6$ w tempie $(0.2/0.6)^k = (1/3)^k$.", isCorrect: true },
+      { text: "Ponieważ $|\\lambda_1| < 1$, metoda potęgowa z normalizacją nie zbiega do $\\lambda_1 = 0.6$, lecz ucieka do najmniejszej wartości $\\lambda_3 = 0.1$.", isCorrect: false },
+      { text: "Bez normalizacji długość wektora $A^k x_0$ rośnie wykładniczo do nieskończoności, prowadząc szybko do przepełnienia (`Inf`).", isCorrect: false },
+      { text: "Dla macierzy o wszystkich $|\\lambda_i| < 1$ normalizacja w metodzie potęgowej jest zbędna, bo wektor $A^k x_0$ zachowuje stałą długość $1$.", isCorrect: false }
+    ],
+    explanation: "Slajd 16 pięknie zwraca na to uwagę: szukamy składnika, który „najszybciej wzrasta (ew. najwolniej maleje)”! Gdy $|\\lambda_1| < 1$, wszystkie składniki maleją, więc bez normalizacji nastąpi niedomiar (underflow do zera!), ale z normalizacją $(1/3)^k \\to 0$ i metoda bezbłędnie znajduje $v_1$ i $\\lambda_1 = 0.6$."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (styl kolokwium)",
+    text: "W szkicu algorytmu metody potęgowej ze slajdu 20 Wykładu 9 jako przybliżenie wartości własnej podano normę $y_p = \\|Ax\\|$. Co się stanie, gdy dominująca wartość własna macierzy $A$ jest UJEMNA (np. $\\lambda_1 = -7$, $\\lambda_2 = 2$)?",
+    options: [
+      { text: "Sama norma $y_p = \\|Ax\\|$ daje moduł $7$ zamiast $-7$ — znak należy odczytać z ilorazu Rayleigha $x^T A x$.", isCorrect: true },
+      { text: "Wektor $x_k$ po normalizacji przez $y_p > 0$ będzie zmieniał zwrot co krok ($+v_1, -v_1, \\dots$), choć kierunek zbiega.", isCorrect: true },
+      { text: "Prosty warunek $\\|x_{k+1} - x_k\\| < \\varepsilon$ zawiedzie przy zmianie zwrotu — lepiej sprawdzać $x^T Ax$ lub kierunek.", isCorrect: true },
+      { text: "Ujemna dominująca wartość własna $\\lambda_1 = -7$ sprawia, że iloraz Rayleigha $x^T A x$ zwraca zawsze wartość dodatnią $+7$.", isCorrect: false },
+      { text: "Dla $\\lambda_1 = -7$ metoda potęgowa zbiega zamiast do $-7$ do dodatniej wartości $\\lambda_2 = 2$.", isCorrect: false }
+    ],
+    explanation: "Świetna pułapka implementacyjna prosto ze slajdu 20! Norma $y_p = \\|y\\|$ jest ZAWSZE $\\ge 0$, więc gubi znak minus i powoduje naprzemienne odwracanie zwrotu $x_k$ (przez co naiwny warunek stopu $\\|x_{k+1} - x_k\\| < \\varepsilon$ się nie zatrzyma!). Iloraz Rayleigha $x^T A x$ od razu zwraca dokładne $-7$ z poprawnym znakiem!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (styl kolokwium)",
+    text: "Dlaczego w deflacji Hotellinga $A_1 = A - \\lambda_1 v_1 v_1^T$ (slajd 22) kluczowe jest założenie, że macierz $A$ jest SYMETRYCZNA?",
+    options: [
+      { text: "Dla macierzy symetrycznej wektory własne dla różnych wartości własnych są ortogonalne ($v_1^T v_j = 0$), dzięki czemu składnik $-\\lambda_1 v_1 v_1^T$ nie narusza pozostałych par $(\\lambda_j, v_j)$.", isCorrect: true },
+      { text: "Dla macierzy niesymetrycznej $v_1^T v_j$ bywa różne od zera, więc proste odjęcie $\\lambda_1 v_1 v_1^T$ potrafi zaburzyć pozostałe wektory własne macierzy.", isCorrect: true },
+      { text: "Wektor $v_1$ we wzorze $A_1 = A - \\lambda_1 v_1 v_1^T$ musi być znormalizowany ($\\|v_1\\|_2 = 1$), inaczej $A_1 v_1$ nie wyzeruje się dokładnie.", isCorrect: true },
+      { text: "Dla macierzy symetrycznej iloczyn $v_1 v_1^T$ jest równy macierzy jednostkowej $I$, co upraszcza odejmowanie.", isCorrect: false },
+      { text: "Dla macierzy niesymetrycznej nie można pomnożyć wektora kolumnowego $v_1$ przez wierszowy $v_1^T$, bo wymiary się nie zgadzają.", isCorrect: false }
+    ],
+    explanation: "Sprawdź rachunek ze slajdu 22: $A_1 v_j = Av_j - \\lambda_1 v_1 (v_1^T v_j)$. Żeby ten drugi wyraz zniknął dla $j \\ge 2$, MUSI zachodzić $v_1^T v_j = 0$ (ortogonalność gwarantowana przez symetrię!). A żeby zniknęło $A_1 v_1$, musi zachodzić $v_1^T v_1 = 1$ (normalizacja!)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (styl kolokwium)",
+    text: "Rozważmy przykład z twierdzenia Gerszgorina ze slajdu 31 Wykładu 9: $A = \\begin{pmatrix} 2.5 & -1 & 0.5 \\\\ 1 & -1 + 1.5i & 1 \\\\ 0 & i & -2 - i \\end{pmatrix}$. Które wnioski o jej kołach Gerszgorina są poprawne?",
+    options: [
+      { text: "Koło $D_1$ ma środek w $2.5$ i promień $R_1 = |-1| + |0.5| = 1.5$, więc leży w przedziale $[1, 4]$ na osi rzeczywistej (nie zawiera zera).", isCorrect: true },
+      { text: "Koło $D_2$ ma środek w $-1 + 1.5i$ i promień $R_2 = |1| + |1| = 2$, a koło $D_3$ środek w $-2 - i$ i promień $R_3 = |0| + |i| = 1$.", isCorrect: true },
+      { text: "Ponieważ $D_1$ jest rozłączne z $D_2 \\cup D_3$, koło $D_1$ zawiera dokładnie jedną wartość własną, a nachodząca na siebie suma $D_2 \\cup D_3$ dokładnie dwie wartości własne.", isCorrect: true },
+      { text: "Ponieważ w trzecim wierszu stoi liczba urojona $i$, promień koła $D_3$ wynosi $R_3 = i$ (jest liczbą urojoną).", isCorrect: false },
+      { text: "Koło $D_1$ ma promień $R_1 = 2.5$ i środek w punkcie $-1 + 0.5 = -0.5$.", isCorrect: false }
+    ],
+    explanation: "Pamiętaj o MODULE liczby zespolonej w promieniu: $|i| = 1$ (promień jest ZAWSZE nieujemną liczbą rzeczywistą!). W pierwszym wierszu środek to $2.5$, promień $|-1|+|0.5|=1.5$; w drugim środek $-1+1.5i$, promień $2$; w trzecim środek $-2-i$, promień $|i|=1$. $D_1$ jest odseparowane, więc zawiera dokładnie $1$ wartość własną!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (styl kolokwium)",
+    text: "Jak na Wykładzie 9 (slajd 32) powiązano twierdzenie Gerszgorina z odwrotną metodą potęgową?",
+    options: [
+      { text: "Koła Gerszgorina tanio szacują położenie widma, pomagając dobrać przesunięcia $q$ dla odwrotnej metody potęgowej.", isCorrect: true },
+      { text: "Wybór $q$ blisko środka rozłącznego koła pozwala szybko wyizolować konkretną wartość własną z tego koła.", isCorrect: true },
+      { text: "Twierdzenie Gerszgorina służy wyłącznie do wyznaczania macierzy odwrotnej $(A - qI)^{-1}$ bez użycia rozkładu LU.", isCorrect: false },
+      { text: "Odwrotna metoda potęgowa działa wyłącznie wtedy, gdy przesunięcie $q$ leży ściśle POZA wszystkimi kołami Gerszgorina macierzy $A$.", isCorrect: false },
+      { text: "Jeżeli wszystkie koła Gerszgorina nachodzą na siebie, to odwrotna metoda potęgowa nie może zbiegać dla żadnego wyboru przesunięcia $q$.", isCorrect: false }
+    ],
+    explanation: "Piękne łączenie narzędzi ze slajdu 32! Odwrotna metoda potęgowa potrzebuje dobrego „strzału” $q$ blisko szukanej wartości własnej — a twierdzenie Gerszgorina dostarcza taniego przybliżenia obszarów, w których siedzą wartości własne!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (styl kolokwium)",
+    text: "Rozważmy dwie macierze podobne $B = P^{-1} A P$ (slajd 34). Załóżmy, że rozwiązaliśmy zagadnienie własne dla prostszej macierzy $B$ i znaleźliśmy jej wartość własną $\\lambda = 5$ oraz wektor własny $w$. Jak wyznaczyć odpowiadający wektor własny $v$ oryginalnej macierzy $A$?",
+    options: [
+      { text: "Wektorem własnym macierzy $A$ dla tej samej wartości własnej $\\lambda = 5$ jest $v = P w$.", isCorrect: true },
+      { text: "Wektorem własnym macierzy $A$ dla $\\lambda = 5$ jest $v = P^{-1} w$.", isCorrect: false },
+      { text: "Wartość własna macierzy $A$ zmienia się z $5$ na $5 \\cdot \\det(P)$, a wektor $w$ pozostaje taki sam.", isCorrect: false },
+      { text: "Dla dowolnej nieosobliwej macierzy $P$ wektor $v = w$ jest od razu wektorem własnym macierzy $A$ bez mnożenia przez $P$.", isCorrect: false },
+      { text: "Wektor $v$ można odzyskać wyłącznie wtedy, gdy macierz $P$ jest macierzą diagonalną.", isCorrect: false }
+    ],
+    explanation: "Uwaga na kierunek transformacji! Skoro $B = P^{-1} A P$ i $w = P^{-1} v$, to mnożąc lewostronnie przez $P$ dostajemy $v = P w$! Łatwo sprawdzić: $A(Pw) = P(P^{-1}AP)w = PBw = P(\\lambda w) = \\lambda(Pw)$. W algorytmie QR mamy $T = Q^T A Q$, więc wektor własny $y$ macierzy $T$ zamienia się na wektor własny $A$ przez $v = Q y$ (dokładnie slajd 38!)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (styl kolokwium)",
+    text: "W algorytmie QR dla niesymetrycznej macierzy $A$ (o rzeczywistych wartościach własnych) otrzymaliśmy po zbieżności trójkątną górną macierz Schura $T = Q^T A Q$ (gdzie $Q = Q_0 Q_1 \\cdots Q_m$). Jakie stwierdzenia są prawdziwe (slajd 38)?",
+    options: [
+      { text: "Wartości własne $A$ stoją wprost na głównej przekątnej trójkątnej macierzy $T$.", isCorrect: true },
+      { text: "Kolumny $Q$ to wektory Schura — w ogólnym przypadku nie są one jeszcze wektorami własnymi $A$.", isCorrect: true },
+      { text: "Wektory własne $A$ dostajemy z $v_i = Q y_i$, gdzie $y_i$ to wektory własne trójkątnej $T$ (podstawianie wstecz).", isCorrect: true },
+      { text: "Ponieważ $T$ jest trójkątna górna, nie można z jej przekątnej odczytać wartości własnych — trzeba jeszcze zdiagonalizować $T$ metodą potęgową.", isCorrect: false },
+      { text: "Wyznaczenie wektorów własnych $y_i$ macierzy trójkątnej górnej $T$ wymaga pełnej eliminacji Gaussa o koszcie $O(n^3)$ dla każdego wektora.", isCorrect: false }
+    ],
+    explanation: "Dla macierzy trójkątnej górnej $T$ wartości własne stoją wprost na przekątnej, a układ $(T - \\lambda_i I) y_i = 0$ jest już trójkątny — rozwiązuje się błyskawicznie podstawianiem wstecz w czasie $O(n^2)$! Następnie $v_i = Q y_i$ przenosi wektor własny z bazy Schura z powrotem do oryginalnej bazy $A$!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (styl kolokwium)",
+    text: "Co się stanie w algorytmie QR, jeżeli jako macierz startową $A_0$ podamy macierz, która jest już macierzą diagonalną (np. $A_0 = \\operatorname{diag}(5, 2, -1)$)?",
+    options: [
+      { text: "Rozkład QR daje $Q_0 = I$ (ew. ze znakami $\\pm 1$) oraz $R_0 = A_0$ (ew. ze znakami $\\pm 1$), więc $A_1 = R_0 Q_0 = A_0$ — algorytm stoi już w punkcie stałym.", isCorrect: true },
+      { text: "Kryterium stopu (zerowe elementy pod przekątną) jest spełnione natychmiast, a przekątna zawiera dokładne wartości własne.", isCorrect: true },
+      { text: "Algorytm QR rozbiegnie się z powodu obecności ujemnej wartości własnej $-1$ na przekątnej.", isCorrect: false },
+      { text: "Po pierwszym kroku $A_1 = R_0 Q_0$ zera spoza przekątnej zamienią się na niezerowe elementy, niszcząc postać diagonalną.", isCorrect: false },
+      { text: "Algorytm QR nie potrafi wykonać rozkładu $A_0 = Q_0 R_0$, jeśli macierz ma zera poza główną przekątną.", isCorrect: false }
+    ],
+    explanation: "Dla macierzy diagonalnej $D$: $Q = \\operatorname{diag}(\\operatorname{sgn}(d_{ii}))$, $R = \\operatorname{diag}(|d_{ii}|)$, więc $RQ = \\operatorname{diag}(|d_{ii}| \\cdot \\operatorname{sgn}(d_{ii})) = D$! Znak ujemny wraca na swoje miejsce i macierz diagonalna jest punktem stałym algorytmu QR."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (styl kolokwium)",
+    text: "Macierz $A$ ma wartości własne $\\{10, 9.99, 1, 0.5\\}$. Które stwierdzenia trafnie opisują zachowanie metody potęgowej oraz odwrotnej metody potęgowej na tej macierzy?",
+    options: [
+      { text: "Podstawowa metoda potęgowa będzie zbiegać bardzo wolno, bo stosunek $|\\lambda_2 / \\lambda_1| = 9.99 / 10 = 0.999$ jest bardzo bliski $1$.", isCorrect: true },
+      { text: "Odwrotna metoda potęgowa bez przesunięcia ($q = 0$) zbiegnie szybko do $\\lambda_4 = 0.5$, bo $|0.5 / 1| = 0.5$ daje dobrą separację najmniejszej wartości własnej.", isCorrect: true },
+      { text: "Odwrotna metoda potęgowa z przesunięciem $q = 10.001$ drastycznie przyspieszy wyznaczenie $\\lambda_1 = 10$, bo $|10 - 10.001| / |9.99 - 10.001| \\approx 0.09$.", isCorrect: true },
+      { text: "Podstawowa metoda potęgowa zbiegnie w maksymalnie 3 iteracjach, ponieważ największa wartość własna $10$ jest dużo większa od $0.5$.", isCorrect: false },
+      { text: "Przesunięcie $q = 9.995$ sprawi, że odwrotna metoda potęgowa zbiegnie błyskawicznie do $\\lambda_1 = 10$, ponieważ leży dokładnie w połowie między $9.99$ a $10$.", isCorrect: false }
+    ],
+    explanation: "Świetny test intuicji! W zwykłej metodzie potęgowej decyduje $|\\lambda_2/\\lambda_1| = 0.999$ (bardzo wolno!). Przy $q = 9.995$ odległości do $10$ i $9.99$ są IDENTYCZNE ($0.005$ — remis modułów, brak zbieżności!). Natomiast $q = 10.001$ rozbija remis ($0.001$ vs $0.011$) i przyspiesza zbieżność ponad $100$-krotnie!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (styl kolokwium)",
+    text: "Porównaj rozkład spektralny macierzy symetrycznej $A = U \\Lambda U^T = \\sum_{i=1}^n \\lambda_i u_i u_i^T$ (Wykład 9, slajd 13) z rozkładem SVD $A = U \\Sigma V^T = \\sum_{i=1}^r \\sigma_i u_i v_i^T$ (Wykład 6). Kiedy oba rozkłady są DOKŁADNIE identyczne ($U = V$ oraz $\\Lambda = \\Sigma$)?",
+    options: [
+      { text: "Gdy $A$ jest rzeczywistą macierzą symetryczną i co najmniej półdodatnio określoną (wszystkie $\\lambda_i \\ge 0$, uporządkowane nierosnąco).", isCorrect: true },
+      { text: "Dla dowolnej macierzy symetrycznej, nawet jeśli wszystkie jej wartości własne są ujemne (np. $A = -I$).", isCorrect: false },
+      { text: "Dla dowolnej macierzy kwadratowej nieosobliwej, w tym macierzy niesymetrycznych o zespolonych wartościach własnych.", isCorrect: false },
+      { text: "Dla każdej macierzy prostokątnej o pełnym rzędzie kolumnowym ($m > n$).", isCorrect: false },
+      { text: "Nigdy — rozkład spektralny i rozkład SVD dają zawsze różne wartości na przekątnej nawet dla macierzy jednostkowej $I$.", isCorrect: false }
+    ],
+    explanation: "Dla macierzy symetrycznej z ujemną wartością własną (np. $A = -I$) w rozkładzie spektralnym mamy $\\lambda = -1$ i $U = I$, natomiast w SVD wartości szczególne MUSZĄ być nieujemne ($\\sigma = +1$), więc znak minus wchodzi do jednej z macierzy ortogonalnych ($U = I, V = -I$, czyli $U \\ne V$!). Pełna identyczność zachodzi dla macierzy symetrycznych półdodatnio określonych!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (styl kolokwium)",
+    text: "Rozważmy symetryczną macierz $A$ o widmie $\\{6, 3, -5\\}$. Jeżeli w arytmetyce zmiennoprzecinkowej (`double`) wystartujemy metodę potęgową od wektora $x_0$ dokładnie prostopadłego do dominującego wektora własnego $v_1$ (czyli $\\alpha_1 = 0$), co najczęściej wydarzy się w praktyce na komputerze po wielu iteracjach?",
+    options: [
+      { text: "W arytmetyce dokładnej metoda zbiegłaby do kolejnej dominującej co do modułu wartości własnej $\\lambda_2 = -5$.", isCorrect: true },
+      { text: "W `double` zaokrąglenia zwykle wzbudzą małą składową $v_1$, która urośnie i ostatecznie przejmie zbieżność do $6$.", isCorrect: true },
+      { text: "Metoda potęgowa zawsze wykryje w pierwszej iteracji, że $\\alpha_1 = 0$, i rzuci wyjątek dzielenia przez zero.", isCorrect: false },
+      { text: "W arytmetyce dokładnej dla $\\alpha_1 = 0$ metoda zbiegnie do $\\lambda = 3$, ponieważ $3 > -5$ w sensie algebraicznym.", isCorrect: false },
+      { text: "W arytmetyce `double` błędy zaokrągleń nigdy nie mogą wzbudzić składowej wzdłuż $v_1$, więc wynik na komputerze jest identyczny jak w arytmetyce dokładnej.", isCorrect: false }
+    ],
+    explanation: "Klasyczne zjawisko numeryczne: w arytmetyce dokładnej $x_0 \\perp v_1$ powoduje zbieżność do kolejnej największej CO DO MODUŁU wartości własnej ($|-5| > |3|$!). Ale na komputerze zaokrąglenia rzędu $10^{-16}$ wprowadzają mikroskopijną domieszkę $v_1$, która co krok rośnie jak $(6/5)^k$ i po ~200 krokach całkowicie przejmuje wynik!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (styl kolokwium)",
+    text: "Chcemy wyznaczyć wszystkie wartości własne macierzy $A_{1000 \\times 1000}$ oraz wyłącznie dominującą wartość własną rzadkiej macierzy $B_{500\\,000 \\times 500\\,000}$ (np. grafu stron WWW). Który dobór metod jest najbardziej uzasadniony?",
+    options: [
+      { text: "Dla gęstej macierzy $A_{1000 \\times 1000}$ (pełne widmo): algorytm QR (poprzedzony redukcją do postaci Hessenberga / trójdiagonalnej i z przesunięciami).", isCorrect: true },
+      { text: "Dla ogromnej rzadkiej macierzy $B_{500\\,000 \\times 500\\,000}$ (jedna dominująca wartość): metoda potęgowa, bo wymaga tylko mnożeń rzadka macierz × wektor.", isCorrect: true },
+      { text: "Dla obu macierzy najlepiej zbudować wielomian charakterystyczny i znaleźć jego pierwiastki metodą bisekcji.", isCorrect: false },
+      { text: "Dla gęstej $A_{1000 \\times 1000}$ lepiej wykonać 1000 razy deflację Hotellinga niż algorytm QR, bo deflacja nie kumuluje błędów zaokrągleń.", isCorrect: false },
+      { text: "Dla rzadkiej $B_{500\\,000 \\times 500\\,000}$ najlepiej użyć pełnego gęstego algorytmu QR, ponieważ zachowuje on pamięć $O(n)$.", isCorrect: false }
+    ],
+    explanation: "Zastosowanie tabeli ze slajdu 40 w praktyce: $1000 \\times 1000$ z pełnym widmem to idealne pole dla algorytmu QR (Hessenberg + przesunięcia); $500\\,000 \\times 500\\,000$ rzadka z jedną dominującą wartością to klasyczne zastosowanie metody potęgowej (jak PageRank!)."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (styl kolokwium)",
+    text: "Na Wykładzie 9 (slajd 33) w odwrotnej metodzie potęgowej zamiast mnożyć przez $(A - qI)^{-1}$ rozwiązujemy w każdym kroku układ $(A - qI) x_{k+1} = x_k$. Dlaczego to podejście jest lepsze i jak je zoptymalizować dla stałego $q$?",
+    options: [
+      { text: "Unika jawnego wyznaczania $A^{-1}$ (mniejszy koszt i lepsza stabilność numeryczna, podobnie jak w rozwiązywaniu zwykłych układów $Ax = b$).", isCorrect: true },
+      { text: "Ponieważ macierz $(A - qI)$ jest stała we wszystkich iteracjach, wystarczy raz wyznaczyć jej rozkład $PA = LU$ ($O(n^3)$), a każdą iterację wykonać w czasie $O(n^2)$.", isCorrect: true },
+      { text: "Gdy $q$ leży bardzo blisko szukanej wartości własnej, macierz $(A - qI)$ jest bliska osobliwej, ale błąd wzmocnienia idzie w kierunku szukanego wektora własnego i znika po normalizacji.", isCorrect: true },
+      { text: "Rozwiązanie układu $(A - qI)x_{k+1} = x_k$ ma w każdej iteracji dokładnie taki sam koszt $O(n^3)$ nawet po wcześniejszym zapisaniu rozkładu LU.", isCorrect: false },
+      { text: "Aby uniknąć błędu przy $q$ bliskim $\\lambda_i$, należy w każdej iteracji dodać do macierzy $(A - qI)$ czynnik $1000 I$.", isCorrect: false }
+    ],
+    explanation: "Łączymy Wykład 4 (LU dla wielu prawych stron!) z Wykładem 9 (odwrotna metoda potęgowa!): rozkład $LU$ macierzy $(A - qI)$ robimy RAZ przed pętlą ($O(n^3)$), a każda iteracja to tylko dwa tanie podstawiania ($O(n^2)$) + normalizacja!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (styl kolokwium)",
+    text: "Dana jest rzeczywista macierz symetryczna $A = \\begin{bmatrix} 4 & 1 & 0 \\\\ 1 & 4 & 1 \\\\ 0 & 1 & 4 \\end{bmatrix}$. Co można o niej natychmiast wywnioskować BEZ obliczania jej wartości własnych (tylko z twierdzenia Gerszgorina i własności macierzy symetrycznych)?",
+    options: [
+      { text: "Wszystkie jej wartości własne są rzeczywiste i leżą w przedziale $[2, 6]$ (środki $4$, maks. promień $2$).", isCorrect: true },
+      { text: "Skoro wszystkie $\\lambda_i \\ge 2 > 0$, to macierz $A$ jest dodatnio określona, nieosobliwa i ma rozkład Cholesky'ego.", isCorrect: true },
+      { text: "Jej wskaźnik uwarunkowania w normie spektralnej spełnia $\\kappa_2(A) \\le 6 / 2 = 3$.", isCorrect: true },
+      { text: "Macierz $A$ ma co najmniej jedną ujemną wartość własną, ponieważ jej promień Gerszgorina w drugim wierszu wynosi $2$.", isCorrect: false },
+      { text: "Macierz $A$ musi być osobliwa, ponieważ ma dwa zera w narożnikach poza przekątną.", isCorrect: false }
+    ],
+    explanation: "To jest KWINTESENCJA „łączenia faktów” w stylu prowadzącego! Z samej symetrii wiemy $\\lambda_i \\in \\mathbb{R}$; z Gerszgorina $|\\lambda - 4| \\le 2 \\implies \\lambda_i \\in [2, 6]$! Z tego od razu bez liczenia ani jednego pierwiastka wiemy: $\\lambda_i > 0$ (dodatnio określona $\\implies$ ma Cholesky'ego i $\\det \\ne 0$!) oraz $\\kappa_2(A) = \\lambda_{\\max}/\\lambda_{\\min} \\le 6/2 = 3$!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (styl kolokwium)",
+    text: "Jak zachowują się wartości własne, ślad oraz wyznacznik kolejnych macierzy $A_0, A_1, A_2, \\dots$ generowanych przez algorytm QR ($A_k = Q_k R_k$, $A_{k+1} = R_k Q_k$)?",
+    options: [
+      { text: "Wszystkie $A_k$ są ortogonalnie podobne, więc zachowują wartości własne, ślad, wyznacznik i normę Frobeniusa.", isCorrect: true },
+      { text: "Elementy pod przekątną maleją do zera, a dla macierzy symetrycznej cała masa skupia się na przekątnej.", isCorrect: true },
+      { text: "Norma Frobeniusa $\\|A_k\\|_F$ rośnie wykładniczo wraz z każdą iteracją algorytmu QR, dlatego wymaga ręcznej normalizacji co krok.", isCorrect: false },
+      { text: "Ślad macierzy $\\operatorname{tr}(A_k)$ zmienia się co iterację aż do osiągnięcia wartości równej $\\lambda_1$.", isCorrect: false },
+      { text: "Wyznacznik $\\det(A_k)$ dąży do zera, gdy elementy pod przekątną zbliżają się do zera.", isCorrect: false }
+    ],
+    explanation: "Podobieństwo ortogonalne $A_{k+1} = Q_k^T A_k Q_k$ zachowuje nie tylko wartości własne, ślad i wyznacznik, ale też normę Frobeniusa ($\\|Q^T A Q\\|_F = \\|A\\|_F$) i normę spektralną! Dzięki temu algorytm QR nie wymaga żadnej normalizacji macierzy i jest znakomicie stabilny."
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (styl kolokwium)",
+    text: "Na Wykładzie 9 (slajd 24–28) pokazano kolejne iteracje metody potęgowej dla niesymetrycznej macierzy 2D: wektor startowy $x_0 = [1, 0]^T$ obraca się z iteracji na iterację w stronę wektora własnego $v_1$. Co się stanie, jeśli wystartujemy od przeciwnego wektora $-x_0 = [-1, 0]^T$?",
+    options: [
+      { text: "Ciąg zbiegnie dokładnie do tej samej prostej własnej (tylko ze zwrotem $-v_1$) i da dokładnie tę samą wartość własną $\\lambda_1$.", isCorrect: true },
+      { text: "Metoda potęgowa przestanie zbiegać i zacznie oscylować wokół środka elipsy.", isCorrect: false },
+      { text: "Metoda zbiegnie do innej wartości własnej (drugiej co do modułu $\\lambda_2$) zamiast do $\\lambda_1$.", isCorrect: false },
+      { text: "Wartość ilorazu Rayleigha $x^T A x$ zmieni swój znak z dodatniego na ujemny po zamianie $x_0$ na $-x_0$.", isCorrect: false },
+      { text: "Liczba iteracji potrzebnych do osiągnięcia tej samej dokładności wzrośnie dwukrotnie.", isCorrect: false }
+    ],
+    explanation: "Ponieważ $A(-x_0) = -Ax_0$, cała trajektoria jest po prostu odbiciem centralnym oryginału! Zarówno $+v_1$, jak i $-v_1$ są równie dobrymi unormowanymi wektorami własnymi dla tej samej wartości $\\lambda_1$, a w ilorazie Rayleigha $(-x)^T A (-x) = (-1)^2 x^T A x = x^T A x$ znak w ogóle się nie zmienia!"
+  },
+  {
+    category: "Pytania autorskie",
+    source: "Wykład 9 (styl kolokwium)",
+    text: "Podsumowując cały Wykład 9: dlaczego w praktyce do szukania wartości własnych NIE używamy wzoru $\\det(A - \\lambda I) = 0$ bezpośrednio, choć właśnie od niego zaczynamy definicję na algebrze liniowej?",
+    options: [
+      { text: "Bo dla $n \\ge 5$ nie istnieją ogólne skończone wzory na pierwiastki wielomianu (tw. Abela-Ruffiniego), więc i tak potrzebujemy algorytmów iteracyjnych.", isCorrect: true },
+      { text: "Bo wyznaczanie pierwiastków wielomianu wysokiego stopnia ze współczynników jest skrajnie źle uwarunkowane (przykład Wilkinsona), w przeciwieństwie do stabilnych przekształceń ortogonalnych (QR).", isCorrect: true },
+      { text: "Bo równanie $\\det(A - \\lambda I) = 0$ jest matematycznie błędne dla macierzy symetrycznych o wymiarze $n \\ge 5$.", isCorrect: false },
+      { text: "Bo równanie charakterystyczne daje wyłącznie wartości szczególne $\\sigma_i$, a nie wartości własne $\\lambda_i$.", isCorrect: false },
+      { text: "Bo wyznacznik $\\det(A - \\lambda I)$ dla macierzy $n \\times n$ jest zawsze funkcją liniową zmiennej $\\lambda$ niezależnie od rozmiaru $n$.", isCorrect: false }
+    ],
+    explanation: "Dokładna odpowiedź na dwa pytania otwierające ze slajdu 5 Wykładu 9: równanie $\\det(A - \\lambda I) = 0$ jest w 100% poprawne matematycznie, ale numerycznie bezużyteczne dla dużych $n$ — z powodu braku wzorów (Abel-Ruffini) oraz tragicznego uwarunkowania pierwiastków wielomianu (Wilkinson)!"
   }
 ];
 
