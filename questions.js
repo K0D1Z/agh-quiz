@@ -2005,6 +2005,36 @@ const questionDatabase = [
   },
 
   // =========================================================================
+  // ŹRÓDŁO 9: ostatni kolos.pdf (Kartkówka 3 — 2 unikalne pytania; pozostałe 3 są już w Źródle 1)
+  // =========================================================================
+  {
+    category: "Pytania z kolokwiów",
+    source: "Ostatni kolos (Kartkówka 3)",
+    text: "W wyniku mnożenia dwóch macierzy kwadratowych otrzymano następującą macierz:<svg viewBox=\"0 0 260 198\" style=\"max-width:260px;width:100%;height:auto;display:block;margin:12px 0;\" role=\"img\" aria-label=\"Macierz 5 na 5 z jedynkami na głównej przekątnej i zerami poza nią\"><defs><linearGradient id=\"mn-id-cbar\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#f4f4f4\"/><stop offset=\"100%\" stop-color=\"#595959\"/></linearGradient></defs><rect x=\"28\" y=\"10\" width=\"160\" height=\"160\" fill=\"#595959\" stroke=\"currentColor\" stroke-opacity=\"0.45\" stroke-width=\"1\"/><rect x=\"28\" y=\"10\" width=\"32\" height=\"32\" fill=\"#f4f4f4\"/><rect x=\"60\" y=\"42\" width=\"32\" height=\"32\" fill=\"#f4f4f4\"/><rect x=\"92\" y=\"74\" width=\"32\" height=\"32\" fill=\"#f4f4f4\"/><rect x=\"124\" y=\"106\" width=\"32\" height=\"32\" fill=\"#f4f4f4\"/><rect x=\"156\" y=\"138\" width=\"32\" height=\"32\" fill=\"#f4f4f4\"/><g fill=\"currentColor\" font-size=\"11\" font-family=\"sans-serif\"><text x=\"21\" y=\"30\" text-anchor=\"end\">0</text><text x=\"21\" y=\"62\" text-anchor=\"end\">1</text><text x=\"21\" y=\"94\" text-anchor=\"end\">2</text><text x=\"21\" y=\"126\" text-anchor=\"end\">3</text><text x=\"21\" y=\"158\" text-anchor=\"end\">4</text><text x=\"44\" y=\"186\" text-anchor=\"middle\">0</text><text x=\"76\" y=\"186\" text-anchor=\"middle\">1</text><text x=\"108\" y=\"186\" text-anchor=\"middle\">2</text><text x=\"140\" y=\"186\" text-anchor=\"middle\">3</text><text x=\"172\" y=\"186\" text-anchor=\"middle\">4</text></g><rect x=\"204\" y=\"10\" width=\"14\" height=\"160\" fill=\"url(#mn-id-cbar)\" stroke=\"currentColor\" stroke-opacity=\"0.45\" stroke-width=\"1\"/><g fill=\"currentColor\" font-size=\"10\" font-family=\"sans-serif\"><text x=\"224\" y=\"14\">1.0</text><text x=\"224\" y=\"46\">0.8</text><text x=\"224\" y=\"78\">0.6</text><text x=\"224\" y=\"110\">0.4</text><text x=\"224\" y=\"142\">0.2</text><text x=\"224\" y=\"173\">0.0</text></g></svg>Mnożonymi macierzami były:",
+    options: [
+      { text: "dowolna macierz i jej odwrotność", isCorrect: true },
+      { text: "Dwie dowolne macierze nieosobliwe", isCorrect: false },
+      { text: "Dwie dowolne osobliwe macierze kwadratowe", isCorrect: false },
+      { text: "macierz Hilberta z macierzą Voldemorta", isCorrect: false },
+      { text: "dowolna macierz ortogonalna i dowolna macierz trójkątna górna", isCorrect: false }
+    ],
+    explanation: "Wykres przedstawia macierz jednostkową $I_5$ (wartości $1{,}0$ na głównej przekątnej i $0{,}0$ wszędzie poza nią). Z definicji macierzy odwrotnej iloczyn macierzy (nieosobliwej) $A$ oraz jej odwrotności $A^{-1}$ daje macierz jednostkową: $A A^{-1} = A^{-1} A = I$. (Uwaga na typowy żart prowadzącego w dystraktorze: „macierz Voldemorta” zamiast macierzy Vandermonde'a)."
+  },
+  {
+    category: "Pytania z kolokwiów",
+    source: "Ostatni kolos (Kartkówka 3)",
+    text: "Za pomocą prostego wzoru Trapezów oblicz całkę $\\int_4^5 \\frac{1}{3} x^2 \\, dx$ w granicach $a = 4$, $b = 5$. Wybierz poprawną wartość (z dokładnością do dwóch miejsc po przecinku):",
+    options: [
+      { text: "$6{,}83$", isCorrect: true },
+      { text: "$6{,}78$", isCorrect: false },
+      { text: "$6{,}75$", isCorrect: false },
+      { text: "$5{,}33$", isCorrect: false },
+      { text: "$8{,}33$", isCorrect: false }
+    ],
+    explanation: "Prosty wzór trapezów ma postać $I_T = \\frac{b - a}{2}\\bigl(f(a) + f(b)\\bigr)$. Dla $f(x) = \\frac{1}{3}x^2$, $a = 4$, $b = 5$ otrzymujemy $f(4) = \\frac{16}{3}$, $f(5) = \\frac{25}{3}$, więc $I_T = \\frac{5 - 4}{2}\\left(\\frac{16}{3} + \\frac{25}{3}\\right) = \\frac{41}{6} \\approx 6{,}83$. Uwaga na pułapkę: wartość dokładna całki wynosi $\\left[\\frac{1}{9}x^3\\right]_4^5 = \\frac{61}{9} \\approx 6{,}78$ — wzór trapezów lekko ją zawyża, ponieważ funkcja $f(x) = \\frac{1}{3}x^2$ jest wypukła ($f''(x) = \\frac{2}{3} > 0$)."
+  },
+
+  // =========================================================================
   // KATEGORIA 3: PYTANIA AUTORSKIE (264 pytania — przekrojowo z całego kursu)
   // =========================================================================
 
