@@ -232,7 +232,7 @@ const questionDatabase = [
     text: "Nie znamy dokładnego rozwiązania układu równań liniowych $Ax = b$. Obliczone numerycznie oznaczmy symbolem $\\hat{x}$. Aby sprawdzić, czy błąd $\\Delta$ rozwiązania jest dostatecznie mały wybieramy normę $\\| \\cdot \\|_2$ i. Wybierz wszystkie poprawne:",
     options: [
       { text: "obliczamy iloczyn $\\hat{b} = A\\hat{x}$ oraz błąd $\\Delta = \\|\\hat{b} - b\\|_2$.", isCorrect: true },
-      { text: "rozwiązujemy drugi raz ten sam układ równań, otrzymujemy drugie rozwiązanie $\\hat{x}_1$ i obliczamy błąd $\\Delta = \\|\\hat{x}_2 - \\hat{x}_1\\|_2$.", isCorrect: false },
+      { text: "rozwiązujemy drugi raz ten sam układ równań, otrzymujemy drugie rozwiązanie $\\hat{x}_2$ i obliczamy błąd $\\Delta = \\|\\hat{x}_2 - \\hat{x}\\|_2$.", isCorrect: false },
       { text: "obliczamy błąd $\\Delta = \\|\\hat{x} - b\\|_2$.", isCorrect: false },
       { text: "obliczamy błąd $\\Delta = \\|\\hat{x}\\|_2$.", isCorrect: false }
     ],
@@ -2032,6 +2032,36 @@ const questionDatabase = [
       { text: "$8{,}33$", isCorrect: false }
     ],
     explanation: "Prosty wzór trapezów ma postać $I_T = \\frac{b - a}{2}\\bigl(f(a) + f(b)\\bigr)$. Dla $f(x) = \\frac{1}{3}x^2$, $a = 4$, $b = 5$ otrzymujemy $f(4) = \\frac{16}{3}$, $f(5) = \\frac{25}{3}$, więc $I_T = \\frac{5 - 4}{2}\\left(\\frac{16}{3} + \\frac{25}{3}\\right) = \\frac{41}{6} \\approx 6{,}83$. Uwaga na pułapkę: wartość dokładna całki wynosi $\\left[\\frac{1}{9}x^3\\right]_4^5 = \\frac{61}{9} \\approx 6{,}78$ — wzór trapezów lekko ją zawyża, ponieważ funkcja $f(x) = \\frac{1}{3}x^2$ jest wypukła ($f''(x) = \\frac{2}{3} > 0$)."
+  },
+
+  // =========================================================================
+  // ŹRÓDŁO 10: naprawde ostatni kolos.pdf (Kartkówka 3, wtorek 15:00 — 2 nowe pytania; pozostałe 3 były już w bazie)
+  // =========================================================================
+  {
+    category: "Pytania z kolokwiów",
+    source: "Naprawdę ostatni kolos (Kartkówka 3)",
+    text: "Ile wynosi maksymalny błąd względny przybliżania całki z funkcji liniowej prostym wzorem trapezów?",
+    options: [
+      { text: "$\\frac{1}{2}(b - a)$, gdzie $a$ i $b$ to granice przedziału całkowania", isCorrect: false },
+      { text: "$1$", isCorrect: false },
+      { text: "$\\sqrt{b - a}$, gdzie $a$ i $b$ to granice przedziału całkowania", isCorrect: false },
+      { text: "$\\sqrt{b^2 - a^2}$, gdzie $a$ i $b$ to granice przedziału całkowania", isCorrect: false },
+      { text: "$0$", isCorrect: true }
+    ],
+    explanation: "Prosty wzór trapezów zastępuje funkcję podcałkową odcinkiem (wielomianem stopnia 1) łączącym punkty $(a, f(a))$ i $(b, f(b))$. Jeśli $f(x)$ sama jest funkcją liniową, to trapez pokrywa się dokładnie z obszarem pod wykresem ($f''(x) \\equiv 0$, więc reszta $R_T = -\\frac{(b-a)^3}{12} f''(\\xi) = 0$). Kwadratura trapezów ma rząd dokładności 1, czyli jest dokładna dla wszystkich wielomianów stopnia $\\le 1$."
+  },
+  {
+    category: "Pytania z kolokwiów",
+    source: "Naprawdę ostatni kolos (Kartkówka 3 — odtworzone)",
+    text: "Zaznacz, które z poniższych macierzy są symetryczne:",
+    options: [
+      { text: "$\\begin{bmatrix} 2 & -1 & 4 \\\\ -1 & 0 & 3 \\\\ 4 & 3 & 5 \\end{bmatrix}$", isCorrect: true },
+      { text: "$\\begin{bmatrix} 3 & 0 & 0 \\\\ 0 & -2 & 0 \\\\ 0 & 0 & 7 \\end{bmatrix}$", isCorrect: true },
+      { text: "$\\begin{bmatrix} 0 & 2 & -3 \\\\ -2 & 0 & 5 \\\\ 3 & -5 & 0 \\end{bmatrix}$", isCorrect: false },
+      { text: "$\\begin{bmatrix} 1 & 2 & 1 \\\\ 2 & 1 & 2 \\end{bmatrix}$", isCorrect: false },
+      { text: "$\\begin{bmatrix} 1 & 2 & 3 \\\\ 0 & 4 & 5 \\\\ 0 & 0 & 6 \\end{bmatrix}$", isCorrect: false }
+    ],
+    explanation: "Macierz $A$ jest symetryczna wtedy i tylko wtedy, gdy jest kwadratowa i spełnia $A = A^T$ (czyli $a_{ij} = a_{ji}$ dla wszystkich $i, j$). Pierwsza macierz spełnia ten warunek, a druga jest macierzą diagonalną — każda macierz diagonalna jest automatycznie symetryczna! Trzecia macierz jest antysymetryczna ($A^T = -A$, przeciwne znaki poza przekątną), czwarta jest prostokątna ($2 \\times 3$, więc w ogóle nie może być równa swojej transpozycji $3 \\times 2$), a piąta jest trójkątna górna ($a_{12} = 2 \\ne 0 = a_{21}$)."
   },
 
   // =========================================================================
